@@ -21,6 +21,7 @@ class BacktestConfig:
     long_group: int | None = None
     short_group: int | None = None
     cost_bps: float = 10.0
+    portfolio_mode: str = "legacy_forward_label"
     enable_alphalens: bool = False
     alphalens_periods: Sequence[int] = field(default_factory=lambda: (1, 5, 10))
     alphalens_quantiles: int = 5
@@ -324,6 +325,313 @@ def compute_long_short_backtest(
     )
 
 
+def compute_next_open_backtest(
+    factor: pd.Series,
+    price_panel: pd.DataFrame,
+    *,
+    n_groups: int = 5,
+    min_stocks: int = 10,
+    long_group: int | None = None,
+    short_group: int | None = None,
+    cost_bps: float = 10.0,
+) -> tuple[
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.DataFrame,
+    pd.Series,
+    pd.DataFrame,
+    pd.Series,
+    pd.Series | None,
+]:
+    """Evaluate daily portfolios formed after close and executed next open.
+
+    A factor observed after session ``t`` selects target weights for the open
+    of ``t+1``. The non-overlapping one-session holding return is open ``t+1``
+    to open ``t+2``. Ties are never broken by instrument order: a date is
+    invalid unless qcut forms every requested group from distinct boundaries.
+    """
+
+    if "open" not in price_panel:
+        raise ValueError("next_open_daily portfolio mode requires open prices")
+
+    group_labels = [f"G{i}" for i in range(1, n_groups + 1)]
+    long_label = f"G{long_group or n_groups}"
+    short_label = f"G{short_group or 1}"
+    factor_dates = pd.DatetimeIndex(
+        pd.to_datetime(factor.index.get_level_values("datetime").unique())
+    ).sort_values()
+    open_wide = price_panel["open"].unstack("instrument").reindex(factor_dates)
+    factor_wide = factor.unstack("instrument").reindex(factor_dates)
+    instruments = factor_wide.columns.union(open_wide.columns)
+    open_wide = open_wide.reindex(columns=instruments)
+    factor_wide = factor_wide.reindex(columns=instruments)
+
+    benchmark_open: pd.Series | None = None
+    if "benchmark_open" in price_panel:
+        benchmark_open = (
+            price_panel["benchmark_open"]
+            .groupby(level="datetime")
+            .first()
+            .reindex(factor_dates)
+            .astype(float)
+        )
+
+    group_rows: list[pd.Series] = []
+    long_short_rows: list[dict[str, Any]] = []
+    long_only_rows: list[dict[str, Any]] = []
+    coverage_rows: list[dict[str, Any]] = []
+    label_parts: list[pd.Series] = []
+    universe_reference: dict[pd.Timestamp, float] = {}
+    benchmark_returns: dict[pd.Timestamp, float] = {}
+    prev_weights = pd.Series(0.0, index=instruments, dtype=float)
+    prev_long_only_weights = pd.Series(0.0, index=instruments, dtype=float)
+    portfolio_state_valid = True
+
+    for pos, signal_date in enumerate(factor_dates):
+        coverage: dict[str, Any] = {
+            "signal_date": signal_date,
+            "execution_date": pd.NaT,
+            "exit_date": pd.NaT,
+            "valid_stock_count": 0,
+            "valid_return_count": 0,
+            "distinct_factor_count": 0,
+            "formed_groups": 0,
+            "valid_grouping": False,
+            "valid_portfolio_return": False,
+        }
+        coverage.update({f"{label}_size": 0 for label in group_labels})
+        if pos + 2 >= len(factor_dates):
+            coverage_rows.append(coverage)
+            continue
+
+        execution_date = factor_dates[pos + 1]
+        exit_date = factor_dates[pos + 2]
+        coverage["execution_date"] = execution_date
+        coverage["exit_date"] = exit_date
+        entry_open = open_wide.loc[execution_date]
+        exit_open = open_wide.loc[exit_date]
+        signal = factor_wide.loc[signal_date].replace([np.inf, -np.inf], np.nan)
+        executable = signal.notna() & entry_open.notna() & np.isfinite(entry_open) & (entry_open > 0)
+        eligible_factor = signal.loc[executable]
+        coverage["valid_stock_count"] = int(len(eligible_factor))
+        coverage["distinct_factor_count"] = int(eligible_factor.nunique(dropna=True))
+        holding_returns = exit_open.divide(entry_open).subtract(1.0)
+        eligible_returns = holding_returns.reindex(eligible_factor.index)
+        coverage["valid_return_count"] = int(
+            (eligible_returns.notna() & np.isfinite(eligible_returns)).sum()
+        )
+
+        group_ids: pd.Series | None = None
+        if (
+            len(eligible_factor) >= max(min_stocks, n_groups)
+            and eligible_factor.nunique(dropna=True) >= n_groups
+        ):
+            try:
+                codes = pd.qcut(
+                    eligible_factor,
+                    q=n_groups,
+                    labels=False,
+                    duplicates="drop",
+                )
+            except ValueError:
+                codes = None
+            if codes is not None and int(codes.nunique(dropna=True)) == n_groups:
+                expected_codes = set(range(n_groups))
+                actual_codes = set(int(value) for value in codes.dropna().unique())
+                if actual_codes == expected_codes:
+                    group_ids = codes.map(lambda value: f"G{int(value) + 1}")
+
+        group_ret = pd.Series(np.nan, index=group_labels, dtype=float)
+        gross = turnover = cost = net = np.nan
+        long_only_gross = long_only_turnover = long_only_cost = long_only_net = np.nan
+        target_weights = pd.Series(0.0, index=instruments, dtype=float)
+        target_long_only = pd.Series(0.0, index=instruments, dtype=float)
+        held_instruments = prev_weights.index[prev_weights != 0.0].union(
+            prev_long_only_weights.index[prev_long_only_weights != 0.0]
+        )
+        held_entry_available = bool(
+            entry_open.reindex(held_instruments).notna().all()
+            and np.isfinite(entry_open.reindex(held_instruments)).all()
+        )
+
+        if group_ids is not None:
+            coverage["formed_groups"] = int(group_ids.nunique())
+            coverage["valid_grouping"] = True
+            for label in group_labels:
+                members = group_ids.index[group_ids == label]
+                coverage[f"{label}_size"] = int(len(members))
+            label_index = pd.MultiIndex.from_arrays(
+                [[signal_date] * len(group_ids), group_ids.index],
+                names=["datetime", "instrument"],
+            )
+            label_parts.append(pd.Series(group_ids.to_numpy(), index=label_index, name="group"))
+
+            for label in group_labels:
+                members = group_ids.index[group_ids == label]
+                member_returns = holding_returns.reindex(members)
+                if len(members) and member_returns.notna().all() and np.isfinite(member_returns).all():
+                    group_ret.loc[label] = float(member_returns.mean())
+
+            long_members = group_ids.index[group_ids == long_label]
+            short_members = group_ids.index[group_ids == short_label]
+            if len(long_members):
+                target_weights.loc[long_members] = 1.0 / len(long_members)
+                target_long_only.loc[long_members] = 1.0 / len(long_members)
+            if len(short_members):
+                target_weights.loc[short_members] = -1.0 / len(short_members)
+
+            selected = target_weights[target_weights != 0.0].index
+            selected_returns = holding_returns.reindex(selected)
+            if (
+                portfolio_state_valid
+                and held_entry_available
+                and len(selected)
+                and selected_returns.notna().all()
+                and np.isfinite(selected_returns).all()
+            ):
+                gross = float((target_weights.reindex(selected) * selected_returns).sum())
+                long_only_gross = float(
+                    (target_long_only.reindex(long_members) * holding_returns.reindex(long_members)).sum()
+                )
+                turnover = 0.5 * float((target_weights - prev_weights).abs().sum())
+                long_only_turnover = 0.5 * float(
+                    (target_long_only - prev_long_only_weights).abs().sum()
+                )
+                cost = turnover * cost_bps / 10000.0
+                long_only_cost = long_only_turnover * cost_bps / 10000.0
+                net = gross - cost
+                long_only_net = long_only_gross - long_only_cost
+                long_short_denominator = 1.0 + gross
+                long_only_denominator = 1.0 + long_only_gross
+                prev_weights = (
+                    target_weights.mul(1.0 + holding_returns.reindex(instruments).fillna(0.0))
+                    / long_short_denominator
+                )
+                prev_long_only_weights = (
+                    target_long_only.mul(1.0 + holding_returns.reindex(instruments).fillna(0.0))
+                    / long_only_denominator
+                )
+                coverage["valid_portfolio_return"] = True
+            else:
+                # A missing required exit price invalidates the whole holding
+                # period. No return, fill, turnover, or cost is fabricated.
+                portfolio_state_valid = False
+
+            if eligible_returns.notna().all() and np.isfinite(eligible_returns).all():
+                universe_reference[execution_date] = float(eligible_returns.mean())
+
+        elif portfolio_state_valid and len(held_instruments):
+            if held_entry_available:
+                # An invalid grouping produces no new portfolio. Existing
+                # holdings are closed at the next observed open and cash is
+                # held for this one-session interval.
+                gross = 0.0
+                long_only_gross = 0.0
+                turnover = 0.5 * float(prev_weights.abs().sum())
+                long_only_turnover = 0.5 * float(prev_long_only_weights.abs().sum())
+                cost = turnover * cost_bps / 10000.0
+                long_only_cost = long_only_turnover * cost_bps / 10000.0
+                net = -cost
+                long_only_net = -long_only_cost
+                prev_weights = pd.Series(0.0, index=instruments, dtype=float)
+                prev_long_only_weights = pd.Series(0.0, index=instruments, dtype=float)
+                coverage["valid_portfolio_return"] = True
+            else:
+                portfolio_state_valid = False
+
+        if benchmark_open is not None:
+            benchmark_entry = benchmark_open.loc[execution_date]
+            benchmark_exit = benchmark_open.loc[exit_date]
+            if (
+                np.isfinite(benchmark_entry)
+                and np.isfinite(benchmark_exit)
+                and benchmark_entry > 0
+            ):
+                benchmark_returns[execution_date] = float(benchmark_exit / benchmark_entry - 1.0)
+
+        group_rows.append(group_ret.rename(execution_date))
+        long_short_rows.append(
+            {
+                "datetime": execution_date,
+                "signal_date": signal_date,
+                "exit_date": exit_date,
+                "long_short_gross": gross,
+                "turnover": turnover,
+                "cost": cost,
+                "long_short_net": net,
+            }
+        )
+        long_only_rows.append(
+            {
+                "datetime": execution_date,
+                "signal_date": signal_date,
+                "exit_date": exit_date,
+                "long_only_gross": long_only_gross,
+                "turnover": long_only_turnover,
+                "cost": long_only_cost,
+                "long_only_net": long_only_net,
+            }
+        )
+        coverage_rows.append(coverage)
+
+    group_returns = pd.DataFrame(group_rows, columns=group_labels)
+    group_returns.index.name = "datetime"
+    long_short_daily = pd.DataFrame(long_short_rows).set_index("datetime")
+    long_only_daily = pd.DataFrame(long_only_rows).set_index("datetime")
+    for frame, gross_col, net_col in (
+        (long_short_daily, "long_short_gross", "long_short_net"),
+        (long_only_daily, "long_only_gross", "long_only_net"),
+    ):
+        frame["gross_nav"] = (1.0 + frame[gross_col]).cumprod()
+        frame["net_nav"] = (1.0 + frame[net_col]).cumprod()
+
+    if label_parts:
+        group_assignments = pd.concat(label_parts).sort_index()
+    else:
+        empty_index = pd.MultiIndex.from_arrays([[], []], names=["datetime", "instrument"])
+        group_assignments = pd.Series(dtype=object, index=empty_index, name="group")
+    coverage_frame = pd.DataFrame(coverage_rows).set_index("signal_date")
+    coverage_frame.index.name = "datetime"
+    universe_series = pd.Series(universe_reference, name="universe_reference_return").sort_index()
+    benchmark_series = (
+        pd.Series(benchmark_returns, name="benchmark_return").sort_index()
+        if benchmark_open is not None
+        else None
+    )
+    return (
+        group_returns,
+        long_short_daily,
+        long_only_daily,
+        group_assignments,
+        coverage_frame,
+        universe_series,
+        benchmark_series,
+    )
+
+
+def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, float]:
+    holding_window = coverage["execution_date"].notna() & coverage["exit_date"].notna()
+    eligible = coverage.loc[holding_window]
+    valid = eligible["valid_grouping"].astype(bool) if len(eligible) else pd.Series(dtype=bool)
+    group_size_cols = [col for col in coverage.columns if col.startswith("G") and col.endswith("_size")]
+    valid_sizes = eligible.loc[valid, group_size_cols].replace(0, np.nan) if len(eligible) else pd.DataFrame()
+    return {
+        "evaluation_dates": float(len(coverage)),
+        "holding_window_dates": float(len(eligible)),
+        "valid_grouping_dates": float(valid.sum()) if len(valid) else 0.0,
+        "valid_grouping_fraction": float(valid.mean()) if len(valid) else float("nan"),
+        "median_valid_stock_count": float(eligible["valid_stock_count"].median()) if len(eligible) else float("nan"),
+        "min_valid_stock_count": float(eligible["valid_stock_count"].min()) if len(eligible) else float("nan"),
+        "median_valid_return_count": float(eligible["valid_return_count"].median()) if len(eligible) else float("nan"),
+        "median_distinct_factor_count": float(eligible["distinct_factor_count"].median())
+        if len(eligible)
+        else float("nan"),
+        "median_formed_groups": float(eligible["formed_groups"].median()) if len(eligible) else float("nan"),
+        "min_formed_group_size": float(valid_sizes.min(axis=1).min()) if not valid_sizes.empty else float("nan"),
+        "max_formed_group_size": float(valid_sizes.max(axis=1).max()) if not valid_sizes.empty else float("nan"),
+    }
+
+
 def summarize_group_backtest(
     group_returns: pd.DataFrame,
     long_short_daily: pd.DataFrame,
@@ -343,8 +651,9 @@ def summarize_group_backtest(
 
     group_nav = (1.0 + group_returns.fillna(0.0)).cumprod()
     group_mean = group_returns.mean()
-    best_group = str(group_mean.idxmax()) if len(group_mean) else ""
-    worst_group = str(group_mean.idxmin()) if len(group_mean) else ""
+    valid_group_mean = group_mean.dropna()
+    best_group = str(valid_group_mean.idxmax()) if len(valid_group_mean) else ""
+    worst_group = str(valid_group_mean.idxmin()) if len(valid_group_mean) else ""
 
     benchmark_series = None
     if benchmark_returns is not None:
@@ -652,7 +961,7 @@ def run_single_factor_backtest(
             }
         )
 
-    group_returns, long_short_daily, long_only_daily, group_labels = compute_long_short_backtest(
+    legacy_group_returns, legacy_long_short, legacy_long_only, legacy_group_labels = compute_long_short_backtest(
         factor=factor,
         forward_returns=label,
         n_groups=cfg.n_groups,
@@ -661,23 +970,115 @@ def run_single_factor_backtest(
         short_group=cfg.short_group,
         cost_bps=cfg.cost_bps,
     )
-    benchmark_returns = label.groupby(level=0).mean().rename("benchmark_return")
-    group_metrics, group_nav = summarize_group_backtest(
-        group_returns,
-        long_short_daily,
-        long_only_daily,
-        benchmark_returns=benchmark_returns,
+    legacy_reference = label.groupby(level=0).mean().rename("benchmark_return")
+    legacy_metrics, legacy_group_nav = summarize_group_backtest(
+        legacy_group_returns,
+        legacy_long_short,
+        legacy_long_only,
+        benchmark_returns=legacy_reference,
     )
-    metrics["group_backtest"] = group_metrics
-    tables.update(
+    legacy_metrics.update(
         {
-            "group_returns": group_returns,
-            "group_nav": group_nav,
-            "long_short_daily": long_short_daily,
-            "long_only_daily": long_only_daily,
-            "group_labels": group_labels.to_frame("group"),
+            "portfolio_mode": "legacy_forward_label",
+            "portfolio_return_horizon_sessions": float(meta.get("label_horizon", np.nan)),
+            "execution_timing": "same_signal_date_diagnostic",
+            "benchmark_source": "equal_weight_universe_forward_label",
+            "is_executable": False,
         }
     )
+
+    if cfg.portfolio_mode == "legacy_forward_label":
+        metrics["group_backtest"] = legacy_metrics
+        tables.update(
+            {
+                "group_returns": legacy_group_returns,
+                "group_nav": legacy_group_nav,
+                "long_short_daily": legacy_long_short,
+                "long_only_daily": legacy_long_only,
+                "group_labels": legacy_group_labels.to_frame("group"),
+            }
+        )
+    elif cfg.portfolio_mode == "next_open_daily":
+        (
+            group_returns,
+            long_short_daily,
+            long_only_daily,
+            group_labels,
+            quantile_coverage,
+            universe_reference,
+            benchmark_returns,
+        ) = compute_next_open_backtest(
+            factor,
+            price_panel,
+            n_groups=cfg.n_groups,
+            min_stocks=cfg.min_stocks,
+            long_group=cfg.long_group,
+            short_group=cfg.short_group,
+            cost_bps=cfg.cost_bps,
+        )
+        group_metrics, group_nav = summarize_group_backtest(
+            group_returns,
+            long_short_daily,
+            long_only_daily,
+            benchmark_returns=benchmark_returns,
+        )
+        group_nav = (1.0 + group_returns).cumprod()
+        coverage_summary = summarize_quantile_coverage(quantile_coverage)
+        universe_summary = summarize_return_series(universe_reference)
+        group_metrics.update(
+            {
+                "portfolio_mode": "next_open_daily",
+                "portfolio_return_horizon_sessions": 1.0,
+                "execution_timing": "signal_t_close_entry_t_plus_1_open_exit_t_plus_2_open",
+                "benchmark_source": (
+                    "external_benchmark_open" if benchmark_returns is not None else "unavailable"
+                ),
+                "long_short_reference": "cash_zero_return",
+                "universe_reference_source": "equal_weight_executable_universe_next_open",
+                "universe_reference_ann_return": universe_summary["ann_return"],
+                "universe_reference_mean_daily_return": universe_summary["mean_daily_return"],
+                "is_executable": True,
+                **{f"quantile_{key}": value for key, value in coverage_summary.items()},
+            }
+        )
+        # A dollar-neutral long-short portfolio is compared with zero-return
+        # cash. An external equity benchmark, when present, applies to the
+        # long-only portfolio and benchmark fields on the same open-to-open day.
+        group_metrics["gross_excess_ann_return"] = group_metrics["gross_ann_return"]
+        group_metrics["net_excess_ann_return"] = group_metrics["net_ann_return"]
+        long_short_daily["gross_excess"] = long_short_daily["long_short_gross"]
+        long_short_daily["net_excess"] = long_short_daily["long_short_net"]
+        group_metrics["gross_excess_mean_daily_return"] = float(
+            long_short_daily["long_short_gross"].dropna().mean()
+        )
+        group_metrics["net_excess_mean_daily_return"] = float(
+            long_short_daily["long_short_net"].dropna().mean()
+        )
+        group_metrics["benchmark_valid_dates"] = float(
+            benchmark_returns.notna().sum()
+        ) if benchmark_returns is not None else 0.0
+        metrics["legacy_group_backtest"] = legacy_metrics
+        metrics["group_backtest"] = group_metrics
+        tables.update(
+            {
+                "group_returns": group_returns,
+                "group_nav": group_nav,
+                "long_short_daily": long_short_daily,
+                "long_only_daily": long_only_daily,
+                "group_labels": group_labels.to_frame("group"),
+                "quantile_coverage": quantile_coverage,
+                "universe_reference_daily": universe_reference.to_frame(),
+                "legacy_group_returns": legacy_group_returns,
+                "legacy_group_nav": legacy_group_nav,
+                "legacy_long_short_daily": legacy_long_short,
+                "legacy_long_only_daily": legacy_long_only,
+                "legacy_group_labels": legacy_group_labels.to_frame("group"),
+            }
+        )
+        if benchmark_returns is not None:
+            tables["benchmark_returns_daily"] = benchmark_returns.to_frame()
+    else:
+        raise ValueError(f"unsupported portfolio_mode: {cfg.portfolio_mode}")
 
     if cfg.enable_alphalens:
         alphalens_result = run_alphalens_analysis(

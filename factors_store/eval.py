@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from ._bootstrap import ensure_project_roots
+from .contract import observed_session_grid
 
 ensure_project_roots()
 
@@ -57,9 +58,56 @@ def _coerce_datetime_instrument_index(
     )
 
 
-def make_forward_return(price: pd.Series, horizon: int = 5) -> pd.Series:
-    future = price.groupby(level="instrument", group_keys=False).shift(-int(horizon))
-    return (future / price - 1.0).rename(f"fwd_ret_{horizon}")
+def make_forward_return(
+    price: pd.Series,
+    horizon: int = 5,
+    *,
+    sessions: pd.DatetimeIndex | None = None,
+    start: str | pd.Timestamp | None = None,
+    end: str | pd.Timestamp | None = None,
+) -> pd.Series:
+    """Build a close-to-close statistical label on a common session grid.
+
+    ``horizon=5`` means the close on the fifth session after date ``t``.
+    Missing stock bars stay missing; they are never skipped or forward-filled.
+    ``end`` is a hard information boundary: a label is unavailable if its
+    future close would lie beyond that date.
+
+    This is a predictive label available only in hindsight. It is not an
+    executable return, because a daily-bar signal is only known after date
+    ``t`` has completed and cannot enter at that same close.
+    """
+
+    steps = int(horizon)
+    if steps <= 0:
+        raise ValueError("horizon must be positive")
+    if not isinstance(price, pd.Series):
+        raise TypeError("price must be a pandas Series")
+
+    observed = observed_session_grid(price.index)
+    if sessions is None:
+        grid = observed
+    else:
+        grid = pd.DatetimeIndex(pd.to_datetime(sessions)).sort_values().unique()
+        missing_observed = observed.difference(grid)
+        if len(missing_observed):
+            raise ValueError("sessions must contain every observed price date")
+
+    if end is not None:
+        grid = grid[grid <= pd.Timestamp(end)]
+
+    prices = price.unstack("instrument").reindex(grid)
+    labels = prices.shift(-steps).divide(prices).subtract(1.0)
+    result = labels.stack(future_stack=True).rename(f"fwd_ret_{steps}")
+    result.index = result.index.set_names(["datetime", "instrument"])
+
+    dates = result.index.get_level_values("datetime")
+    if start is not None:
+        result = result.loc[dates >= pd.Timestamp(start)]
+        dates = result.index.get_level_values("datetime")
+    if end is not None:
+        result = result.loc[dates <= pd.Timestamp(end)]
+    return result.sort_index()
 
 
 def evaluate_factor(
@@ -78,7 +126,10 @@ def evaluate_factor(
     return evaluate_ic(factor, label, n_groups=n_groups, min_stocks=min_stocks)
 
 
-def build_price_panel(data: dict[str, pd.Series], fields: tuple[str, ...] = ("close", "open")) -> pd.DataFrame:
+def build_price_panel(
+    data: dict[str, pd.Series],
+    fields: tuple[str, ...] = ("close", "open", "benchmark_open"),
+) -> pd.DataFrame:
     parts: dict[str, pd.Series] = {}
     for field in fields:
         value = data.get(field)
@@ -285,10 +336,19 @@ def prepare_backtest_inputs(
     data: dict[str, pd.Series],
     *,
     horizon: int = 5,
+    sessions: pd.DatetimeIndex | None = None,
+    evaluation_start: str | pd.Timestamp | None = None,
+    evaluation_end: str | pd.Timestamp | None = None,
     extra_style_exposures: pd.DataFrame | None = None,
     use_proxy_exposures: bool = True,
 ) -> dict[str, pd.Series | pd.DataFrame]:
-    label = make_forward_return(data["close"], horizon=horizon).rename("label")
+    label = make_forward_return(
+        data["close"],
+        horizon=horizon,
+        sessions=sessions,
+        start=evaluation_start,
+        end=evaluation_end,
+    ).rename("label")
     price_panel = build_price_panel(data)
     exposures = build_style_exposures(
         data,
@@ -328,6 +388,7 @@ def _run_factor_backtest_on_aligned(
     exposures: pd.DataFrame,
     factor_name: str,
     horizon: int,
+    portfolio_mode: str,
     min_stocks: int,
     winsorize: bool,
     zscore: bool,
@@ -352,6 +413,7 @@ def _run_factor_backtest_on_aligned(
         long_group=long_group,
         short_group=short_group,
         cost_bps=cost_bps,
+        portfolio_mode=portfolio_mode,
         enable_alphalens=enable_alphalens,
         alphalens_periods=alphalens_periods,
         alphalens_quantiles=alphalens_quantiles,
@@ -380,6 +442,7 @@ def run_factor_backtest(
     prepared: dict[str, pd.Series | pd.DataFrame] | None = None,
     factor_name: str,
     horizon: int = 5,
+    portfolio_mode: str = "legacy_forward_label",
     min_stocks: int = 10,
     winsorize: bool = False,
     zscore: bool = False,
@@ -424,6 +487,7 @@ def run_factor_backtest(
         exposures=aligned_exposures,
         factor_name=factor_name,
         horizon=horizon,
+        portfolio_mode=portfolio_mode,
         min_stocks=min_stocks,
         winsorize=winsorize,
         zscore=zscore,
@@ -447,6 +511,7 @@ def run_factor_backtest_dual(
     prepared: dict[str, pd.Series | pd.DataFrame] | None = None,
     factor_name: str,
     horizon: int = 5,
+    portfolio_mode: str = "legacy_forward_label",
     min_stocks: int = 10,
     winsorize: bool = False,
     zscore: bool = False,
@@ -496,6 +561,7 @@ def run_factor_backtest_dual(
         exposures=aligned_exposures,
         factor_name=factor_name,
         horizon=horizon,
+        portfolio_mode=portfolio_mode,
         min_stocks=min_stocks,
         winsorize=winsorize,
         zscore=zscore,
@@ -537,6 +603,7 @@ def run_factor_backtest_dual(
                     exposures=aligned_exposures,
                     factor_name=factor_name,
                     horizon=horizon,
+                    portfolio_mode=portfolio_mode,
                     min_stocks=min_stocks,
                     winsorize=winsorize,
                     zscore=zscore,
@@ -583,6 +650,7 @@ def run_factor_backtest_report(
     out_dir: str | Path,
     out_prefix: str | None = None,
     horizon: int = 5,
+    portfolio_mode: str = "legacy_forward_label",
     min_stocks: int = 10,
     winsorize: bool = False,
     zscore: bool = False,
@@ -603,6 +671,7 @@ def run_factor_backtest_report(
         prepared=prepared,
         factor_name=factor_name,
         horizon=horizon,
+        portfolio_mode=portfolio_mode,
         min_stocks=min_stocks,
         winsorize=winsorize,
         zscore=zscore,

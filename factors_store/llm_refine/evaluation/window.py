@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from ...contract import observed_session_grid
 from ...eval import prepare_backtest_inputs, run_factor_backtest_dual, summarize_backtest_result
 from ...registry import create_default_registry
 from ..core.archive import utc_now_iso
@@ -54,6 +55,23 @@ PARENT_CORR_THRESHOLD_SOFT = 0.95
 FAMILY_CORR_THRESHOLD_SOFT = 0.92
 
 
+def _slice_factor_to_window(
+    factor: pd.Series,
+    *,
+    start: str | None,
+    end: str | None,
+) -> pd.Series:
+    """Keep stage observations after computing the factor on past warm-up data."""
+
+    dates = factor.index.get_level_values("datetime")
+    mask = np.ones(len(factor), dtype=bool)
+    if start is not None:
+        mask &= dates >= pd.Timestamp(start)
+    if end is not None:
+        mask &= dates <= pd.Timestamp(end)
+    return factor.loc[mask]
+
+
 def _evaluate_one_window(
     *,
     seed_pool: SeedPool,
@@ -87,6 +105,9 @@ def _evaluate_one_window(
     prepared = prepare_backtest_inputs(
         data,
         horizon=int(settings["horizon"]),
+        sessions=observed_session_grid(data["close"].index),
+        evaluation_start=start,
+        evaluation_end=end,
         use_proxy_exposures=bool(settings["use_proxy_exposures"]),
     )
 
@@ -109,7 +130,11 @@ def _evaluate_one_window(
     parent_series: pd.Series | None = None
     if parent_item is not None:
         try:
-            parent_series = _compute_item_series(item=parent_item, registry=registry, data=data)
+            parent_series = _slice_factor_to_window(
+                _compute_item_series(item=parent_item, registry=registry, data=data),
+                start=start,
+                end=end,
+            )
             series_cache[parent_item["factor_name"]] = parent_series
         except Exception:
             parent_series = None
@@ -152,7 +177,11 @@ def _evaluate_one_window(
 
             factor = series_cache.get(item["factor_name"])
             if factor is None:
-                factor = _compute_item_series(item=item, registry=registry, data=data)
+                factor = _slice_factor_to_window(
+                    _compute_item_series(item=item, registry=registry, data=data),
+                    start=start,
+                    end=end,
+                )
                 series_cache[item["factor_name"]] = factor
 
             # Redundancy checks: exact is absolute; soft redundancy is recorded
@@ -204,6 +233,7 @@ def _evaluate_one_window(
                 prepared=prepared,
                 factor_name=item["factor_name"],
                 horizon=int(settings["horizon"]),
+                portfolio_mode=str(settings["portfolio_mode"]),
                 min_stocks=int(settings["min_stocks"]),
                 pure_mode=str(settings["pure_mode"]),
                 n_groups=int(settings["n_groups"]),

@@ -25,6 +25,7 @@ evaluation_defaults:
   use_proxy_exposures: false
   enable_neutralization: false
   horizon: 5
+  portfolio_mode: next_open_daily
   min_stocks: 10
   n_groups: 5
   pure_mode: none

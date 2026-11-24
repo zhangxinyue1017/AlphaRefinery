@@ -68,6 +68,28 @@ LIBRARY_OPTIONAL_FIELDS: dict[str, tuple[str, ...]] = {
 }
 
 
+def observed_session_grid(index: pd.Index) -> pd.DatetimeIndex:
+    """Return the ordered common session grid represented by a daily panel.
+
+    A date present for at least one instrument is an observed session. A date
+    absent for one instrument remains in the grid and therefore represents a
+    stock-specific missing bar for that instrument. Dates absent for every
+    instrument are outside this observed grid; callers need an authoritative
+    exchange calendar to distinguish a holiday from an all-universe outage.
+    """
+
+    if not isinstance(index, pd.MultiIndex) or index.nlevels != 2:
+        raise TypeError("index must be MultiIndex(datetime, instrument)")
+    if "datetime" not in index.names:
+        raise TypeError("index must contain a datetime level")
+    sessions = pd.DatetimeIndex(
+        pd.to_datetime(index.get_level_values("datetime").unique())
+    ).sort_values()
+    if sessions.has_duplicates:
+        raise ValueError("session grid must be unique")
+    return sessions
+
+
 def ensure_multiindex_series(series: pd.Series, *, name: str) -> pd.Series:
     if not isinstance(series, pd.Series):
         raise TypeError(f"{name} must be pandas Series")

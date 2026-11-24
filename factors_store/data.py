@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from ._bootstrap import ensure_project_roots
-from .contract import EXPECTED_INDEX_NAMES, validate_data
+from .contract import EXPECTED_INDEX_NAMES, observed_session_grid, validate_data
 
 ensure_project_roots()
 
@@ -279,7 +279,17 @@ def build_data_bundle(
         data[col] = pd.to_numeric(panel[col], errors="coerce").astype(float).rename(col)
 
     if "close" in data:
-        data["returns"] = data["close"].groupby(level="instrument", group_keys=False).pct_change().rename("returns")
+        # Compute one-session returns on the panel's common observed-session
+        # grid. A stock-specific missing bar must not turn the next available
+        # observation into a synthetic one-session return.
+        sessions = observed_session_grid(panel.index)
+        close_wide = data["close"].unstack("instrument").reindex(sessions)
+        returns_wide = close_wide.pct_change(fill_method=None)
+        data["returns"] = (
+            returns_wide.stack(future_stack=True)
+            .reindex(panel.index)
+            .rename("returns")
+        )
 
     if infer_cap_fields:
         _infer_cap_fields(data)

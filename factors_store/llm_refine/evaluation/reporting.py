@@ -44,6 +44,18 @@ def _slim_summary(summary_df: pd.DataFrame) -> pd.DataFrame:
         "net_sharpe",
         "neutral_net_sharpe",
         "mean_turnover",
+        "portfolio_mode",
+        "execution_timing",
+        "benchmark_source",
+        "quantile_valid_grouping_fraction",
+        "quantile_median_valid_stock_count",
+        "quantile_median_valid_return_count",
+        "quantile_median_distinct_factor_count",
+        "quantile_median_formed_groups",
+        "legacy_net_ann_return",
+        "legacy_net_sharpe",
+        "legacy_mean_turnover",
+        "legacy_mean_cost_bps",
         "neutral_mean_turnover",
         "avg_abs_style_corr",
         "max_abs_style_corr",
@@ -96,6 +108,7 @@ def _markdown_report(
         f"- start: `{settings.get('start')}`",
         f"- end: `{settings.get('end') or 'latest'}`",
         f"- horizon: `{settings.get('horizon')}`",
+        f"- portfolio_mode: `{settings.get('portfolio_mode')}`",
         f"- n_groups: `{settings.get('n_groups')}`",
         f"- cost_bps: `{settings.get('cost_bps')}`",
         f"- rows_after_filter: `{data_meta.get('rows_after_filter')}`",
@@ -264,5 +277,3 @@ def _write_window_outputs(
             }
         )
     return outputs
-
-

@@ -12,6 +12,7 @@ from .contract import (
     LIBRARY_OPTIONAL_FIELDS,
     LIBRARY_REQUIRED_FIELDS,
     OPTIONAL_CONTEXT_FIELDS,
+    observed_session_grid,
     summarize_library_requirements,
 )
 from .data import (
@@ -53,6 +54,7 @@ __all__ = [
     "LIBRARY_REQUIRED_FIELDS",
     "LIBRARY_OPTIONAL_FIELDS",
     "summarize_library_requirements",
+    "observed_session_grid",
     "available_fields",
     "apply_main_filters",
     "build_data",

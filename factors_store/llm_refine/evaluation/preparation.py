@@ -75,14 +75,18 @@ def _build_data_for_family(
     effective_panel_path = panel_path or defaults.get("panel_path")
     if not effective_panel_path:
         raise ValueError("panel_path is required either from seed pool defaults or CLI override")
+    evaluation_start = start or defaults.get("start")
+    evaluation_end = end or defaults.get("end")
     effective_benchmark = benchmark_path
     if effective_benchmark is None and _needs_benchmark(family, proposal) and DEFAULT_BENCHMARK_PATH.exists():
         effective_benchmark = str(DEFAULT_BENCHMARK_PATH)
     data, meta = build_data_bundle(
         effective_panel_path,
         benchmark_path=effective_benchmark,
-        start=start or defaults.get("start"),
-        end=end or defaults.get("end"),
+        # Keep all available past observations for rolling-factor warm-up,
+        # while refusing to load data beyond the stage's information boundary.
+        start=None,
+        end=evaluation_end,
         apply_filters=bool(defaults.get("apply_filters", False)),
         stock_only=bool(defaults.get("stock_only", False)),
         exclude_st=bool(defaults.get("exclude_st", False)),
@@ -93,12 +97,35 @@ def _build_data_for_family(
         min_liquidity_quantile=defaults.get("min_liquidity_quantile"),
         infer_cap_fields=bool(defaults.get("infer_cap_fields", True)),
     )
+    panel_index = data["close"].index
+    panel_dates = panel_index.get_level_values("datetime")
+    evaluation_mask = pd.Series(True, index=panel_index)
+    if evaluation_start is not None:
+        evaluation_mask &= panel_dates >= pd.Timestamp(evaluation_start)
+    if evaluation_end is not None:
+        evaluation_mask &= panel_dates <= pd.Timestamp(evaluation_end)
+    evaluation_index = panel_index[evaluation_mask.to_numpy()]
+    meta.update(
+        {
+            "panel_index": evaluation_index,
+            "rows_after_filter": int(len(evaluation_index)),
+            "instruments_after_filter": int(
+                evaluation_index.get_level_values("instrument").nunique()
+            ),
+            "computation_start": str(panel_dates.min().date()),
+            "computation_end": str(panel_dates.max().date()),
+            "computation_rows": int(len(panel_index)),
+            "evaluation_start": str(evaluation_start or ""),
+            "evaluation_end": str(evaluation_end or ""),
+        }
+    )
     settings = {
         "panel_path": effective_panel_path,
         "benchmark_path": effective_benchmark,
-        "start": start or defaults.get("start"),
-        "end": end or defaults.get("end"),
+        "start": evaluation_start,
+        "end": evaluation_end,
         "horizon": int(defaults.get("horizon", 5)),
+        "portfolio_mode": str(defaults.get("portfolio_mode", "legacy_forward_label")),
         "n_groups": int(defaults.get("n_groups", 5)),
         "pure_mode": str(defaults.get("pure_mode", "none")),
         "cost_bps": float(defaults.get("cost_bps", 10.0)),
