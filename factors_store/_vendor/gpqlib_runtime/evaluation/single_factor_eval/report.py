@@ -84,6 +84,8 @@ def build_summary_row(result: dict[str, Any]) -> dict[str, Any]:
         "best_group": group.get("best_group"),
         "worst_group": group.get("worst_group"),
         "portfolio_mode": group.get("portfolio_mode"),
+        "portfolio_metrics_valid": group.get("portfolio_metrics_valid"),
+        "portfolio_metrics_status": group.get("portfolio_metrics_status"),
         "portfolio_return_horizon_sessions": group.get("portfolio_return_horizon_sessions"),
         "execution_timing": group.get("execution_timing"),
         "benchmark_source": group.get("benchmark_source"),
@@ -106,6 +108,9 @@ def build_summary_row(result: dict[str, Any]) -> dict[str, Any]:
         "quantile_valid_portfolio_return_fraction": group.get("quantile_valid_portfolio_return_fraction"),
         "quantile_first_valid_portfolio_date": group.get("quantile_first_valid_portfolio_date"),
         "quantile_last_valid_portfolio_date": group.get("quantile_last_valid_portfolio_date"),
+        "quantile_first_valid_execution_date": group.get("quantile_first_valid_execution_date"),
+        "quantile_last_valid_exit_date": group.get("quantile_last_valid_exit_date"),
+        "quantile_portfolio_state_invalidation_reason": group.get("quantile_portfolio_state_invalidation_reason"),
         "quantile_missing_price_failure_dates": group.get("quantile_missing_price_failure_dates"),
         "quantile_portfolio_state_invalidated": group.get("quantile_portfolio_state_invalidated"),
         "quantile_portfolio_state_invalidation_date": group.get("quantile_portfolio_state_invalidation_date"),
@@ -148,6 +153,10 @@ def build_summary_row(result: dict[str, Any]) -> dict[str, Any]:
         "source_run_name": metrics.get("source_run_name"),
         "source_candidates_csv": metrics.get("source_candidates_csv"),
     }
+    # Explicitly named audit columns survive CSV export; canonical consumers
+    # (archive, prompt feedback and memory) select only the unprefixed fields.
+    row.update({f"partial_{key}": value
+                for key, value in metrics.get("partial_portfolio_diagnostics", {}).items()})
     alpha = metrics.get("alphalens", {}) or {}
     if isinstance(alpha, dict):
         if "n_rows_clean_factor" in alpha:

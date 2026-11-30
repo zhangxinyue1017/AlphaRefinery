@@ -15,7 +15,7 @@ from ..contract import CORE_FIELDS, EXPECTED_INDEX_NAMES
 PANEL_FIELDS = CORE_FIELDS
 
 
-def normalize_alpaca_bars(frame: pd.DataFrame) -> pd.DataFrame:
+def normalize_alpaca_bars(frame: pd.DataFrame, *, allow_missing_vwap: bool = False) -> pd.DataFrame:
     '''Convert an Alpaca ``BarSet.df`` frame to the AlphaRefinery contract.'''
 
     if not isinstance(frame, pd.DataFrame) or frame.empty:
@@ -40,7 +40,7 @@ def normalize_alpaca_bars(frame: pd.DataFrame) -> pd.DataFrame:
     normalized["instrument"] = work[symbol_col].astype(str).str.strip().str.upper()
     normalized = normalized.set_index(list(EXPECTED_INDEX_NAMES)).sort_index()
     normalized = normalized.loc[:, list(PANEL_FIELDS)]
-    validate_panel(normalized)
+    validate_panel(normalized, allow_missing_vwap=allow_missing_vwap)
     return normalized
 
 
@@ -48,6 +48,7 @@ def validate_panel(
     panel: pd.DataFrame,
     *,
     expected_symbols: Iterable[str] | None = None,
+    allow_missing_vwap: bool = False,
 ) -> dict[str, object]:
     '''Validate the daily OHLCV panel and return compact coverage diagnostics.'''
 
@@ -70,9 +71,10 @@ def validate_panel(
 
     values = panel.loc[:, list(PANEL_FIELDS)].apply(pd.to_numeric, errors="coerce")
     missing_values = {field: int(values[field].isna().sum()) for field in PANEL_FIELDS}
-    if any(missing_values.values()):
+    required = [field for field in PANEL_FIELDS if field != "vwap" or not allow_missing_vwap]
+    if any(missing_values[field] for field in required):
         raise ValueError(f"panel contains missing required values: {missing_values}")
-    if not np.isfinite(values.to_numpy(dtype=float)).all():
+    if not np.isfinite(values[required].to_numpy(dtype=float)).all() or np.isinf(values["vwap"]).any():
         raise ValueError("panel contains non-finite OHLCV values")
 
     price_fields = ["open", "high", "low", "close", "vwap"]
@@ -120,10 +122,10 @@ def validate_panel(
     }
 
 
-def save_panel(panel: pd.DataFrame, path: str | Path) -> dict[str, object]:
+def save_panel(panel: pd.DataFrame, path: str | Path, *, allow_missing_vwap: bool = False) -> dict[str, object]:
     '''Validate and save one Parquet panel.'''
 
-    report = validate_panel(panel)
+    report = validate_panel(panel, allow_missing_vwap=allow_missing_vwap)
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
     panel.to_parquet(output)

@@ -128,7 +128,7 @@ def evaluate_factor(
 
 def build_price_panel(
     data: dict[str, pd.Series],
-    fields: tuple[str, ...] = ("close", "open", "benchmark_open"),
+    fields: tuple[str, ...] = ("close", "open", "benchmark_open", "volume"),
 ) -> pd.DataFrame:
     parts: dict[str, pd.Series] = {}
     for field in fields:

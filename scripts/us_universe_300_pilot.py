@@ -275,7 +275,9 @@ def _calendar_sessions(client: object, *, start: str, end: str) -> list[str]:
     return [str(row.date) for row in rows]
 
 
-def filter_invalid_raw_bars(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, object]]:
+def filter_invalid_raw_bars(
+    frame: pd.DataFrame, *, allow_missing_vwap: bool = False
+) -> tuple[pd.DataFrame, dict[str, object]]:
     '''Remove invalid provider rows without filling any price or VWAP value.'''
 
     work = frame.reset_index()
@@ -286,19 +288,23 @@ def filter_invalid_raw_bars(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
         index=numeric.index,
         columns=numeric.columns,
     )
+    required = [field for field in fields if field != "vwap" or not allow_missing_vwap]
+    prices = [field for field in ("open", "high", "low", "close", "vwap")
+              if field != "vwap" or not allow_missing_vwap]
     reason_masks: dict[str, pd.Series] = {
-        "non_finite_required_value": ~finite.all(axis=1),
+        "non_finite_required_value": ~finite[required].all(axis=1),
         "nonpositive_open": numeric["open"] <= 0,
         "nonpositive_high": numeric["high"] <= 0,
         "nonpositive_low": numeric["low"] <= 0,
         "nonpositive_close": numeric["close"] <= 0,
         "negative_volume": numeric["volume"] < 0,
-        "nonpositive_vwap": numeric["vwap"] <= 0,
         "high_below_price": numeric["high"] + 1e-8
-        < numeric[["open", "low", "close", "vwap"]].max(axis=1),
+        < numeric[prices].max(axis=1),
         "low_above_price": numeric["low"] - 1e-8
-        > numeric[["open", "high", "close", "vwap"]].min(axis=1),
+        > numeric[prices].min(axis=1),
     }
+    if not allow_missing_vwap:
+        reason_masks["nonpositive_vwap"] = numeric["vwap"] <= 0
     invalid = pd.Series(False, index=work.index)
     for mask in reason_masks.values():
         invalid |= mask.fillna(True)
@@ -323,7 +329,15 @@ def filter_invalid_raw_bars(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
         "examples": examples,
         "policy": "drop complete invalid row; do not fill or fabricate any field",
     }
-    return frame.loc[~invalid.to_numpy()].copy(), diagnostics
+    clean = frame.copy()
+    if allow_missing_vwap:
+        bad_vwap = (~finite["vwap"] | (numeric["vwap"] <= 0)
+                    | (numeric["vwap"] < numeric["low"] - 1e-8)
+                    | (numeric["vwap"] > numeric["high"] + 1e-8))
+        clean.loc[bad_vwap.to_numpy(), "vwap"] = np.nan
+        diagnostics["vwap_values_masked"] = int(bad_vwap.sum())
+        diagnostics["policy"] = "reject invalid OHLCV; mask invalid VWAP independently"
+    return clean.loc[~invalid.to_numpy()].copy(), diagnostics
 
 
 def download(args: argparse.Namespace) -> int:
@@ -497,7 +511,8 @@ def audit(args: argparse.Namespace) -> int:
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     panel = pd.read_parquet(panel_path).sort_index()
     symbols = [str(item["symbol"]) for item in manifest["assets"]]
-    contract = validate_panel(panel, expected_symbols=symbols)
+    contract = validate_panel(panel, expected_symbols=symbols,
+                              allow_missing_vwap=bool(metadata.get("allow_missing_vwap", False)))
 
     calendar = pd.DatetimeIndex(
         pd.to_datetime(metadata["authoritative_calendar"]["sessions"])
@@ -642,6 +657,116 @@ def audit(args: argparse.Namespace) -> int:
     return 0
 
 
+# Targeted, evidence-dated exclusions only; see docs/us_research_reliability.md.
+# Do not join pre-IPO/reused tickers or unverified corporate-action histories.
+IDENTITY_STARTS = {
+    "PRME": "2022-10-20", "LION": "2025-05-07", "BV": "2018-06-28",
+    "CAI": "2025-06-18", "WLTH": "2025-12-12", "BHVN": "2022-10-04",
+}
+
+
+def quarantine_research_rows(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    dates = panel.index.get_level_values("datetime")
+    symbols = panel.index.get_level_values("instrument")
+    reasons = pd.Series("", index=panel.index)
+    for symbol, start in IDENTITY_STARTS.items():
+        reasons.loc[(symbols == symbol) & (dates < pd.Timestamp(start))] = "unverified_pre_current_identity"
+    reasons.loc[(symbols == "UBS") & (dates == pd.Timestamp("2022-08-30"))] = "unresolved_low_price_anomaly"
+    excluded = reasons.ne("")
+    return panel.loc[~excluded].copy(), panel.loc[excluded].assign(quarantine_reason=reasons[excluded])
+
+
+def repair(args: argparse.Namespace) -> int:
+    """Rebuild separately from frozen bars plus bounded, cached missing-bar evidence."""
+    if args.output.resolve() in {args.panel.resolve(), args.source_cache.resolve()}:
+        raise ValueError("repair output must be separate from input evidence")
+    original = pd.read_parquet(args.panel)
+    metadata = json.loads(args.panel.with_suffix(".metadata.json").read_text())
+    validation = json.loads(args.panel.with_suffix(".validation.json").read_text())
+    manifest = _load_manifest(args.manifest)
+    if file_sha256(args.panel) != metadata["panel_sha256"]:
+        raise ValueError("source panel checksum mismatch")
+    if file_sha256(args.manifest) != metadata["universe_manifest_sha256"]:
+        raise ValueError("frozen manifest checksum mismatch")
+    if args.output.exists() or args.output.with_suffix(".metadata.json").exists():
+        raise FileExistsError("repair output already exists; choose a fresh output path")
+    affected = {r["symbol"] for r in validation["missingness"]["by_symbol"]
+                if r["stock_specific_missing_sessions"]}
+    affected.update(r["symbol"] for b in metadata["batches"]
+                    for r in b["invalid_bars_removed"]["examples"])
+    if not affected <= {r["symbol"] for r in manifest["assets"]}:
+        raise ValueError("repair symbols must belong to the frozen manifest")
+    cache = args.source_cache
+    if not cache.exists():
+        if not args.fetch_missing:
+            raise FileNotFoundError("source cache absent; explicitly use --fetch-missing for bounded Alpaca reads")
+        from alpaca.data.historical import StockHistoricalDataClient
+        _load_credential_file(args.env_file)
+        key, secret = os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY")
+        if not key or not secret:
+            raise AlpacaDataError("Alpaca credentials unavailable")
+        client = StockHistoricalDataClient(key, secret)
+        client._retry = 0
+        original_get = client.get
+        count = 0
+
+        def bounded_get(*positional, **keywords):
+            nonlocal count
+            if count >= 15:
+                raise RuntimeError("repair reached its 15-request bound")
+            count += 1
+            return original_get(*positional, **keywords)
+
+        client.get = bounded_get
+        started = time.perf_counter()
+        raw = fetch_daily_stock_bars(symbols=sorted(affected), start=metadata["requested_start"],
+                                    end=metadata["requested_end"], feed="sip", adjustment="split", client=client)
+        ubs = fetch_daily_stock_bars(symbols=["UBS"], start="2022-08-29", end="2022-08-31",
+                                    feed="sip", adjustment="split", client=client)
+        raw = pd.concat([raw, ubs]).sort_index()
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        raw.to_parquet(cache)
+        _write_json(cache.with_suffix(".json"), {
+            "symbols": sorted(affected), "start": metadata["requested_start"], "end": metadata["requested_end"],
+            "additional_query": "UBS 2022-08-29 through 2022-08-31", "feed": "sip", "adjustment": "split",
+            "http_requests": count, "retry_count": 0, "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "duration_seconds": time.perf_counter() - started, "sha256": file_sha256(cache),
+        })
+    cache_meta = json.loads(cache.with_suffix(".json").read_text())
+    if file_sha256(cache) != cache_meta["sha256"]:
+        raise ValueError("source cache checksum mismatch")
+    clean, diagnostics = filter_invalid_raw_bars(pd.read_parquet(cache), allow_missing_vwap=True)
+    normalized = normalize_alpaca_bars(clean, allow_missing_vwap=True)
+    if not set(normalized.index.get_level_values("instrument")) <= {r["symbol"] for r in manifest["assets"]}:
+        raise ValueError("cached symbols are outside the frozen universe")
+    if not normalized.index.get_level_values("datetime").isin(
+        pd.to_datetime(metadata["authoritative_calendar"]["sessions"])
+    ).all():
+        raise ValueError("cached dates are outside the frozen session grid")
+    # A new response may revise historical bars: retain all frozen observations.
+    additions = normalized.loc[~normalized.index.isin(original.index)]
+    combined = pd.concat([original, additions]).sort_index()
+    panel, quarantine = quarantine_research_rows(combined)
+    save_panel(panel, args.output, allow_missing_vwap=True)
+    quarantine.to_parquet(args.output.with_suffix(".quarantine.parquet"))
+    overlap = normalized.index.intersection(original.index)
+    revised = (normalized.loc[overlap].ne(original.loc[overlap])).any(axis=1)
+    metadata.update({
+        "version": 2, "parent_panel_sha256": file_sha256(args.panel), "panel_sha256": file_sha256(args.output),
+        "row_count": len(panel), "panel_file_bytes": args.output.stat().st_size, "allow_missing_vwap": True,
+        "repair": {"source_cache": str(cache), "source_cache_sha256": file_sha256(cache),
+                   "source_request": cache_meta, "added_rows_before_quarantine": len(additions),
+                   "source_revisions_not_applied": int(revised.sum()), "validation": diagnostics,
+                   "quarantined_rows": len(quarantine),
+                   "quarantine_sha256": file_sha256(args.output.with_suffix(".quarantine.parquet")),
+                   "quarantine_by_symbol": quarantine.groupby(level="instrument").size().to_dict(),
+                   "identity_starts": IDENTITY_STARTS},
+    })
+    _write_json(args.output.with_suffix(".metadata.json"), metadata)
+    print(f"saved_panel={args.output} rows={len(panel)} added={len(additions)} quarantined={len(quarantine)}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -673,6 +798,15 @@ def build_parser() -> argparse.ArgumentParser:
     audit_parser.add_argument("--jump-threshold", type=float, default=0.5)
     audit_parser.add_argument("--intraday-ratio-threshold", type=float, default=1.5)
     audit_parser.set_defaults(func=audit)
+
+    repair_parser = subparsers.add_parser("repair", help="rebuild separately from frozen data and cached evidence")
+    repair_parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    repair_parser.add_argument("--panel", type=Path, default=DEFAULT_PANEL)
+    repair_parser.add_argument("--output", type=Path, required=True)
+    repair_parser.add_argument("--source-cache", type=Path, required=True)
+    repair_parser.add_argument("--fetch-missing", action="store_true")
+    repair_parser.add_argument("--env-file", default=PROJECT_ROOT / "api_keys.env")
+    repair_parser.set_defaults(func=repair)
     return parser
 
 

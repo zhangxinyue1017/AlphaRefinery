@@ -362,6 +362,8 @@ def _candidate_decision(
 
     if str(row.get("role")) != "candidate":
         return str(row.get("role", "")), "baseline row"
+    if row.get("portfolio_metrics_valid") == False:
+        return "research_drop", "incomplete portfolio coverage; partial diagnostics are not full-window metrics"
     if parent is None or not _has_reference_metrics(parent):
         return "research_drop", "missing parent baseline"
     if pd.notna(row.get("error")) and str(row.get("error")).strip():
@@ -559,6 +561,7 @@ def _ensure_keep_floor(
         & decorrelation_gate.ne("drop")
         & decorrelation_gate.ne("suppress_high_corr_reference")
         & decorrelation_keep_allowed
+        & work.get("portfolio_metrics_valid", pd.Series(True, index=work.index)).ne(False)
     )
     fallback_df = work.loc[fallback_mask].copy()
     if fallback_df.empty:
@@ -709,4 +712,3 @@ def _assign_winners(
             + (f"; {base_reason}" if base_reason else "")
         )
     return work
-

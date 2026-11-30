@@ -363,6 +363,11 @@ def compute_next_open_backtest(
         pd.to_datetime(factor.index.get_level_values("datetime").unique())
     ).sort_values()
     open_wide = price_panel["open"].unstack("instrument").reindex(factor_dates)
+    if "volume" in price_panel:
+        # A zero-volume provider bar is not evidence of an executable open.
+        # Preserve source OHLCV for inspection, but never create a fill from it.
+        volume = price_panel["volume"].unstack("instrument").reindex_like(open_wide)
+        open_wide = open_wide.where(np.isfinite(volume) & (volume > 0))
     factor_wide = factor.unstack("instrument").reindex(factor_dates)
     instruments = factor_wide.columns.union(open_wide.columns)
     open_wide = open_wide.reindex(columns=instruments)
@@ -684,6 +689,14 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
         "last_valid_portfolio_date": (
             str(pd.Timestamp(valid_portfolio_dates.max()).date()) if len(valid_portfolio_dates) else ""
         ),
+        "first_valid_execution_date": (
+            str(pd.Timestamp(eligible.loc[valid_portfolio, "execution_date"].iloc[0]).date())
+            if len(valid_portfolio_dates) else ""
+        ),
+        "last_valid_exit_date": (
+            str(pd.Timestamp(eligible.loc[valid_portfolio, "exit_date"].iloc[-1]).date())
+            if len(valid_portfolio_dates) else ""
+        ),
         "missing_price_failure_dates": float(missing_price_failures.sum()) if len(missing_price_failures) else 0.0,
         "portfolio_state_invalidated": bool(len(invalidation_dates)),
         "portfolio_state_invalidation_date": (
@@ -703,6 +716,9 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
             str(first_invalidation["portfolio_failure_instruments"])
             if first_invalidation is not None
             else ""
+        ),
+        "portfolio_state_invalidation_reason": (
+            str(first_invalidation["portfolio_failure_reason"]) if first_invalidation is not None else ""
         ),
     }
 
@@ -1097,6 +1113,7 @@ def run_single_factor_backtest(
             long_only_daily,
             benchmark_returns=benchmark_returns,
         )
+        performance_keys = tuple(group_metrics)
         group_nav = (1.0 + group_returns).cumprod()
         coverage_summary = summarize_quantile_coverage(quantile_coverage)
         universe_summary = summarize_return_series(universe_reference)
@@ -1132,6 +1149,20 @@ def run_single_factor_backtest(
         group_metrics["benchmark_valid_dates"] = float(
             benchmark_returns.notna().sum()
         ) if benchmark_returns is not None else 0.0
+        # Canonical metrics feed decisions, archive, prompts and memory. A
+        # dropna summary of a truncated NAV is only a partial-period diagnostic.
+        complete = (coverage_summary["holding_window_dates"] > 0
+                    and coverage_summary["valid_portfolio_return_fraction"] == 1.0
+                    and not coverage_summary["portfolio_state_invalidated"])
+        group_metrics["portfolio_metrics_valid"] = bool(complete)
+        group_metrics["portfolio_metrics_status"] = "complete" if complete else "incomplete_portfolio_coverage"
+        if not complete:
+            metrics["partial_portfolio_diagnostics"] = {
+                "status": "partial_period_only_not_research_feedback",
+                **{key: group_metrics[key] for key in performance_keys},
+            }
+            for key in performance_keys:
+                group_metrics[key] = "" if isinstance(group_metrics[key], str) else float("nan")
         metrics["legacy_group_backtest"] = legacy_metrics
         metrics["group_backtest"] = group_metrics
         tables.update(

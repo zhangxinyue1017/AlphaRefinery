@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import unittest
+import sqlite3
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -12,6 +15,12 @@ from factors_store._vendor.gpqlib_runtime.evaluation.single_factor_eval.single_f
     summarize_group_backtest,
     summarize_quantile_coverage,
 )
+from factors_store._vendor.gpqlib_runtime.evaluation.single_factor_eval.report import build_summary_row
+from factors_store.llm_refine.evaluation.decisions import _candidate_decision, _ensure_keep_floor
+from factors_store.llm_refine.core.archive import insert_evaluations
+from factors_store.llm_refine.core.seed_loader import load_seed_pool
+from factors_store.llm_refine.memory.builder import _metric_snapshot
+from factors_store.llm_refine.prompting.prompt_builder import _format_metric_line
 
 
 def _fixture() -> tuple[pd.Series, pd.DataFrame, pd.Series, pd.DataFrame]:
@@ -48,6 +57,66 @@ def _fixture() -> tuple[pd.Series, pd.DataFrame, pd.Series, pd.DataFrame]:
 
 
 class ResearchEvaluationCorrectnessTests(unittest.TestCase):
+    def test_zero_volume_prices_cannot_supply_entry_or_exit_fills(self) -> None:
+        factor, prices, _, _ = _fixture()
+        sessions = factor.index.get_level_values("datetime").unique()
+        prices["volume"] = 100.
+        prices.loc[(sessions[2], "S6"), "volume"] = 0.
+        result = compute_next_open_backtest(factor, prices, n_groups=3, min_stocks=6)
+        self.assertEqual(result[4].iloc[0]["portfolio_failure_reason"], "missing_selected_exit_open")
+        self.assertEqual(result[4].iloc[1]["valid_stock_count"], 5)
+        self.assertTrue(result[1]["long_short_net"].isna().all())
+        self.assertTrue(prices["open"].notna().all())  # No source values mutated.
+
+    def test_partial_metrics_cannot_enter_decisions_archive_prompt_or_memory(self) -> None:
+        factor, prices, label, exposures = _fixture()
+        sessions = factor.index.get_level_values("datetime").unique()
+        prices.loc[(sessions[4], "S6"), "open"] = np.nan
+        result = run_single_factor_backtest(
+            factor=factor, price_panel=prices, label=label, exposures=exposures,
+            config=BacktestConfig(n_groups=3, min_stocks=6, pure_mode="none", portfolio_mode="next_open_daily"),
+        )
+        row = build_summary_row(result)
+        self.assertEqual(row["quantile_holding_window_dates"], 4)
+        self.assertEqual(row["quantile_valid_portfolio_return_dates"], 2)
+        self.assertEqual(row["quantile_first_valid_execution_date"], str(sessions[1].date()))
+        self.assertEqual(row["quantile_last_valid_exit_date"], str(sessions[3].date()))
+        self.assertFalse(row["portfolio_metrics_valid"])
+        self.assertTrue(np.isfinite(row["partial_net_ann_return"]))
+        self.assertNotIn("partial_net_ann_return", _metric_snapshot(row))
+        self.assertTrue(np.isfinite(result["metrics"]["partial_portfolio_diagnostics"]["net_ann_return"]))
+        self.assertTrue(np.isfinite(row["quick_rank_ic_mean"]))
+        for key in ("net_ann_return", "net_sharpe", "mean_turnover", "net_excess_ann_return"):
+            self.assertTrue(np.isnan(row[key]))
+            self.assertTrue(np.isnan(_metric_snapshot(row)[key]))
+        row.update(role="candidate", expression="fixed", candidate_id="fixture")
+        decision, reason = _candidate_decision(pd.Series(row), pd.Series(row))
+        self.assertEqual(decision, "research_drop")
+        row.update(decision=decision, decision_reason=reason)
+        # Even the broad-stage keep floor cannot rescue invalid evaluation input.
+        kept = _ensure_keep_floor(pd.DataFrame([row]), stage_mode="new_family_broad")
+        self.assertEqual(kept.iloc[0]["decision"], "research_drop")
+        family = load_seed_pool("config/us_research_300_pilot.yaml").get_family("open_volume_correlation")
+        feedback = _format_metric_line("fixture", row, family)
+        self.assertIn("Sharpe=NA", feedback)
+        self.assertIn("AnnReturn=NA", feedback)
+        with tempfile.TemporaryDirectory() as temp:
+            db = Path(temp) / "archive.db"
+            insert_evaluations(db_path=db, run_id="fixture", rows=[row])
+            with sqlite3.connect(db) as conn:
+                archived = conn.execute("SELECT net_sharpe, net_ann_return, mean_turnover, decision FROM evaluations").fetchone()
+            self.assertEqual(archived, (None, None, None, "research_drop"))
+
+    def test_complete_portfolio_metrics_remain_available(self) -> None:
+        factor, prices, label, exposures = _fixture()
+        result = run_single_factor_backtest(
+            factor=factor, price_panel=prices, label=label, exposures=exposures,
+            config=BacktestConfig(n_groups=3, min_stocks=6, pure_mode="none", portfolio_mode="next_open_daily"),
+        )
+        self.assertTrue(result["metrics"]["group_backtest"]["portfolio_metrics_valid"])
+        self.assertTrue(np.isfinite(result["metrics"]["group_backtest"]["net_ann_return"]))
+        self.assertNotIn("partial_portfolio_diagnostics", result["metrics"])
+
     def test_next_open_alignment_nonoverlap_and_cost(self) -> None:
         factor, price_panel, _label, _exposures = _fixture()
         result = compute_next_open_backtest(
