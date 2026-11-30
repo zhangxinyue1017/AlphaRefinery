@@ -97,7 +97,7 @@ def rolling_summary(ic: pd.Series, window: int) -> pd.DataFrame:
 def summarize_ic_profile(
     ic: pd.Series,
     rolling_window: int = 60,
-) -> tuple[dict[str, float], pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+) -> tuple[dict[str, Any], pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     clean = ic.dropna()
     monthly = period_summary(clean, "M")
     yearly = period_summary(clean, "Y")
@@ -118,6 +118,8 @@ def summarize_ic_profile(
         else float("nan"),
         "n_days_total": float(ic.shape[0]),
         "n_days_valid": float(clean.shape[0]),
+        "first_valid_date": str(pd.Timestamp(clean.index.min()).date()) if len(clean) else "",
+        "last_valid_date": str(pd.Timestamp(clean.index.max()).date()) if len(clean) else "",
         "monthly_positive_rate": float((monthly["mean_ic"] > 0).mean()) if len(monthly) else float("nan"),
         "yearly_positive_rate": float((yearly["mean_ic"] > 0).mean()) if len(yearly) else float("nan"),
         "best_month_mean_ic": float(monthly["mean_ic"].max()) if len(monthly) else float("nan"),
@@ -398,9 +400,14 @@ def compute_next_open_backtest(
             "formed_groups": 0,
             "valid_grouping": False,
             "valid_portfolio_return": False,
+            "portfolio_state_valid_before": portfolio_state_valid,
+            "portfolio_state_valid_after": portfolio_state_valid,
+            "portfolio_failure_reason": "",
+            "portfolio_failure_instruments": "",
         }
         coverage.update({f"{label}_size": 0 for label in group_labels})
         if pos + 2 >= len(factor_dates):
+            coverage["portfolio_failure_reason"] = "no_complete_holding_window"
             coverage_rows.append(coverage)
             continue
 
@@ -453,6 +460,10 @@ def compute_next_open_backtest(
             entry_open.reindex(held_instruments).notna().all()
             and np.isfinite(entry_open.reindex(held_instruments)).all()
         )
+        missing_held_entry = entry_open.reindex(held_instruments)
+        missing_held_entry = missing_held_entry.index[
+            missing_held_entry.isna() | ~np.isfinite(missing_held_entry)
+        ]
 
         if group_ids is not None:
             coverage["formed_groups"] = int(group_ids.nunique())
@@ -482,6 +493,9 @@ def compute_next_open_backtest(
 
             selected = target_weights[target_weights != 0.0].index
             selected_returns = holding_returns.reindex(selected)
+            missing_selected_exit = selected_returns.index[
+                selected_returns.isna() | ~np.isfinite(selected_returns)
+            ]
             if (
                 portfolio_state_valid
                 and held_entry_available
@@ -515,6 +529,16 @@ def compute_next_open_backtest(
             else:
                 # A missing required exit price invalidates the whole holding
                 # period. No return, fill, turnover, or cost is fabricated.
+                if not portfolio_state_valid:
+                    coverage["portfolio_failure_reason"] = "portfolio_state_previously_invalid"
+                elif not held_entry_available:
+                    coverage["portfolio_failure_reason"] = "missing_held_entry_open"
+                    coverage["portfolio_failure_instruments"] = ",".join(map(str, missing_held_entry))
+                elif not len(selected):
+                    coverage["portfolio_failure_reason"] = "empty_selected_portfolio"
+                else:
+                    coverage["portfolio_failure_reason"] = "missing_selected_exit_open"
+                    coverage["portfolio_failure_instruments"] = ",".join(map(str, missing_selected_exit))
                 portfolio_state_valid = False
 
             if eligible_returns.notna().all() and np.isfinite(eligible_returns).all():
@@ -537,7 +561,13 @@ def compute_next_open_backtest(
                 prev_long_only_weights = pd.Series(0.0, index=instruments, dtype=float)
                 coverage["valid_portfolio_return"] = True
             else:
+                coverage["portfolio_failure_reason"] = "missing_held_entry_open"
+                coverage["portfolio_failure_instruments"] = ",".join(map(str, missing_held_entry))
                 portfolio_state_valid = False
+        elif not portfolio_state_valid:
+            coverage["portfolio_failure_reason"] = "portfolio_state_previously_invalid"
+        else:
+            coverage["portfolio_failure_reason"] = "invalid_grouping_no_open_position"
 
         if benchmark_open is not None:
             benchmark_entry = benchmark_open.loc[execution_date]
@@ -572,6 +602,7 @@ def compute_next_open_backtest(
                 "long_only_net": long_only_net,
             }
         )
+        coverage["portfolio_state_valid_after"] = portfolio_state_valid
         coverage_rows.append(coverage)
 
     group_returns = pd.DataFrame(group_rows, columns=group_labels)
@@ -609,12 +640,28 @@ def compute_next_open_backtest(
     )
 
 
-def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, float]:
+def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
     holding_window = coverage["execution_date"].notna() & coverage["exit_date"].notna()
     eligible = coverage.loc[holding_window]
     valid = eligible["valid_grouping"].astype(bool) if len(eligible) else pd.Series(dtype=bool)
     group_size_cols = [col for col in coverage.columns if col.startswith("G") and col.endswith("_size")]
     valid_sizes = eligible.loc[valid, group_size_cols].replace(0, np.nan) if len(eligible) else pd.DataFrame()
+    valid_portfolio = (
+        eligible["valid_portfolio_return"].astype(bool)
+        if len(eligible)
+        else pd.Series(dtype=bool)
+    )
+    valid_portfolio_dates = eligible.index[valid_portfolio] if len(eligible) else pd.DatetimeIndex([])
+    reasons = eligible["portfolio_failure_reason"].fillna("").astype(str) if len(eligible) else pd.Series(dtype=str)
+    missing_price_failures = reasons.str.startswith("missing_") if len(reasons) else pd.Series(dtype=bool)
+    invalidations = (
+        eligible["portfolio_state_valid_before"].astype(bool)
+        & ~eligible["portfolio_state_valid_after"].astype(bool)
+        if len(eligible)
+        else pd.Series(dtype=bool)
+    )
+    invalidation_dates = eligible.index[invalidations] if len(eligible) else pd.DatetimeIndex([])
+    first_invalidation = eligible.loc[invalidations].iloc[0] if len(invalidation_dates) else None
     return {
         "evaluation_dates": float(len(coverage)),
         "holding_window_dates": float(len(eligible)),
@@ -629,6 +676,34 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, float]:
         "median_formed_groups": float(eligible["formed_groups"].median()) if len(eligible) else float("nan"),
         "min_formed_group_size": float(valid_sizes.min(axis=1).min()) if not valid_sizes.empty else float("nan"),
         "max_formed_group_size": float(valid_sizes.max(axis=1).max()) if not valid_sizes.empty else float("nan"),
+        "valid_portfolio_return_dates": float(valid_portfolio.sum()) if len(valid_portfolio) else 0.0,
+        "valid_portfolio_return_fraction": float(valid_portfolio.mean()) if len(valid_portfolio) else float("nan"),
+        "first_valid_portfolio_date": (
+            str(pd.Timestamp(valid_portfolio_dates.min()).date()) if len(valid_portfolio_dates) else ""
+        ),
+        "last_valid_portfolio_date": (
+            str(pd.Timestamp(valid_portfolio_dates.max()).date()) if len(valid_portfolio_dates) else ""
+        ),
+        "missing_price_failure_dates": float(missing_price_failures.sum()) if len(missing_price_failures) else 0.0,
+        "portfolio_state_invalidated": bool(len(invalidation_dates)),
+        "portfolio_state_invalidation_date": (
+            str(pd.Timestamp(invalidation_dates.min()).date()) if len(invalidation_dates) else ""
+        ),
+        "portfolio_state_invalidation_execution_date": (
+            str(pd.Timestamp(first_invalidation["execution_date"]).date())
+            if first_invalidation is not None
+            else ""
+        ),
+        "portfolio_state_invalidation_exit_date": (
+            str(pd.Timestamp(first_invalidation["exit_date"]).date())
+            if first_invalidation is not None
+            else ""
+        ),
+        "portfolio_state_invalidation_instruments": (
+            str(first_invalidation["portfolio_failure_instruments"])
+            if first_invalidation is not None
+            else ""
+        ),
     }
 
 

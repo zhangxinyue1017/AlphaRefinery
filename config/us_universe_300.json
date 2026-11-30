@@ -1,0 +1,6103 @@
+{
+  "asset_snapshot_sha256": "341c0114edb3629befb536464bad6935938e73e5c2e62228fde648da75c9135a",
+  "assets": [
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ca05c7af-bccb-4818-9c4f-3d1947b04cd9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Accel Entertainment, Inc.",
+      "selection_key": "0006c6c3aed2c81d0d17e7f0a9649afac1ce8bc219851057bc2429136ede3545",
+      "selection_rank": 1,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ACEL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ba1cc326-cf8d-4d7c-a49e-8b413555f3d0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Palo Alto Networks, Inc. Common Stock",
+      "selection_key": "0022e57c9007dda14d73c24b92446d6fbc64403b793ab88f553b94063b7ac2ea",
+      "selection_rank": 2,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PANW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1f688063-e2c7-463c-9cf5-ae9124bc4326",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "AH Realty Trust, Inc.",
+      "selection_key": "002644e0abc985127de70371d6734c4bb3efbbe646218ba03fb016797e3792a7",
+      "selection_rank": 3,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AHRT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d3049875-7013-48a2-a0d6-adf4fe2b479a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Sunstone Hotel Investors, Inc.",
+      "selection_key": "0030e354b615fd15ed003fd39bd521dd4790ed8819a70b098cce2f09c3ac775c",
+      "selection_rank": 4,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SHO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "dc8a1979-4f40-4e60-bc92-686687c28c43",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Motorola Solutions, Inc. New",
+      "selection_key": "0046cc0b75ac5eafb7862f25b9c3a0f3ea7b7ee7259a48fa7cdfeee03b80f587",
+      "selection_rank": 5,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MSI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "cd5c9e8e-df7c-435b-b301-c75eae954069",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Nasdaq, Inc. Common Stock",
+      "selection_key": "008fac3c21cf1296a4576f208b5b370f908408ee9ebdae42ab432f15cfe91d3e",
+      "selection_rank": 6,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NDAQ",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "badc472d-332e-4300-8639-e50641afe2fe",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Prime Medicine, Inc. Common Stock",
+      "selection_key": "00bdd1b8427b1b385405761201ad0db289e34bdf932a113fc10c4ad2c6f1fe91",
+      "selection_rank": 7,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PRME",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "057e0c63-54b4-419d-b46a-69051a55d359",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Clover Health Investments, Corp. Class A Common Stock",
+      "selection_key": "00beed3d2ce3faac34d4dac54319449e6c059631b3569a070de7012b61e0433f",
+      "selection_rank": 8,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CLOV",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fb02bb55-b516-46ef-b91d-582104460ef2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "eGain Corporation Common Stock",
+      "selection_key": "00e93ef7015a2500a15f38e3a76a1d3c9ae12f6b2cfe82909f5796498e6ca0b5",
+      "selection_rank": 9,
+      "shortable": true,
+      "status": "active",
+      "symbol": "EGAN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b988bd04-4998-4039-8580-443adf2f7aec",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "DT Midstream, Inc.",
+      "selection_key": "00f0fe97bc0b518cd757d2228c113e8d8fa883530cdc12f1762607d7eef46e99",
+      "selection_rank": 10,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DTM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "5844e247-81fe-414d-95c3-49f692192b91",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "TriSalus Life Sciences, Inc. Common Stock",
+      "selection_key": "00f75409e0ae739f5592e8a9b238ff57c36310355b0eb355457662a81b982bca",
+      "selection_rank": 11,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TLSI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "81f8d43c-9cce-4143-ba0a-03a71e973be5",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Forum Energy Technologies, Inc.",
+      "selection_key": "011e395a97dbfada8e28c3d2007e66c14841ca35dbc1ace8253b3a721e78bbe1",
+      "selection_rank": 12,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FET",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "18db2334-7685-4852-ae53-fe41562bc2a9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Columbia Banking System, Inc. Common Stock",
+      "selection_key": "01364996b78e25412598cb9549fca3baa8c0ffcadb145ca5aea1ea5cea2da929",
+      "selection_rank": 13,
+      "shortable": true,
+      "status": "active",
+      "symbol": "COLB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "caae509d-0797-4704-b4e5-0028c73c802c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "FMC Corporation",
+      "selection_key": "015ae73d5fbd921df7f748e57de9d2f8f7c8563e1b2be46daa2b06d30cd25c32",
+      "selection_rank": 14,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FMC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b9818866-139a-4241-a892-426d4b38dbe7",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "ScanSource, Inc. Common Stock",
+      "selection_key": "0162b2e34d41624f5dba86e351e3c721799d03da6e7d4e1dc271b447440415f1",
+      "selection_rank": 15,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SCSC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "dea98831-d6fe-4d1c-8ad7-49c88650faae",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Timberland Bancorp, Inc. Common Stock",
+      "selection_key": "01831c4fc34f873040cf06da5ae66c8008f25334ac99fabe4576182e6e6f6db3",
+      "selection_rank": 16,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TSBK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "040f979e-8a8f-42ac-893d-c5481b6dadca",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Resideo Technologies, Inc. Common Stock",
+      "selection_key": "01852736003c7afee5855c6cae89b6e1ba1e7c7a44d2af152253dff02742bfbc",
+      "selection_rank": 17,
+      "shortable": true,
+      "status": "active",
+      "symbol": "REZI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "09206e11-e66e-4d8a-87d3-dfbabb931da7",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CSW Industrials, Inc.",
+      "selection_key": "01980b1f9756ada4628063a3bfa1e13570f1e98b3b0374391c0a613fbc1b80c6",
+      "selection_rank": 18,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CSW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "acfa08a3-08d5-4233-b937-8578aef98c89",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Green Brick Partners, Inc",
+      "selection_key": "01ab3103e46e5eb5134b1047f3610eb21868cb0db865492681e83dc4326349b5",
+      "selection_rank": 19,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GRBK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9cf98596-4250-4ecc-bfa1-98e30c72c778",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "SharonAI Holdings, Inc. Class A Common Stock",
+      "selection_key": "01baa41322a0db6616aa671fe6bc0ce7ccf601d8782419cfae931df3f7cbab48",
+      "selection_rank": 20,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SHAZ",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "801aba0d-27f8-4103-a818-3e2680aa870e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Precigen, Inc. Common Stock",
+      "selection_key": "01bd265a6d3a0db1b6340a596269eb925806da65e08ef4f3eb1d8f01f6911dec",
+      "selection_rank": 21,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PGEN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c9f2f890-b758-4caa-8668-43124658a1a9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Klaviyo, Inc.",
+      "selection_key": "01c7519808aeb82080e4ca0d035d937f327891fd217d8f6a673a0a2dd46f7dc2",
+      "selection_rank": 22,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KVYO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "531fe794-77b1-40c7-91dc-6bd1d67ec2fe",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Fidelity National Financial, Inc.",
+      "selection_key": "01f369ad7060f2b901032af9f155c74ae7a1ae96664714736f326d2d9f1c8d38",
+      "selection_rank": 23,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FNF",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6d4f3b18-4f02-4a06-9d3d-9dadcc9bce1b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "PPG Industries, Inc.",
+      "selection_key": "0201c65eb72c19cfe36f32cd7a53c5ff16f02af1d390abacdd1e4d97e525412b",
+      "selection_rank": 24,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PPG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "cbee2ee0-3ae9-46a7-aa73-41f56960a030",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Design Therapeutics, Inc. Common Stock",
+      "selection_key": "0209ddeb8c8326c4d123d25e1370f5a826033ece776476b079104ee3725a6136",
+      "selection_rank": 25,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DSGN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f6738e19-c8c9-43be-9709-02dfe0252603",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Builders FirstSource, Inc.",
+      "selection_key": "0213eba67cf2767957383be2d2a152abbb4c9fcc06e9c93614fda803add77d8e",
+      "selection_rank": 26,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BLDR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3646339e-1f43-4ae2-8bc4-23950153da88",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Bank of Montreal",
+      "selection_key": "0214cdd7ce88976a25cfc04eb32f1e822a1087c533b6db0123bb322bcc2f8202",
+      "selection_rank": 27,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BMO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c4bcff4e-c3b0-481a-a9eb-98600db2ef0a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Entergy Corporation",
+      "selection_key": "02258d49841eb6f3991b36f9544e3bbf2fc3d91ed03f09044d482b253f448dc0",
+      "selection_rank": 28,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ETR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9bace756-e3ad-48de-932e-4690b2960730",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "DTE Energy Company",
+      "selection_key": "022e4d6996339c16bf314b8af12e9808f94560b40da6b7a874a5a571f71af278",
+      "selection_rank": 29,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DTE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "bf349818-9efe-4d59-b413-a35e3b831dbd",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "B2Gold Corp.",
+      "selection_key": "023434b3f8857cd60b642d5b5f9bf342af896c7151602331e60263e875a05567",
+      "selection_rank": 30,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BTG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0501755f-b8e9-4846-97ff-abbb8c8e67fe",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Everest Group, Ltd.",
+      "selection_key": "024306c939319b5391451a426ff9b7504da18f186973bd687641b8f17bfdf887",
+      "selection_rank": 31,
+      "shortable": true,
+      "status": "active",
+      "symbol": "EG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "cfe11c5c-1097-4b31-a912-12361a5c6510",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Riley Exploration Permian, Inc.",
+      "selection_key": "02532b655f31b9bf428f06cd29ad04153d1d2f5f36fd71077c5c04e17a0f55bd",
+      "selection_rank": 32,
+      "shortable": true,
+      "status": "active",
+      "symbol": "REPX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "66da158e-9753-424a-b329-d06ba29ceb86",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Claritev Corporation",
+      "selection_key": "0255e76f66c65e951681a21cc9d2f1e7508cf1d3858b09ffb3a75f6dd9274209",
+      "selection_rank": 33,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CTEV",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "feceed05-1ef4-44ba-9c92-8e26f314fa94",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "S&T Bancorp, Inc. Common Stock",
+      "selection_key": "02664d9df9752f15a7774d08e739c18041eb64251eb4ef665e10ea0b703137f7",
+      "selection_rank": 34,
+      "shortable": true,
+      "status": "active",
+      "symbol": "STBA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "871cca3d-eb11-439c-9de0-cd15e0f663f1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "One Stop Systems, Inc. Common Stock",
+      "selection_key": "026eeb485bad4f0aed23bd458222b0cb23d670df0e11c98c4610b48d1b563c18",
+      "selection_rank": 35,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OSS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "63d19f94-1da7-46ee-a9ae-8b1a527e3ce1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "BRIGHT HORIZONS FAMILY SOLUTIONS INC.",
+      "selection_key": "027491da760433cc6b406a5ce88aa94ce6235f0c9e1ed3a295c90f74820c1a01",
+      "selection_rank": 36,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BFAM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "36e8b3ed-d182-4bbf-9226-9d9953fb4cd7",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MOELIS & COMPANY",
+      "selection_key": "028225dcd75bfa98019aee357f9bcc4a1e5b823baf0778dd569bb65713bdccd6",
+      "selection_rank": 37,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ac4b1970-44ac-4584-a2bc-081b1afe2430",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Allegro MicroSystems, Inc. Common Stock",
+      "selection_key": "0285a15bf0a6b2877af2524d0f33002755b14e57e10308f06be7b54e67ea7041",
+      "selection_rank": 38,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ALGM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c212e219-b17d-4ff1-99dd-30e3896122a3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Pentair plc",
+      "selection_key": "02c986dececde20a5f2306124590377e4f9c980fd38aa249e70e9000f2840331",
+      "selection_rank": 39,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PNR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "20a32091-0978-4fba-ac84-8542944c092d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "iRadimed Corporation Common Stock",
+      "selection_key": "02ce0b73a129aa0894bfd87c885ac1e35577ed1a38e4fbf44550f5f3e9ce7a73",
+      "selection_rank": 40,
+      "shortable": true,
+      "status": "active",
+      "symbol": "IRMD",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b7f45fa8-7969-4ad9-ad77-775880b14278",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "3M Company",
+      "selection_key": "02dd030d558018c01315ed0637df45ca0616458bc94ab50fea30e6fac941b77d",
+      "selection_rank": 41,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MMM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d1745e98-0034-42e7-9c69-050157592347",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Glaukos Corporation",
+      "selection_key": "02e33400af61b2b8620e11b3c762ba130c02d397db998627b3fd9ae4f0581086",
+      "selection_rank": 42,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GKOS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "be02efe5-b7b6-41a3-99bc-ef3f35dbd06c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Adamas Trust, Inc. Common Stock",
+      "selection_key": "02e87fbb71d4947c922edbaeb8a2fb0861424bac05a433e6a875bf6140b03aea",
+      "selection_rank": 43,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ADAM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6db93524-f41a-413b-8819-16b3c31f70ed",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CNO Financial Group, Inc.",
+      "selection_key": "02f9544cfc009867217af8a97218390ba9f27f180c7cb3be12c7490091f0e57d",
+      "selection_rank": 44,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CNO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "a4ddca47-4ea1-4d6c-a786-25eabe23c4bc",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Paylocity Holding Corporation Common Stock",
+      "selection_key": "0301da66cf534119941c97f7d621dd437d310ee016391859c443ee457e3566c4",
+      "selection_rank": 45,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PCTY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9b974048-4fc3-4478-9f1d-bd7f685d83fd",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MapLight Therapeutics, Inc. Common Stock",
+      "selection_key": "030a4ce8c8918c367600c84502729c8f394d6d196cff230c8d253be7cbaba194",
+      "selection_rank": 46,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MPLT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0ac9cc03-e982-449a-925c-55229ce8c57e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "NCR Voyix Corporation",
+      "selection_key": "034f950e0b64b18d2610aea87f01f62bc95606284e061f95b47db27f74f09e64",
+      "selection_rank": 47,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VYX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "cd22e719-5821-4ade-92de-cbce689d8407",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Tango Therapeutics, Inc.",
+      "selection_key": "0359d0fa0bd424a8a4f191a4fb0f71944d108d82c6812e4c56524b21830a6174",
+      "selection_rank": 48,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TNGX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6f35d70d-d7cb-48ce-8d2e-be0c7775228e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Reddit, Inc.",
+      "selection_key": "0367ed70faa1ba34d0ba30b37eacbac0f642051ec223fbf40f5fd85aa41ad48b",
+      "selection_rank": 49,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RDDT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2357d45b-2c16-4528-87b9-ffc70350ad89",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MBIA Inc.",
+      "selection_key": "038cab3369cdd6eecef87846ad30215b3a27d5e24046b66871b8fa2cba5d5beb",
+      "selection_rank": 50,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MBI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9245b9a6-ffe1-4a4b-96c4-a72a638d363c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cavco Industries, Inc. Common Stock When Issued",
+      "selection_key": "038feaaaaa170745937d496d0be2105ffc4b1c58d66901962160075acf3e0b80",
+      "selection_rank": 51,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CVCO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1c206777-976f-42d2-b33e-81386f3d6e7b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "ZipRecruiter, Inc.",
+      "selection_key": "0391a5019ea5234cb60ca835dcf309e34569b25507a6f74cdc2bba8c678dfd82",
+      "selection_rank": 52,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ZIP",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "09192535-21d6-42cf-903d-4abd88f91cad",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "F5, Inc. Common Stock",
+      "selection_key": "03b1299ad9e93eebb454dd8fb145c0345da0f700b30e1de0b093a8c51a3f8f67",
+      "selection_rank": 53,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FFIV",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "73138b99-7451-4cda-8e77-e0f23e460606",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Madison Square Garden Entertainment Corp.",
+      "selection_key": "03e3030ba5810f8f588471245bf8f9ee02187d4d691c9bc8813e00afd72e895d",
+      "selection_rank": 54,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MSGE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ded9fc7a-c4c0-421f-9edc-85549e911631",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "GoodRx Holdings, Inc. Class A Common Stock",
+      "selection_key": "03f666a048ceec4c44d7982f6603cad6a53890a8984232c4078864b4d3f3ff72",
+      "selection_rank": 55,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GDRX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9af5ec24-875e-4405-992b-b26ef3f0c75c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Circle Internet Group, Inc.",
+      "selection_key": "040729171d0458113713f8212579ffc78a0d197950c2a3c5c6d34fd28157060f",
+      "selection_rank": 56,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CRCL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7dee1942-673b-4d43-b356-84e6fe004681",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "SiriusXM Holdings Inc. Common Stock",
+      "selection_key": "041f8892b90b84e3fb6c85f2e49703142539f3cb84ae3891d3c497ad4e7eb920",
+      "selection_rank": 57,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SIRI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8b38e07c-1b9e-49f7-a4e7-aa597b799146",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "AGNT, Inc. Common Stock",
+      "selection_key": "0422c042fe2464fb9164c84b5e77faa5fd75b8cf1087b945af6c7a9760c65670",
+      "selection_rank": 58,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AGNT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8685f152-f189-4bee-9e0b-d93e248e40ff",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Home Bancorp, Inc. Common Stock",
+      "selection_key": "0426ee5ad888ac6b591b440b9c9f00510fdb17881b0f4f1b33a2603c0e6172dc",
+      "selection_rank": 59,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HBCP",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "dc77a6d9-3d4e-4662-b08e-acac68cf7271",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "RxSight, Inc. Common Stock",
+      "selection_key": "042a82c4ab05c4615e4e2404a4062b40f12b95e218735d1fcd1a22ca47ee3bb0",
+      "selection_rank": 60,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RXST",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "cfae5876-5fd7-43ec-8daf-d583ef094a8b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CMS Energy Corporation",
+      "selection_key": "042d8c37f2e63a81e0b96641f7b5fc341ba4f393586b59d13bcddce4c47c9b74",
+      "selection_rank": 61,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CMS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6f825c9d-e839-4539-a64e-cfa7fd71015b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "APA Corporation Common Stock",
+      "selection_key": "043e11ae440a4cca0fc66489ee2d9789ce7a97f1f5125c3ac461d8c6e4f07970",
+      "selection_rank": 62,
+      "shortable": true,
+      "status": "active",
+      "symbol": "APA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "71f8c632-2790-4c74-b0b6-0d4657829028",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "BRC Group Holdings, Inc. Common Stock",
+      "selection_key": "0440bcaf6a72411a7805b3d01b838d9cdc17c06b578cb0f2168c7c398e461e08",
+      "selection_rank": 63,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RILY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7e91534f-ac22-45a8-b884-889e18325475",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Idaho Strategic Resources, Inc.",
+      "selection_key": "0450877e0f8f032a2ea76e0b6f38578131bbf52e6ca6d65672e01bbb10102800",
+      "selection_rank": 64,
+      "shortable": true,
+      "status": "active",
+      "symbol": "IDR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "04f7d8b3-3c40-4e19-ab08-aff850458676",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Workday, Inc. Class A Common Stock",
+      "selection_key": "04814e4c1c9d286d82b04862ad8bac4cdff9df6ab15ef71946ff8629922a01c5",
+      "selection_rank": 65,
+      "shortable": true,
+      "status": "active",
+      "symbol": "WDAY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "062a5484-8dcf-43ba-b21f-b860ff6b4c23",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CBL & Associates Properties, Inc.",
+      "selection_key": "048f742733debdade04c4c153549a48e5c27d847bf261973a6cc4c14776c7d20",
+      "selection_rank": 66,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CBL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4aef0e0d-3454-4794-a54f-e67353f048d2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Republic Airways Holdings Inc. Common Stock",
+      "selection_key": "04bd46e816013a3b92e7d3c6879335670ab9babf6b4029265e5fc837a6227300",
+      "selection_rank": 67,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RJET",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "aff152f1-217a-4f09-b933-c7a04975908a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "INNOVATE Corp.",
+      "selection_key": "04ce19b6d39c089731232e05fc97dc69ce64617261f677951a044a71d0f52f59",
+      "selection_rank": 68,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VATE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e47acf22-5340-477a-a3ac-020b1ed34d12",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Kinder Morgan, Inc.",
+      "selection_key": "04d249e6ac90e16cb0489e50328428a3e60291243027dab07f00656d573c27ca",
+      "selection_rank": 69,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KMI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c12d8862-2ca2-48ca-9fdc-368bace91bd3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Keysight Technologies, Inc.",
+      "selection_key": "04e8be389f6423a6af55515f7683dcb700c5879fab675c48dd793f7ea629f061",
+      "selection_rank": 70,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KEYS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2b7c2791-a531-4242-9b61-2f7bae097c79",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Joby Aviation, Inc.",
+      "selection_key": "04f0f6cbbbaf26c39d1d3c4e557ff443a7628d75f2a4bc9d7bf2ea9d9a600af2",
+      "selection_rank": 71,
+      "shortable": true,
+      "status": "active",
+      "symbol": "JOBY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9008aeea-4f98-4d1d-972d-d2dc9a9c0722",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MANCHESTER UNITED PLC",
+      "selection_key": "04f1345f6768e29627169e708500c80430002d994b2fdf1e9f16c812c0ff88c0",
+      "selection_rank": 72,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MANU",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0beedfed-afb1-44ec-937e-54c27e389b8a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MDU Resources Group, Inc.",
+      "selection_key": "0500bc1aea5c73d4f0b63bcb82cd010c612d7faeaf20ea5db322d8e8f33a420f",
+      "selection_rank": 73,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MDU",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ba8a3cc0-3c9c-4a3f-bf1f-100796b5efe9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "EASTMAN KODAK COMPANY",
+      "selection_key": "0505e0e29f81c2d5fef5243026ce1bd4336ed7649144973d4bc79ed3eaf37d86",
+      "selection_rank": 74,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KODK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0553a09c-751c-46ed-83ce-57361f86393d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "ICL Group Ltd.",
+      "selection_key": "050e0e6f1a9db82830b82a73a7061a13768dd395da9f700e81857aaa60d74f72",
+      "selection_rank": 75,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ICL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "17cd67cb-3032-4878-ad0d-74dab1e56efe",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Alto Neuroscience Inc.",
+      "selection_key": "051cbf8462d2e9538cea954c5a111ebe7bbe6a79f1ccf297b40351e2332672e7",
+      "selection_rank": 76,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ANRO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "374f1a2a-696a-4bdc-8840-0043a8f2328b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Banc of California, Inc.",
+      "selection_key": "056d05956ae06a6b9b89be7d7a848d0e16802694a3d3b546d584367be8120835",
+      "selection_rank": 77,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BANC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2f9e8a74-914c-4b63-90f0-577fd772da6f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Xylem Inc",
+      "selection_key": "0593d3c1af420a88126886d5737af0187d2053d4ff5e77f39d3ae0d87d259baa",
+      "selection_rank": 78,
+      "shortable": true,
+      "status": "active",
+      "symbol": "XYL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "05f56c43-b300-4eb9-8d8c-bd621bf6753a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Glacier Bancorp Inc",
+      "selection_key": "059d47c1379a20153c640889dd65a84b3b74a67fe2ea2a81ad4d46e064bdfad3",
+      "selection_rank": 79,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GBCI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4645875c-120a-4545-812d-1b18208fd04f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "FTAI Infrastructure Inc. Common Stock",
+      "selection_key": "05a4027a82d7917fb75534e609047084b15f4817b821afa63e639d3ebc98d57f",
+      "selection_rank": 80,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FIP",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "13584306-92db-4109-ba1f-65c9549d0721",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Gerdau S.A.",
+      "selection_key": "05b26440e6efc52a410c6f05783254c232fadb04111977b7172fd43840c507c1",
+      "selection_rank": 81,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GGB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "203aecd1-b60d-40de-af17-575eba066cc0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Harrow, Inc. Common Stock",
+      "selection_key": "05b2992d57befd4fb72f94637f581df35ed4130e1786c8a8d1018a09e2492be1",
+      "selection_rank": 82,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HROW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "470c02e2-a501-4aba-9a3a-7238f6fb293e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Fresenius Medical Care AG",
+      "selection_key": "05b9a8eefae1e93f807dbc1eecfd388e2031b47a175a7cbdb5b67532be081895",
+      "selection_rank": 83,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FMS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c7c1a5a9-a2bc-4a34-bacd-602b77bc14e9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Laureate Education, Inc. Common Stock",
+      "selection_key": "05bf09a6a4b9baa72e197285c5f802b73da66806237bba1b8289d0d1b8115c43",
+      "selection_rank": 84,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LAUR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "48c2ae0d-370f-4312-85e7-aa06422bdd04",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Fluence Energy, Inc. Class A Common Stock",
+      "selection_key": "05c98a51b72b6da64a0153daf56ad24f42aca98844d6a1bee9fda4bd5f092b8b",
+      "selection_rank": 85,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FLNC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "411f8bc0-6206-4639-a8a4-6cd8438e01d4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Obsidian Energy Ltd.",
+      "selection_key": "05cc75ac1f375fbf5bdaa1995ab97b6e166beae4ca19cd3053bdfa6ace2c4186",
+      "selection_rank": 86,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OBE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ae697746-2c5b-45d1-bc22-213b422673f1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Burford Capital Limited",
+      "selection_key": "0604d15e78d8345b1ea647cb1e9867aa200ab7c9a1b513a587e92f8391ba15aa",
+      "selection_rank": 87,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BUR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e72fbd29-be6b-43c2-80c6-b6e80d5b23db",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Analog Devices, Inc. Common Stock",
+      "selection_key": "06307f2751fd45268cc9d9a5859880c1561ca7710f8c400293b82aea4ed6aabd",
+      "selection_rank": 88,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ADI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ee0d4372-73d4-41be-b556-de1688e2647c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Aurora Innovation, Inc. Class A Common Stock",
+      "selection_key": "06336b34d10b9b3b4a6dcb23b6d994c86d51ff28f5dd484737d11361119dd802",
+      "selection_rank": 89,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AUR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4c95e7ec-088b-4406-b011-f3db977acb5a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Invesco LTD",
+      "selection_key": "063c3abf074a3219b2d77cf0754da05a9dc7a8043174379a2fc944d16fc7fae1",
+      "selection_rank": 90,
+      "shortable": true,
+      "status": "active",
+      "symbol": "IVZ",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "914ff213-1ed9-46cf-b8cf-8ba649671812",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Delcath Systems, Inc. Common Stock",
+      "selection_key": "06787593eecd5b27a876e183509af8e044db2be1e4d50034daf9049f64b1a227",
+      "selection_rank": 91,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DCTH",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "11921055-9b99-42ad-bb61-b632f0db4b8d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Rithm Capital Corp.",
+      "selection_key": "067d31cc899940b3515d4fcc5f458e702c3b2b288fd902963623fab423fca55d",
+      "selection_rank": 92,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RITM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d8a8dbfb-7285-4817-aa64-2d44ffed5fef",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Editas Medicine, Inc. Common Stock",
+      "selection_key": "069668522261ab261e9de68138fe18be560a044cd28e087671bdc6ab706039e1",
+      "selection_rank": 93,
+      "shortable": true,
+      "status": "active",
+      "symbol": "EDIT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0ffbf7a5-d5ed-4e83-8499-2d58645e4d9c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Edwards Lifesciences Corp",
+      "selection_key": "06a72d5e014428cf7dde0f3e78d84c94516e9ea4baf98846dbd79f9a2a23f6ac",
+      "selection_rank": 94,
+      "shortable": true,
+      "status": "active",
+      "symbol": "EW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c9b2fba0-76eb-48af-aa66-1bb06a0ea806",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Ranpak Holdings Corp.",
+      "selection_key": "06b8ace2dd7570ddbaeac4d3ae27abe1c2d54b08947b002abea46651e626faf2",
+      "selection_rank": 95,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PACK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "afca0434-74da-4b39-9459-8c6fd347e256",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Brady Corporation",
+      "selection_key": "06b96a5bfc71f9c9eba52e59406b0f4ad6b75b273bedd122f59a8f0c7f9e02b5",
+      "selection_rank": 96,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BRC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ee289c17-ee75-4d48-a9ee-505156d93171",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cadence Design Systems, Inc. Common Stock",
+      "selection_key": "06e1bbb02a07bb9d94f54ff1affd3c563aa1a23499ce976e06dbe4fa26661647",
+      "selection_rank": 97,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CDNS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "67c5039e-f8b6-4738-ae48-d6154b4fa91e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Forward Industries, Inc. Common Stock",
+      "selection_key": "06e39439cff286b1a2a24233b48c26ab368e2efe6bd5fe2d3f24331abcd1e4d7",
+      "selection_rank": 98,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FWDI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "616c2c48-5f8e-4f9b-9fe5-4cc80b24cda2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Disc Medicine, Inc. Common Stock",
+      "selection_key": "06efdfdbd5c759d520423651e40d3dd6c09490e85efe9e8d6877be2da6f3c492",
+      "selection_rank": 99,
+      "shortable": true,
+      "status": "active",
+      "symbol": "IRON",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7580c7db-4277-43c8-8c2f-d856181afadb",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Uranium Energy Corp.",
+      "selection_key": "06f109926c43e5810eff0449ede5f439fd7c6c1f61930ab27e8e81ba644dc8fd",
+      "selection_rank": 100,
+      "shortable": true,
+      "status": "active",
+      "symbol": "UEC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1d6067de-231e-4f92-a646-34cd7299c8b5",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Figma, Inc.",
+      "selection_key": "06ffea483140064947e2756a62f4fb04312264d089d656b81926c5ab52011c6e",
+      "selection_rank": 101,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FIG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e1b5b393-7c48-43f3-ac78-89755fbb4552",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Veralto Corporation",
+      "selection_key": "0701e199e8ec98cae216524aa1d4ea640f21ab28637167ed0c35be89cb58212b",
+      "selection_rank": 102,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VLTO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f2f9bcce-66e0-4c22-80fa-2cb2950124fd",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Mirum Pharmaceuticals, Inc. Common Stock",
+      "selection_key": "0703c1eb341f67aa44bd68a196f1d36d607c35211af650372ea6491d74397d8f",
+      "selection_rank": 103,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MIRM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "47c4b3c1-0c6d-4c71-97cf-088dcf04f534",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Trueblue, Inc.",
+      "selection_key": "0708b3be0f0fd6f7bebc19447d5ea2724cc56000e00f9b2253a5bb33b0f61eab",
+      "selection_rank": 104,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TBI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f56cfba3-833e-4ed2-95cc-a8f8756664fa",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "IDEX Corporation",
+      "selection_key": "0716a8b3e24168dc601087438ed47c6335a63d2a6df3aab84656f7685568f378",
+      "selection_rank": 105,
+      "shortable": true,
+      "status": "active",
+      "symbol": "IEX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "36b5e4e5-50ad-431f-bf47-7c8836c8e3df",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Gladstone Investment Corporation Business Development Company",
+      "selection_key": "07280c6359a5fc33e85af5cd4d4c1c93661537a1d85c127ee9899ebb40231512",
+      "selection_rank": 106,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GAIN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "16b20982-0ab3-450b-86a7-6b0dfa3500ce",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Viper Energy, Inc. Class A Common Stock",
+      "selection_key": "074bad1ab5fbe9b7bbb6234cf2d9ee8c7ac6f88ce11fc2213c4f8a58f4fd4ade",
+      "selection_rank": 107,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VNOM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "77365ee7-3bd7-4eba-abff-252633d2c5ad",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Range Resources Corp",
+      "selection_key": "074bd345fa00b9210acd5fde421ecfccab98d857b2f6fc73c37cc19e03289ee1",
+      "selection_rank": 108,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RRC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7faa3846-5f48-4abb-92b7-caf8624e6a41",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Portland General Electric Company",
+      "selection_key": "0765c69047880209024b8aa8c3a85df445c0ee9f7f43becd101a8644f144ab27",
+      "selection_rank": 109,
+      "shortable": true,
+      "status": "active",
+      "symbol": "POR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8d3e2784-8bb7-46cf-9f69-76fea41e6820",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "AngloGold Ashanti plc",
+      "selection_key": "076a3c94aa44fac25f18800bc649cd1187c8129a7cbd40e1b097bf036af54ada",
+      "selection_rank": 110,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AU",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2ea69a99-b8c2-4025-ade5-108ad0f9706c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cricut, Inc. Class A Common Stock",
+      "selection_key": "077163356d50c391a197d436bf5769b27c74881fa8a2edd142da4b624e4393ca",
+      "selection_rank": 111,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CRCT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "89815654-c60c-4b6a-ab96-80982bf4e53b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Gen Digital Inc. Common Stock",
+      "selection_key": "0772710618f75d751feb41e472b9b4ab869b7b76f8efc208006f552ef8892704",
+      "selection_rank": 112,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GEN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "58561d82-1557-43f5-9f84-5c722a37a056",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cannae Holdings, Inc. Common Stock",
+      "selection_key": "078102b95ff8a14f60d0847e9059dcf5ff433757cc049c00e63a59c76a94ee42",
+      "selection_rank": 113,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CNNE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "5f9faccc-f650-4021-9310-e44eba191dc2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Essex Property Trust, Inc",
+      "selection_key": "079f314db5cfd59fcaa103cf28d1688003a2f43dba3077a8cd8fd5a3bcc6ed47",
+      "selection_rank": 114,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ESS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "192840c5-efb8-4f07-a4a3-ab58bc0fb05f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Universal Health Realty Income Trust",
+      "selection_key": "07a16438725b8226193aa53ccb3dae3dc5136b52b9251020ac8af1b4ef63cf5a",
+      "selection_rank": 115,
+      "shortable": true,
+      "status": "active",
+      "symbol": "UHT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "403cfc4f-4a5f-41bc-9d68-0a772fc10ec4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MBX Biosciences, Inc. Common Stock",
+      "selection_key": "07b175dcb336f4df4edf4c7c0c20f7b096b30ab1862c51a3b501911694b427eb",
+      "selection_rank": 116,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MBX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4caf7d5f-b3a4-4d77-ada6-838605168ac2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Westamerica Bancorporation Common Stock",
+      "selection_key": "07d524eeacc816b295a874d2ad8b69c5e58462296099f3d7e4fde753c2fc7f4f",
+      "selection_rank": 117,
+      "shortable": true,
+      "status": "active",
+      "symbol": "WABC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c785bb01-5ba5-486b-8c55-3001f18d5b9d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Ooma, Inc. Common Stock",
+      "selection_key": "07db27d7a5d81a40c5cf60f8c9b2ba521870d99aae661bbfbe4217be5edb56d9",
+      "selection_rank": 118,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OOMA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f4de2ddb-01ac-4a26-8e14-b27eaa3ed468",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Toll Brothers, Inc.",
+      "selection_key": "07dfff676a7cdec5687501e9f451a108dc9e99b01239cd7bbcfd6efceb237314",
+      "selection_rank": 119,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TOL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "80e04a93-e1a8-4503-ab61-2ef1992650b4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "has_options_extended_hours",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Palantir Technologies Inc. Class A Common Stock",
+      "selection_key": "07f12a4fb106b4127603f2bc2cd8e87f209c446e5d740520cc206b720ba048a5",
+      "selection_rank": 120,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PLTR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1a703932-f39e-4c81-8814-784d505735a2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Capri Holdings Limited",
+      "selection_key": "07f3fd94a9f5de5278647cfda7850bec3f1e85a8d96322873970f42661f9ac88",
+      "selection_rank": 121,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CPRI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9ce7bf27-3c59-43f3-a057-0ec7fb534d05",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "e.l.f. Beauty, Inc.",
+      "selection_key": "08025d09fe83d3971f151c17ff9602cc0852c26e9fbaab7bff203753d84e8e41",
+      "selection_rank": 122,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ELF",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f62dada2-7c7c-4db3-a339-242e94f832a7",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Copa Holdings, S.A.",
+      "selection_key": "081825ee154b556f223a726235243b007bf62aa98116478ca2d03f2c56000bb4",
+      "selection_rank": 123,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CPA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0666dd39-e7df-4e09-90e6-bd1a2b42a3c1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CenterPoint Energy, Inc.",
+      "selection_key": "083598aa9071d925f3a6f3724a03f790d71348363a98567ed7135fd80bc5d032",
+      "selection_rank": 124,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CNP",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "edf05727-debb-42e3-a5b7-28dba2b69350",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Perimeter Group Inc.",
+      "selection_key": "083ba61c93fbb4a69e513c996fecbdfbd0e163ddbecee9e47adb383897e550ef",
+      "selection_rank": 125,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PRM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4f30b695-0b53-4ed2-be67-3f04b63f80e0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Granite Ridge Resources, Inc.",
+      "selection_key": "08489c967d0d5191d7011c9a89f39498df928f7ca0bd9ff6601df48c2fce8432",
+      "selection_rank": 126,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GRNT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "a8a8528e-6704-4391-914a-6cd3166c8298",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Symbotic Inc. Class A Common Stock",
+      "selection_key": "0891e6ea0855d15be564785363ba4cdc20d44fef1b142f68058d388bfe8fb74e",
+      "selection_rank": 127,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SYM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "927d3d19-414a-49ef-a0c3-08d8205508dd",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "OptimizeRx Corporation Common Stock",
+      "selection_key": "0896eb51d0c10b804171df8113ea5837b26d6db6be97683ef16a9d38b0b4a1f2",
+      "selection_rank": 128,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OPRX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "66cfd4ad-a301-48b1-b01e-00efaed819f3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "MiMedx Group, Inc Common Stock",
+      "selection_key": "08a5bf501a3dcbad968c41d37dc63ab089ca287ee8f1e7f3dcbe387cb43e0d39",
+      "selection_rank": 129,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MDXG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "486dc622-4ace-461c-ab0a-7bea2aede86d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Companhia Energetica De Minas Gerais-CEMIG",
+      "selection_key": "08d46df65ac44740a773e0ad85d6edd875c34d5394c892901a977f1db0de9ece",
+      "selection_rank": 130,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CIG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fb566cc2-68fe-40ef-91fe-3eea9457625a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CTS Corporation",
+      "selection_key": "08e840b59846f519e7f94adb5cf4f3065863de59962db7748b04b5125cdc8659",
+      "selection_rank": 131,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CTS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0e6f412d-36c2-4738-b280-e381afa6c11f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "TSS, Inc. Common Stock",
+      "selection_key": "08f0d4e070c2ac2dc17c58a427ea7257a277e9c0611b92aad1cdb8943da009bf",
+      "selection_rank": 132,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TSSI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c8d31660-bb30-43c2-8951-b1f740c74ef8",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "EQT CORP",
+      "selection_key": "08f927ed03dbe2d8d86c787dc4f8cde34cadb550c46c317a2e366fd6283c7299",
+      "selection_rank": 133,
+      "shortable": true,
+      "status": "active",
+      "symbol": "EQT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "a666c932-85ed-41ba-a197-1d2a8655bd04",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Bausch Health Companies Inc",
+      "selection_key": "08ff1ca6d287308e322c2e2ee566a28cce26124e68c70d9538d73a9fae5ecb94",
+      "selection_rank": 134,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BHC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7f650278-f2c3-4d99-816c-b895b7ad6801",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Nutanix, Inc. Class A Common Stock",
+      "selection_key": "0948c1f68cd9a9f6e70125cea409adac313f79fc73a86cf30aa76f0ab48f162c",
+      "selection_rank": 135,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NTNX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f0d2a00d-3207-4a64-8fe9-1662bc6adc77",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Southern Missouri Bancorp, Inc. Common Stock",
+      "selection_key": "0952bb7c10ebc7d16253174efa761f802482e43ffa0b29ed514afb369c716b6b",
+      "selection_rank": 136,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SMBC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "79e3f2b2-8d56-46b7-872c-a717d77927b5",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Ginkgo Bioworks Holdings, Inc.",
+      "selection_key": "095bbd32e4cf0b8556b61d23398e46898e2f296d53323f1d55e7cf3c26ebadf5",
+      "selection_rank": 137,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DNA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b27f5d64-bc81-4a28-b37d-395877defa2c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "NWPX Infrastructure, Inc. Common Stock",
+      "selection_key": "0968f88a5ce42433f0f0c148993fa277c589123d67ed7860b1b6a9767e221d00",
+      "selection_rank": 138,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NWPX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d97d9a32-bfc6-44ae-9982-9d94b6ce3ea1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Citi Trends, Inc. Common Stock",
+      "selection_key": "096a525a633aa038829110516dcc199dc515e472c0d38d80bac2d26d4765d14e",
+      "selection_rank": 139,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CTRN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "84a32b07-cbbf-4d00-8020-4d0f7cf70e0c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "BOK Financial Corporation Common Stock",
+      "selection_key": "0978eb95838c38f51cf451dca10d63368adfbee9348a9cbac9f52af434d87756",
+      "selection_rank": 140,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BOKF",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6599ec87-8b9e-41cd-90d7-30dffc56dcfb",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Mobility Global Inc.",
+      "selection_key": "09818512272d40fbb1182d5d69855c028acc6eed904617d85efed8ed55d67f1b",
+      "selection_rank": 141,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MBGL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f1d7daf9-e46e-457c-b4e6-500e521d7c85",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Southwest Gas Holdings, Inc.",
+      "selection_key": "098c5650858c5a8c8799866c3173ba0d31d484d724fa2ccd62ce6dc03d71cf4c",
+      "selection_rank": 142,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SWX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ae8f6253-60cf-4be6-a73f-3b76bbc6d28f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Pennant Investment Corp",
+      "selection_key": "09968ec21f62eb9ee06db1eb514dd81a9c6c2a51fceedfcf7aac5ecaab093393",
+      "selection_rank": 143,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PNNT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9df788ca-be1d-49d0-b6bc-ac097225e021",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Minerals Technologies Inc",
+      "selection_key": "09ac2ae90210f4f3e71b6450b9f057d6b33e66a126347f48aed4e5bc516afb93",
+      "selection_rank": 144,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MTX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "39be1334-06b6-4df2-a2f1-b21b942628d0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "QUALCOMM Incorporated Common Stock",
+      "selection_key": "09cab2d473e26dd52750b25bb03e200c21a6b9445ea11029b8f29c6f6a258e26",
+      "selection_rank": 145,
+      "shortable": true,
+      "status": "active",
+      "symbol": "QCOM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c2b534bd-05d0-419c-a592-5b8934973c00",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Entegris, Inc. Common Stock",
+      "selection_key": "09e8ef01ea362aa8b7b9584dfc19078b2d81d338504b6972e2424739c6d30f18",
+      "selection_rank": 146,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ENTG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f0586819-94e3-4d9b-be91-dd2553723c0e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Golub Capital BDC, Inc. Common Stock",
+      "selection_key": "09eb38aca8a91f00c392c5bed9a8f03c6b61037f6f8210c775f3fbdae54471e1",
+      "selection_rank": 147,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GBDC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "36c8d04d-be51-476c-9382-0b6ea3bf1a26",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Citigroup Inc.",
+      "selection_key": "09ecafcb5b0fa6bd24fb93087fe6fc5aa059aec530d6dd0a6042e8651ae88b4c",
+      "selection_rank": 148,
+      "shortable": true,
+      "status": "active",
+      "symbol": "C",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e2330668-4813-4c45-84d2-e3a94c3387f5",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "The Cooper Companies, Inc. Common Stock",
+      "selection_key": "09eec9e17fc775ca8e3688b53779cc14a7e12f86751666f4d87edb7e5e32094a",
+      "selection_rank": 149,
+      "shortable": true,
+      "status": "active",
+      "symbol": "COO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b3081855-8fa3-4a27-b82e-99b7dd558d46",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Noodles & Company Class A Common Stock",
+      "selection_key": "0a04a3e2fa519085b3473b775db0fcd1f7b923fdaaefb86445d8387d0d7ea996",
+      "selection_rank": 150,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NDLS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "093ba122-8c63-45bf-accc-2f31ddd76421",
+      "attributes": [
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "BRC Inc.",
+      "selection_key": "0a39cd6d5084f5ea2f5139f42f984653373733adf22e432b05dd3f86dad27672",
+      "selection_rank": 151,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BRCC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "cbdcad03-ed81-4d3d-987d-f7aeef922911",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Gray Media, Inc.",
+      "selection_key": "0a795f02fe6a1f7d28e0a4bb242b7b768279401eac0f6a09d8780abb7a16898f",
+      "selection_rank": 152,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GTN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "45c52e44-2c57-4886-9ec0-be254b4a8590",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "McCormick & Company, Incorporated Non-VTG CS",
+      "selection_key": "0a81b211bdf57bea7fd435954642d994bc6bcf9a13682516c16fa82dc250fe0a",
+      "selection_rank": 153,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MKC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ca508e2e-ebcd-443a-9b9c-15aa4d3f2b53",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Insmed Incorporated Common Stock",
+      "selection_key": "0a9035004fa1cb00d645f6f3603e901a3c465eb91df846870e9e16f219c5e35a",
+      "selection_rank": 154,
+      "shortable": true,
+      "status": "active",
+      "symbol": "INSM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e25cb429-e589-49be-bc0b-f9be4c632062",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Shoe Station Group, Inc. Common Stock",
+      "selection_key": "0aaf9a08654094ed0c7d301c9df372ea21fda54f2433a8e4e11e16bd4d73da7b",
+      "selection_rank": 155,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SHOE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "5cfffa5c-348e-4194-bd43-77f9e32bc09e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Associated Banc-Corp",
+      "selection_key": "0ad7af4ec02214494f03dbb8d58614877db70818b1d78bcae4ea487a639adba6",
+      "selection_rank": 156,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ASB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1a7fce76-aaa1-4fa7-b61b-9680291fa2dc",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CION Investment Corporation",
+      "selection_key": "0aec9d71c4722fbadab7e61a66fa6e9de652b4cee73ec77b876bc02e6522eea5",
+      "selection_rank": 157,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CION",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9b8d8d97-dae1-4879-b816-6d7347266350",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "GENCO SHIPPING & TRADING LTD",
+      "selection_key": "0b01154c3413ebf6dedad233a73c802504d242396ceb39da339cf43bf11cb6d3",
+      "selection_rank": 158,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GNK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "56ba4b13-4291-4319-954f-a07546cf40d2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Shake Shack Inc.",
+      "selection_key": "0b10630a565a2fd0cfa807ef09c74d4f901e63e0b104663883d79b0c349b7b5a",
+      "selection_rank": 159,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SHAK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "136c5a67-9124-4e3c-9e6c-06381181cd5e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "UBS Group AG",
+      "selection_key": "0b159c1266c3cc2424fce6f6266bddbb412c150bf648bc90aab2491dc7906979",
+      "selection_rank": 160,
+      "shortable": true,
+      "status": "active",
+      "symbol": "UBS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4786235b-cddf-438d-ab23-a75cd7163bf0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Five9, Inc. Common Stock",
+      "selection_key": "0b3abe60dd34b92380114afd0f286ac0a34359cc761b542889cfd009f5704b4a",
+      "selection_rank": 161,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FIVN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0856f372-5648-4670-8495-65660015b4ef",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Anika Therapeutics Inc. Common Stock",
+      "selection_key": "0b3d8a5de58b4c2316867b639fad354ca83eb095664c7f6a009852fa4f3d8e7f",
+      "selection_rank": 162,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ANIK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fa8500c0-9022-4a74-97f9-93d41ed28dac",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Synopsys, Inc. Common Stock",
+      "selection_key": "0b43fa31cb3d2abcdcc1c9aee6ea926d0c72974bab1878650180f7e18320f67e",
+      "selection_rank": 163,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SNPS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b86456db-ab89-4135-85c6-45bfa595b85c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "B&G Foods, Inc.",
+      "selection_key": "0b6530300de9bbfdf0211380e43e44b9b6b213d6bb4da1e31d64b54b3bf6cd74",
+      "selection_rank": 164,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BGS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ef2093b7-a53a-4d89-bfcf-5cd6dcc8e124",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Omega Healthcare Investors Inc.",
+      "selection_key": "0b65cf86a23a630dc62fa2377f05dc77b1cb60e136b555655901e603ce59d620",
+      "selection_rank": 165,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OHI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3bec4ebf-918a-468d-bdd2-f20552f6dac8",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Energy Recovery, Inc. Common Stock",
+      "selection_key": "0b76ca5dc66cff851b059b9dc893ee15f2d116e9d93230f8ba224efba91af2f8",
+      "selection_rank": 166,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ERII",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6094fce7-232d-4d3c-ba60-843d6e6970a1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Tradeweb Markets Inc. Class A Common Stock",
+      "selection_key": "0b809e31c75f436e7cd66c25d910763cd06cc531c9c91d18f21459ac052e23f3",
+      "selection_rank": 167,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d55d73b4-b7eb-42a2-a938-e6f8c96848de",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "RadNet, Inc. Common Stock",
+      "selection_key": "0b8ea48b2e44b9cc2d35b4ff15cf7a41f0cb69084ee7f48c5ed9232cbfd9e28f",
+      "selection_rank": 168,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RDNT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0786f19d-c708-48ae-a734-b3f032d541fb",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "USA TODAY Co., Inc.",
+      "selection_key": "0b9839a28a3f9ae0422ea52328a06dddae575a4752c424b8080550db2b1f1290",
+      "selection_rank": 169,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TDAY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "accfe4f9-2016-42ed-9220-13c75b6ef715",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Mitek Systems, Inc. Common Stock",
+      "selection_key": "0bd8c70fe05818b703c7ca8d2d8674760100fa947e12d7e4e26a4f6eec44e2d9",
+      "selection_rank": 170,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MITK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "67afe992-1fb9-4c18-adc9-bd6782075f8b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Lifeway Foods, Inc. Common Stock",
+      "selection_key": "0bf46f94f9918f79c7c210ae0b27b9f03bc901be25b9a4e7473eb51eacae2c4b",
+      "selection_rank": 171,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LWAY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7cafa08c-242c-49a3-882d-6a410c49969e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Viatris Inc. Common Stock",
+      "selection_key": "0bf76664535a19f10f89788cda62e8188e060af6bf7c0db943d6300a899e4dcc",
+      "selection_rank": 172,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VTRS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e2a9b32f-92c0-4e92-b94b-75be72e506ad",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Midera Food Processing, Inc. Common Stock",
+      "selection_key": "0c16284e31d365fa601066b0cb76b009ca510f01fd800f5cd1a3ce78902d311b",
+      "selection_rank": 173,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MFP",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "bba79d26-e6b2-4507-8fa7-20634072d7bf",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Innodata Inc. Common Stock",
+      "selection_key": "0c3faab328d405e0788fb30f68ab8bc51daad47f0f155c07e338b6c88b5c0fd0",
+      "selection_rank": 174,
+      "shortable": true,
+      "status": "active",
+      "symbol": "INOD",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "71784bba-902f-4822-86a4-823f3e27a095",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "BrightView Holdings, Inc. Common Stock",
+      "selection_key": "0c62c30d880908f7e188160f932418d04cf2378289ebed1fb30b49ded670c25b",
+      "selection_rank": 175,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BV",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "372dd257-daba-4869-8495-a42fbe748204",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Aptiv PLC",
+      "selection_key": "0c65934c5ff441016ab2717ce66a55a26eea3a9bd4a1fd6f796b7438b6fb91ea",
+      "selection_rank": 176,
+      "shortable": true,
+      "status": "active",
+      "symbol": "APTV",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6da5bfe5-b4bf-4a39-811e-7a4ea006d3b1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "REGIONAL MANAGEMENT CORP",
+      "selection_key": "0c66eedb9e13803e6884550aeb1404d8264d827ea7eb362cf17fcbfb771e6abb",
+      "selection_rank": 177,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3c3a99ab-4500-4f14-8f23-50a01d3019b1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Nucor Corporation",
+      "selection_key": "0cbab3de72d96001be03fc26bf936a8a1424ae7f560c1707f965da35ccacc169",
+      "selection_rank": 178,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NUE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d13ff42b-699a-448a-b744-5bb2d170b9c2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Acadian Asset Management Inc.",
+      "selection_key": "0cdde1c2c65cbdb8396c17fdf7462b93d5687182fc99f316d6192b6cd463e24a",
+      "selection_rank": 179,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AAMI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e806c731-1c67-4f39-bb59-c1ee9b7d6a3b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Jinko Holdings Limited",
+      "selection_key": "0cf660961a64dbd35d4d7f6478aba11031d6ecad2a732f2e3f435a716b33522e",
+      "selection_rank": 180,
+      "shortable": true,
+      "status": "active",
+      "symbol": "JKS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "874fd311-b46a-42a4-b98e-e57ee1bff8d3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "D-Wave Quantum Inc. Common Stock",
+      "selection_key": "0cf982998baf41ae9780db4198cf807cc540df0ca5c94dcf67f9e5d68baf975f",
+      "selection_rank": 181,
+      "shortable": true,
+      "status": "active",
+      "symbol": "QBTS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6f9bf0b0-4114-495f-87e4-720b2db3772a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Howmet Aerospace Inc.",
+      "selection_key": "0d3d9878bb677c8080e5f3f01f3ef14bef4c87730e38337d44b430e1d58edb6f",
+      "selection_rank": 182,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HWM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ac21fbd4-c718-4d67-b956-4e8b5a2a0af9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Dutch Bros Inc.",
+      "selection_key": "0d7d3ac89e69798590630b8179c92554b31795a6dec471d7e7f3ee03a463c393",
+      "selection_rank": 183,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BROS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "a08ed46f-696f-43fb-9b98-a2634646ad7a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "The J.M. Smucker Company",
+      "selection_key": "0d89892618457be1a81e5b4ebf4d79db9793039748bffd289dc09e165a7eeb55",
+      "selection_rank": 184,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SJM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "a21ecb08-ff55-4c19-94d3-a8d607d91be8",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Autodesk, Inc. Common Stock",
+      "selection_key": "0dae80f7e3524e5f5c5859d5766b2bd58c6bec03908f51ea588759c8b8092977",
+      "selection_rank": 185,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ADSK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1c91c0bd-8d13-40ef-9dd4-73593564f4af",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "News Corporation Class A Common Stock",
+      "selection_key": "0db142b9a8879a40b445ccc1e70c304749494d12fc757ad857c38c4eb24c2d51",
+      "selection_rank": 186,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NWSA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "378b735c-c3ba-4a80-8e9d-677eb7113fd5",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "A10 NETWORKS INC",
+      "selection_key": "0dc81d78071e587f94742a1a99d578862640bfbb4577f1d1c7d264e9fadc47e4",
+      "selection_rank": 187,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ATEN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4a354dc4-d9d6-4048-bc18-cc42ab71fbbf",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Centrus Energy Corp.",
+      "selection_key": "0dcc9cf7ba95f21e1eeffac017ff1ea578dae1cac63312868691ff7b81190b73",
+      "selection_rank": 188,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LEU",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "319a13bc-443d-4d67-80de-ffddd666eaf4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Forward Air Corporation Common Stock",
+      "selection_key": "0ddda33f77ff2ad9c94fcdf70b123c27b7909229ec3270b91433a5735a96db1b",
+      "selection_rank": 189,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FWRD",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c914f85d-ef10-4d07-ad7f-acf429514d46",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "EZCORP, Inc. Class A Non Voting Common Stock",
+      "selection_key": "0df3f237685ecb36422661d2f3fdd4587cefce4fc4eb13463ba7f81e6f4fb905",
+      "selection_rank": 190,
+      "shortable": true,
+      "status": "active",
+      "symbol": "EZPW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fc0da839-9b1d-4c5e-ac1a-148c774d1c1f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Corteva, Inc. Common Stock",
+      "selection_key": "0e1b10e82c90201701db36610d15253dbea073a521c22078330e4b64e3b05e4d",
+      "selection_rank": 191,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CTVA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "32fd1a70-fbdb-4057-8856-4b3c2efbc888",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "SHUTTERSTOCK, INC.",
+      "selection_key": "0e269631387375e7038a1eaa7c7e301292bad7fcd2d80d06991f60fc794db3c8",
+      "selection_rank": 192,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SSTK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9e5c3ae9-b194-41ba-86ae-06c5b00b76ef",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Civista Bancshares, Inc. Common Stock",
+      "selection_key": "0e3291c61d08d59ffcdabdebf881caa426f73a327c91c6b69fc0832a8685ec5e",
+      "selection_rank": 193,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CIVB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d796f63d-e6e4-4d9a-a81f-6efe59152bfe",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Northern Trust Corporation Common Stock",
+      "selection_key": "0e3ada73105bc79b4e480f88f5db41659e2b92b81568f67e847285f16e9793bc",
+      "selection_rank": 194,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NTRS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9c377ef8-cfba-48a3-83f2-ee4b91d2fe21",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Altimmune, Inc. Common Stock",
+      "selection_key": "0e3cd50415680262727925d7d51a77daeb232c82fe65534c4795c31288c72d72",
+      "selection_rank": 195,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ALT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b712aa89-4903-4851-b37a-add65c1f104b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "TFI International Inc.",
+      "selection_key": "0e40c00cf2d6f9338d435a77fde9fa9e72bd7285595563f569512a5f05601c75",
+      "selection_rank": 196,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TFII",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "23b60737-312f-4ecc-be7b-6b374efb2864",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Liberty Latin America Ltd. Class A Common Stock",
+      "selection_key": "0e43e6f899ff42368bba04973143cface5a3debf8ab8cfb9e02a4a6a4af4442d",
+      "selection_rank": 197,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LILA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6797e1e3-be57-4ac2-a44f-e32bc2aa8523",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cinemark Holdings, Inc.",
+      "selection_key": "0e4a9f449d5a9e5d6f1ed71955847fec467f8ef0aa3f47143e31b7a0685e72fe",
+      "selection_rank": 198,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CNK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9a9df15a-d304-411b-911b-83c9ee523064",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "AerSale Corporation Common Stock",
+      "selection_key": "0e723818768138ba303d5742f2e7dc4f6947ff079842f9f3f908135e19c20033",
+      "selection_rank": 199,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ASLE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "51910aa3-d0c3-450f-8534-b1f5a7f49cf4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "The Hanover Insurance Group, Inc.",
+      "selection_key": "0e7a636a4b4edfbbc14bba4a4c338ea7fe2aed2689f5b96d2aac34bbbbd932b4",
+      "selection_rank": 200,
+      "shortable": true,
+      "status": "active",
+      "symbol": "THG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "b036b331-b930-42cb-b25e-c9904d340c5d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Hyperliquid Strategies Inc Common Stock",
+      "selection_key": "0e9fba1cd7ad5d01ca979dca958ca07ebee5d35b71e54c7d10e960cfb8452ef8",
+      "selection_rank": 201,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PURR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f178f35a-fc0a-472f-a566-7e28519c95bc",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "First Interstate BancSystem, Inc. Common Stock (DE)",
+      "selection_key": "0ea57651abe0350d747d3eac1962c1c3986ad862b2d40dc9dfe235c73c1a32fd",
+      "selection_rank": 202,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FIBK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "24fde560-2d1a-46fd-9500-b81983709d5d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Madison Air Solutions Corporation",
+      "selection_key": "0ee5e966a462645c5ce0411fcf83bfaaee59e321153170c03b38a9c49d269c1a",
+      "selection_rank": 203,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MAIR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "61f5c7f3-31f9-49d8-9cec-d761806c0609",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Octave Specialty Group, Inc.",
+      "selection_key": "0efc04c592efb3efe690bfde443f8451f3a6c6a294f87958a34bbb564d0f2ba0",
+      "selection_rank": 204,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OSG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2eea33c1-0cc8-43ff-8343-03254911f6c0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Mativ Holdings, Inc.",
+      "selection_key": "0f01e6df8b773baf44ac09346193c7d8fd69fd564f5eb22887fee8fcf8daf1ea",
+      "selection_rank": 205,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MATV",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6ecd8eef-d957-4a3c-8609-d738df5249c1",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Dropbox, Inc. Class A Common Stock",
+      "selection_key": "0f6f5de70c70814a246b666b79d7e676110cd7e0ad90904d5ae3bff95272a025",
+      "selection_rank": 206,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DBX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "feee4056-913c-46be-8e7e-71ee600bfe18",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Baxter International Inc.",
+      "selection_key": "0f7fd5fdfa2e6a5126bf40ded05ce678eeaf3533b2515c5f38e2a90e4df3f213",
+      "selection_rank": 207,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BAX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ffbfc4f9-1701-428b-be66-88a0b04cda4a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Global Ship Lease, Inc.",
+      "selection_key": "0f92984ee9add783f5d45ded153c5849554e8ab5becf23b734da07005237be3d",
+      "selection_rank": 208,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GSL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6e3743af-45a9-4c3f-bf59-94997a4dba1f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Shoals Technologies Group, Inc. Class A Common Stock",
+      "selection_key": "0f9f929da972427b2c8b7dddcec91988c09332330722a879dd7dac3e0b97bf3e",
+      "selection_rank": 209,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SHLS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7c711b94-75e7-4818-a576-2f01b3e5db09",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "CALIX, INC.",
+      "selection_key": "0fa2d6fdb4e744a8af8e2a6154be347f2db94fcd56f11958c04870b84c959d2b",
+      "selection_rank": 210,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CALX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "5ed3a44e-50c1-4035-8be3-b47d196d97de",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Net Lease Office Properties",
+      "selection_key": "0fa41b922867a6fee99f27a0e140b0521411b903f9a4019b983aa33973701ed4",
+      "selection_rank": 211,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NLOP",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "d45ecfc3-a94d-411b-b14e-ed391998c457",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Gencor Industries, Inc.",
+      "selection_key": "0fb821e7132f589f3ece9662e6ce4accfb622aa12a0f2787a36e46ba2ed397b0",
+      "selection_rank": 212,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GENC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4702f4eb-11a7-422e-8a85-4cca06268171",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cullinan Therapeutics, Inc. Common Stock",
+      "selection_key": "0fe0a1952c5b56ede69bc2f1d5be237f00e41655fc13538d06d6c91c57e50a22",
+      "selection_rank": 213,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CGEM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "403113aa-7838-4345-dd32-d63a5f9da70b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Airbnb, Inc. Class A Common Stock",
+      "selection_key": "0ff3aaa764b8fb9704ee998e537e74cf172d222781d26c24602019abcadf09a6",
+      "selection_rank": 214,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ABNB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "200566e8-cd65-46a0-ad98-d2b2fedc1fa3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Whitehawk Therapeutics, Inc. Common Stock",
+      "selection_key": "100b2004acc6d5dfd0da2397e5bcf70976ed481f04592a10228d48f96a95e0fc",
+      "selection_rank": 215,
+      "shortable": true,
+      "status": "active",
+      "symbol": "WHWK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "357a8404-f368-40a1-9356-3eb500f4f08a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Vertex Pharmaceuticals Incorporated Common Stock",
+      "selection_key": "10126ae6868157ff7f5c901a46330d68c65646d8734e8656cdc4a3f6fe75fd89",
+      "selection_rank": 216,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VRTX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "48cbc81a-1c23-4356-92b0-207871c6f6a3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Zions Bancorporation N.A. Common Stock",
+      "selection_key": "10341b9b36112fae96f9c2f336ad49c0c59b412860812fdedd236866eaeaf735",
+      "selection_rank": 217,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ZION",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "1b848b2c-e2cc-45c5-bdb3-f0d74300d972",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "AEVEX Corp.",
+      "selection_key": "103fcd71cd00a24d510dacdf9b6f28a646f370b09150b38b36b01e894e93e56a",
+      "selection_rank": 218,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AVEX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "72c77c6f-375c-4b25-88f5-6b5b3b4021d7",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "ESCO Technologies, Inc.",
+      "selection_key": "1051dfb4a2da5f49dacad873945868b346069c1b845cdf421ef7be53d697bb82",
+      "selection_rank": 219,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ESE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3f252264-10aa-47db-9c4b-42bd452e36f4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Snap-on Incorporated",
+      "selection_key": "1055b75a87eeb5a1faf196066f2c0ea0e8dd49f9e0daa047f697c73ce13db3bf",
+      "selection_rank": 220,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SNA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "597c4980-1692-4a47-9c9d-5a136c3414a4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Lionsgate Studios Corp.",
+      "selection_key": "1074d3c9ab853f8c09f08a79339216e5e584ddfd35c59a7c261c95d001903450",
+      "selection_rank": 221,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LION",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3f47deca-0b6d-4dd6-994b-acd99e123a57",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Marqeta, Inc. Class A Common Stock",
+      "selection_key": "108f552a218cbedc3ce0e22da0683bd20767be1b13ccf326c0cfff2c0e6684da",
+      "selection_rank": 222,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MQ",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7ad52094-7cc2-4ed8-b324-69731dfaa79a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Moody's Corporation",
+      "selection_key": "10acd1543232f69d1cd3a11d46f5373b0fbcf73c06a7fe5d953d5665f9d34444",
+      "selection_rank": 223,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MCO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "780188d8-c325-46e2-92c8-0856a84b1c0d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Telus Corporation",
+      "selection_key": "10d199c140b64c8f0af75afa72994c7cc15a6913de4bdbca3885f38bbb628b07",
+      "selection_rank": 224,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TU",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ad22d1ca-8bfc-45cc-ae7f-5f091bbc8c7c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Bristol-Myers Squibb Co.",
+      "selection_key": "10e26da1b512806b6a1aa1a9ee0f7fe3adeba677b51a25b362dfda6a35292e52",
+      "selection_rank": 225,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BMY",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6f0b4ff5-1a47-4629-94fb-bae8671fa435",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Zevra Therapeutics, Inc. Common Stock",
+      "selection_key": "10f6745afdddbdaf6ccc9f1214b9a2283ae1607e8e1b7c567b37104fc77a4116",
+      "selection_rank": 226,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ZVRA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7ab2e30f-10d5-415d-9be3-bf7be7ac4f2c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Liquidia Corporation Common Stock",
+      "selection_key": "110f65038a7cbf8d37e14805d927129bab24b8ab024940eb6b1481668ab37a72",
+      "selection_rank": 227,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LQDA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7744341f-5918-44c9-bc50-6a6fc423c9ff",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Trane Technologies plc",
+      "selection_key": "1119f3312c44b1ee2f9a3d667d41d79fc9132a4e61113165119ebd9658f4f9e8",
+      "selection_rank": 228,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "74f7cda3-433d-4597-bf2c-b6e7782133d6",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Coeur Mining, Inc.",
+      "selection_key": "113655d97a25d7920765ee7426e5f05a71e9d994c275a76dc4451fee2e08b5c5",
+      "selection_rank": 229,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CDE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0c8a4de1-d60c-48e5-836d-8b189a005f16",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Vivmark Residential",
+      "selection_key": "114be41952964733ca517aab18b2424c1e893248b82d24527e36b1e5a782be22",
+      "selection_rank": 230,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VMRK",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "28d765e8-8085-4716-bde2-de0182b644e5",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Axon Enterprise, Inc. Common Stock",
+      "selection_key": "117d923796c68d3179a592647c52f208fd048959c1d47eed36d38f24f0cf9bc1",
+      "selection_rank": 231,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AXON",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "416702c7-1fd0-487b-a52a-7ea66dc3ff43",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Solaris Resources Inc.",
+      "selection_key": "11b5f36873bb54781308cf3e8e61ed518a5fc178670c215c0d89fead51ca10c8",
+      "selection_rank": 232,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SLSR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c4e4715c-44f9-4e5a-9663-be3b72e767b8",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Huntington Bancshares Incorporated Common Stock",
+      "selection_key": "11c83c29f1cf03ee6e6347962e68002018df62df99c57d11daa581f6d44e6c3d",
+      "selection_rank": 233,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HBAN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "70b6c0a6-ece3-4db5-92d7-65b0ce53974a",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Six Flags Entertainment Corporation",
+      "selection_key": "11eeb67c5f2a8f5261e5c0dc3fe7379307b227ba3cf95d465c712d320da2d9c1",
+      "selection_rank": 234,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FUN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "181186e5-2883-454b-a387-3fdb0383317f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Smithfield Foods, Inc. Common Stock",
+      "selection_key": "12374ad6fc26979096e13cb6c137fc532772659964ff387bc73e8cb1d084c911",
+      "selection_rank": 235,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SFD",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ca843a13-c16d-4294-8d77-ed5fbec9b3c9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Boise Cascade Company",
+      "selection_key": "125556d13227d90e541d06e5d929fe0449ad5f09abb4572e5dd9d0a3cd18e63c",
+      "selection_rank": 236,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BCC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "05205ab4-56e0-4998-9a89-c68589800c43",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "H2O America Common Stock",
+      "selection_key": "12707452c0af94e2556c6360e4f8454fba76c287e03f4cc291d223c980def131",
+      "selection_rank": 237,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HTO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3383fae9-39dc-4617-bb43-3eef2e92f93f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Silgan Holdings Inc",
+      "selection_key": "1272aa64cbdbd758bf48bf2c5929cad28280d4086615b721e34e98eb6d561539",
+      "selection_rank": 238,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SLGN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8c16ddb4-4722-4c02-848d-e9f022ae0c35",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Host Hotels & Resorts, Inc. Common Stock",
+      "selection_key": "12970c5836761988c2514b6ae93ad6bf7b985753676e874a4aec8b8870afaead",
+      "selection_rank": 239,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HST",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8d3aceaa-6bef-4de3-8df8-4e545db4284c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Krystal Biotech, Inc. Common Stock",
+      "selection_key": "12ad0efc108f49cd8d9e77c0b039d08321f5a208b597132aab557e67527042f5",
+      "selection_rank": 240,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KRYS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7beedba6-2c27-4647-af70-2bd036a7b755",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "SmartStop Self Storage REIT, Inc.",
+      "selection_key": "12b6d19c3291cbde6cac5c3868a11aa4f87a24151e9d9c67c72ca89dc5299864",
+      "selection_rank": 241,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SMA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f3932bee-ebd2-4962-8717-6511f2125275",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "American Financial Group, Inc.",
+      "selection_key": "12efccc69c2b213f70aecee7caa480458a1c663729d61c173d2a834dc75f4668",
+      "selection_rank": 242,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AFG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "bdf4f6e4-5bd4-4ddf-9c39-6f7a6bb7a718",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Manulife Financial Corp.",
+      "selection_key": "1300e7a66677c093b9f78913c436ebf470bcfdb6e6b688c859b813f0f507917f",
+      "selection_rank": 243,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MFC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4cfb073b-88c3-4ed5-82f9-64a689aa83ed",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Healthpeak Properties, Inc.",
+      "selection_key": "1315477a8fba4cb053bf07b2c2ecfa1c8b74d9e472f2b81e5b1160b9f3bf2c4a",
+      "selection_rank": 244,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DOC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0e90d24a-e64e-4a84-9fb7-e3af3b2a2830",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "KB Financial Group Inc",
+      "selection_key": "1318fe7d0b76f79e1e527ffd09f0733123b45fc2ac2bde661c5b001b58b9c327",
+      "selection_rank": 245,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "efe422e8-0a83-4bda-9bd5-a1299b6cdfaf",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Immunic, Inc. Common Stock",
+      "selection_key": "1341b76b9fdd3a5f47331cf6ea18fd583678a0ee29527257b4fcd381281372f9",
+      "selection_rank": 246,
+      "shortable": true,
+      "status": "active",
+      "symbol": "IMUX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "df6b5e7d-ea5e-4670-b2a0-3a107d748bf3",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Aegon Ltd.",
+      "selection_key": "137120a1e378c0af697f10df0cb5be5f274f48a82775555729e71af218c8fa0c",
+      "selection_rank": 247,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AEG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "eab265b5-7be4-4b78-bdd1-e3cc4ebbaf08",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Definitive Healthcare Corp. Class A Common Stock",
+      "selection_key": "1392049483c2c38f41d47b310513e738c2538516206271957c928fbd573e5d52",
+      "selection_rank": 248,
+      "shortable": true,
+      "status": "active",
+      "symbol": "DH",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "093571ba-140a-43f9-9d5d-78f93090c7dd",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Matthews International Corporation Class A Common Stock",
+      "selection_key": "1395ffb02aa0060e3c53d808301832e4083d3602aad5a18cb70273f974e85baf",
+      "selection_rank": 249,
+      "shortable": true,
+      "status": "active",
+      "symbol": "MATW",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fdf74952-9df8-48f7-88b3-311be34b7802",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Vornado Realty Trust",
+      "selection_key": "13c307ecb722a7fa50023ee0e25f02399ee488e2176a4a2fd5ea9e17c548f1d5",
+      "selection_rank": 250,
+      "shortable": true,
+      "status": "active",
+      "symbol": "VNO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "76325347-e438-4483-ba55-222dc32022a8",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Alector, Inc. Common Stock",
+      "selection_key": "13f3aed48dfd60acee0add77cbbc8729f27fa5cf7c311c2f98bad4ef4119fddf",
+      "selection_rank": 251,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ALEC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "0ab07340-a83a-43b8-a2e3-6473c7e5ceff",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Turning Point Brands, Inc.",
+      "selection_key": "141d1c20f4052fa890d0046aadee9da5ad237b0be7cfa2cec5f592452e228389",
+      "selection_rank": 252,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TPB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "32c33169-a79a-4aa3-b4e6-33c95b9b95d4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Millicom International Cellular S.A. Common Stock",
+      "selection_key": "142a89a75c940296c09c82d94ccaa33653d87b4ad0609abe7e81c6f6bfb2ee09",
+      "selection_rank": 253,
+      "shortable": true,
+      "status": "active",
+      "symbol": "TIGO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "db4c8f34-b59c-4c26-a143-5e607afd4a1f",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "1-800-FLOWERS.COM, Inc. Common Stock",
+      "selection_key": "143410468218f1d67b7e2bdb669403860f898e24b8e9098ef133dbbc2ae8ada6",
+      "selection_rank": 254,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FLWS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f9dd6f91-72d7-42a5-8b7e-243eb5d44f07",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Envela Corporation",
+      "selection_key": "14a31ecdd0b0a2c88d1ffa1aef285b43f6122d42864010e22d4e2eb21652bfc3",
+      "selection_rank": 255,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ELA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "05a1ea89-1e9d-4d17-b950-9958382b1d6d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Accelerant Holdings",
+      "selection_key": "14d14d4e8f240e5163728210054c0ac24467694ab00b0cf74b405213c0a98aed",
+      "selection_rank": 256,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ARX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "5ef384a5-6de0-4b62-ad5e-6656ba99dd06",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "AptarGroup, Inc.",
+      "selection_key": "14d7e5233d4be83dcffa64617b23724c3b34ab42f5fedc7e7570a9f7ff0ea65a",
+      "selection_rank": 257,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ATR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "f9d55f85-5125-43a6-8cb6-7c8b3c49bbc4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "XPO, Inc.",
+      "selection_key": "1512671f84564d12f328680bbef51783f564e594c7b15aa38b2c1542af6bed34",
+      "selection_rank": 258,
+      "shortable": true,
+      "status": "active",
+      "symbol": "XPO",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "92d8b178-2d30-4c52-8855-028e05995aa2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Jackson Financial Inc.",
+      "selection_key": "156f157bedb2bdd2e8613669659e2cad5fd9d50b2868ef34232b4983aac2ceca",
+      "selection_rank": 259,
+      "shortable": true,
+      "status": "active",
+      "symbol": "JXN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ce4833e1-c561-492a-aace-7eb451d09e02",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Applied Materials, Inc. Common Stock",
+      "selection_key": "1586a170b20672c7db078410e0718565d390e4e544592cb566d8e11bdb12399c",
+      "selection_rank": 260,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AMAT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "5823671d-c4d2-4981-b21b-62ddcb304f5b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Allegiant Travel Company Common Stock",
+      "selection_key": "158d557697c74c179587d5eca4c2d833d72061722a500cc7fe05362a47d141c0",
+      "selection_rank": 261,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ALGT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2ada15fb-1cf1-4241-a97b-0837322da8d6",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Ciena Corporation",
+      "selection_key": "15bf5d0ec3c32beea82edccc9c18729554c713b3f724136f7729a6a371273a4b",
+      "selection_rank": 262,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CIEN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "65603a0a-55d7-4dd3-8ace-f454ed37e7af",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Unusual Machines, Inc.",
+      "selection_key": "15c0a7d2b5b5ebb41514a10b69fbc4a80e862f4850a58be1af54ee312d6e1a91",
+      "selection_rank": 263,
+      "shortable": true,
+      "status": "active",
+      "symbol": "UMAC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "352fdb30-348f-41c9-b04b-6c888c335df9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "LENSAR, Inc. Common Stock",
+      "selection_key": "15d48c27a50c07b9335d40270fbfcfe657e1f8d8f8c01e0435832987a1246625",
+      "selection_rank": 264,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LNSR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "badebe9a-89a1-4579-9e94-28e11d901b16",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Cummins Inc.",
+      "selection_key": "15dec1010fc515d39e4aa189737ba69decdc223f1eb24e0264edbb477de54f71",
+      "selection_rank": 265,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CMI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e961359b-17b7-4d9e-a246-a6fa732a07e6",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Fidelity National Information Services, Inc.",
+      "selection_key": "1612ecb452be9b636aefd0dcaaaaf7ef7c4f584988ba4fd3a671ab982c5b4808",
+      "selection_rank": 266,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FIS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "86ce7c4c-da32-43b0-a6e2-92d597d5b07c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Life360, Inc. Common Stock",
+      "selection_key": "1616b7946f8d0ea45607c27a1e016a7985cba7447b7868900f769e286ced4e83",
+      "selection_rank": 267,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LIF",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "806f1ef6-322c-4330-964d-733a0dd5946e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Northrim BanCorp Inc Common Stock",
+      "selection_key": "161c8c7850db299e642006cc3243dc765a66c915e23d8dcf78c174f0fa7baa3e",
+      "selection_rank": 268,
+      "shortable": true,
+      "status": "active",
+      "symbol": "NRIM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "072e0811-8f84-4acc-bc3b-95761ea08dd6",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Hilton Worldwide Holdings Inc. Common Stock",
+      "selection_key": "1626a78c64a9a9d889ad6023dca62ae99dad1d6ce6a9153a15e8e8fa7b9e538f",
+      "selection_rank": 269,
+      "shortable": true,
+      "status": "active",
+      "symbol": "HLT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8a7ae607-8a14-4653-91d3-50482a802ee0",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Lifetime Brands, Inc. Common Stock",
+      "selection_key": "1630c4ab2635f1932fb1b98e586063f9f38e023f4e9660577612e919f6b40d69",
+      "selection_rank": 270,
+      "shortable": true,
+      "status": "active",
+      "symbol": "LCUT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "9336d1c5-543d-4b94-b0ed-27c35a9f7e59",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Caris Life Sciences, Inc. Common Stock",
+      "selection_key": "16323c28ce60b03cc0cb2cff2208e82e7fe8103e8c4d09efffd0f1aaddf44605",
+      "selection_rank": 271,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CAI",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fc09b5a0-a9ca-4fdf-86b3-f136d5bd608d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Republic Bancorp, Inc. Class A Common Stock",
+      "selection_key": "16466130c1d9248ac60648e5f24613ab50b8f668686179dfdf455a43e1734010",
+      "selection_rank": 272,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RBCAA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e0dfb038-0b8d-4309-9d6f-1ab3faceb281",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Barclays PLC",
+      "selection_key": "166a7cf2ad54af335bbd9dae6c4c2f3302089db27d471d087167d6cc80457f4e",
+      "selection_rank": 273,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BCS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e2646200-493e-4a35-ac01-923390948eff",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Penguin Solutions, Inc. Common Stock",
+      "selection_key": "166b6456f9ac975129aad83e04f6f87fe6e90f4aedbba3261ce1ea39eb41b24d",
+      "selection_rank": 274,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PENG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "561bbead-ae6e-4c02-8f65-bd97b7a29c3c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "BioMarin Pharmaceutical Inc. Common Stock",
+      "selection_key": "1674e84b3f9be2e843abf1d1c94ecd92ebd50656f85db60b39379e877324f677",
+      "selection_rank": 275,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BMRN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8bb31424-3cd3-44a4-b6ad-6f334af48292",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Wealthfront Corporation Common Stock",
+      "selection_key": "16759e73b857aa8fc8af019d5dbf7531cc2d86afa8ac62b17b19cba6c52f7c79",
+      "selection_rank": 276,
+      "shortable": true,
+      "status": "active",
+      "symbol": "WLTH",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fe1f3021-6c96-46fb-8820-28e0dae2a51b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "KENON HOLDINGS LTD.",
+      "selection_key": "1690c872fe47dcf51e5efd11e2368b0b8fd94fe94e7a87331ae38196b096f84b",
+      "selection_rank": 277,
+      "shortable": true,
+      "status": "active",
+      "symbol": "KEN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ee16a9f1-b6f9-4e5a-86d4-c460a99e8d2d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Frequency Electronics, Inc. Common Stock",
+      "selection_key": "1694ecba0bcab64c529dbcc20d2df9273dedb42cec00700aa662590c93aeb97c",
+      "selection_rank": 278,
+      "shortable": true,
+      "status": "active",
+      "symbol": "FEIM",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2636a08b-553a-4def-82f2-c75be63c0501",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Azenta, Inc.",
+      "selection_key": "169d319f8bcdb8e13499e541c86fdec1b51e24bcb6d1c44b8fdee1c9a4cb0b50",
+      "selection_rank": 279,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AZTA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2ce275bf-8824-45c4-b3e2-201f39762293",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Inspired Entertainment, Inc. Common Stock",
+      "selection_key": "16a61718e2e9d9664c3500a7591aeb71f0e8d742285ac8ea1f3e2488c4d20647",
+      "selection_rank": 280,
+      "shortable": true,
+      "status": "active",
+      "symbol": "INSE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "aaaf4cef-8789-4776-8695-f7791d351b2e",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "OnKure Therapeutics, Inc. Class A Common Stock",
+      "selection_key": "16cb7cd779795efe34044395a8a5d0193bc97c2e6da4de46c0e2e0cc28275638",
+      "selection_rank": 281,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OKUR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e0f23b6b-c77f-456b-b563-aa2cf9655637",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Colony Bankcorp Inc.",
+      "selection_key": "16d38e304b601f11db68dc668d3a42e4ccefd773de9728915ff588eb53d0c414",
+      "selection_rank": 282,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CBAN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "21cc1090-6283-48e4-b03d-6e70dd39d1d4",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Watts Water Technologies, Inc. Class A",
+      "selection_key": "16d9af3558afe0298f5439a61baea0bb0b24e48cd05435ca11a3e6d9a86bf57c",
+      "selection_rank": 283,
+      "shortable": true,
+      "status": "active",
+      "symbol": "WTS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "fc8a7a13-519c-43e5-9d86-469d4dbf07f2",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Permian Resources Corporation",
+      "selection_key": "16db969f482e55a9b8d80a7f92ef5488b3397b213b0e23b53acf124589b743c3",
+      "selection_rank": 284,
+      "shortable": true,
+      "status": "active",
+      "symbol": "PR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "3dc3be0e-4280-446d-8fbc-db9e75c2472b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "REGENXBIO Inc. Common Stock",
+      "selection_key": "16dd7d4992cc67cd306986c1fddbe48be8d38101424794c87aaf0796bbfb6980",
+      "selection_rank": 285,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RGNX",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "328dd39b-e571-4f85-bc93-387a58c5b61c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Banco Macro S.A.",
+      "selection_key": "16e85c0d43f86517f748b9c47fa11ac01e66047d7e92c55fc01f117705912b2b",
+      "selection_rank": 286,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BMA",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4af2a8c5-aa03-4793-b99b-62c9b67f3424",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Blackstone Digital Infrastructure Trust Inc.",
+      "selection_key": "1702a0617cf2910dc212196db70b9f5dd8bdc4d9d49cc4197b68266a089d573e",
+      "selection_rank": 287,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BXDC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "55665476-e1e6-42c8-b4da-1834b0b0e4c9",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Biohaven Ltd.",
+      "selection_key": "17069b047553165b1baa18c5bb0873f6b97dd7c4612872e19acc068ec7bac3f3",
+      "selection_rank": 288,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BHVN",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "4a6cabb0-ccca-4036-b6d4-8bb40cb1f384",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Csquare, Inc.",
+      "selection_key": "1752ef3bff0676e8d2d523ada5efd24866c87adbfe5537fbe599a41639be11ad",
+      "selection_rank": 289,
+      "shortable": true,
+      "status": "active",
+      "symbol": "CSQR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "957950bd-72e3-4cef-8ad9-5a0c22422c46",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Royal Gold, Inc. Common Stock",
+      "selection_key": "175a17add2a988d544fa38f0e68c43ff8c7b9de92372235fa6a3517ea47bd311",
+      "selection_rank": 290,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RGLD",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6caa93c3-18d2-4bf7-9a11-5318f461780c",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "York Space Systems Inc.",
+      "selection_key": "17613f4db746dfb9a105e1f260483d5da3865c1799ec9c70a1ab6e9af2361890",
+      "selection_rank": 291,
+      "shortable": true,
+      "status": "active",
+      "symbol": "YSS",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "c287b803-4334-42e9-82ea-71e0ae505c5d",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Gran Tierra Energy Inc.",
+      "selection_key": "176bdcbbce7315bd5ac0fa2cc93405a114433b06f8470e7acd3619d811ac25d1",
+      "selection_rank": 292,
+      "shortable": true,
+      "status": "active",
+      "symbol": "GTE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "e3e977e6-a55b-4b5f-bc0a-e2b02183d254",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Coherent Corp.",
+      "selection_key": "177af2d9df790628864e22b53dec1b03b571b2f84ff6c2ed29830a47e4eb3032",
+      "selection_rank": 293,
+      "shortable": true,
+      "status": "active",
+      "symbol": "COHR",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "55b25313-9628-4edf-a0a0-f46d19e03740",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "AMEX",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Bar Harbor Bankshares",
+      "selection_key": "177f08c208987542b9f2dd0e30deb74bb35c13244d82ef023bb82340db2768a0",
+      "selection_rank": 294,
+      "shortable": true,
+      "status": "active",
+      "symbol": "BHB",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "6daa3635-4360-4f03-9d01-09232cd92f2b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Allient Inc. Common Stock",
+      "selection_key": "17bcacd41db32281dd0111afe7fb140b303c0c7743fb21607a7c8182db3421ad",
+      "selection_rank": 295,
+      "shortable": true,
+      "status": "active",
+      "symbol": "ALNT",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "966b4905-aa8b-4d9b-9096-d70c8997eabc",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Rigel Pharmaceuticals, Inc. Common Stock",
+      "selection_key": "17ed05c636e914d5c92c242a7918fd808633b1fc4256b8fec0782f424bb15c82",
+      "selection_rank": 296,
+      "shortable": true,
+      "status": "active",
+      "symbol": "RIGL",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "ea06fd7f-4518-4ce1-b264-12536dc5a536",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "OFG BANCORP",
+      "selection_key": "17fe3d9929c56c93a182d7f8074f1c97fde4524692369c9bfdbaf59e475cadf2",
+      "selection_rank": 297,
+      "shortable": true,
+      "status": "active",
+      "symbol": "OFG",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "2df91295-6d5b-4d28-840c-c934bd6dd5ac",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "Archrock Inc",
+      "selection_key": "180225c99afe11faaf644057b9fcc45a2c910ee214a8194910a8dff48862969b",
+      "selection_rank": 298,
+      "shortable": true,
+      "status": "active",
+      "symbol": "AROC",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "7a129f9c-8d25-4fde-89f5-90630b3ba52b",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NYSE",
+      "fractionable": true,
+      "marginable": true,
+      "name": "SiteOne Landscape Supply, Inc.",
+      "selection_key": "182832f7c2f68aa68f744ddd63b5901c4bac2ed78663f98aa41b9c74d01fb21b",
+      "selection_rank": 299,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SITE",
+      "tradable": true
+    },
+    {
+      "asset_class": "us_equity",
+      "asset_id": "8d07c994-8c4e-4958-91a0-028d855e5b42",
+      "attributes": [
+        "fractional_eh_enabled",
+        "has_options",
+        "overnight_tradable"
+      ],
+      "borrow_status": "easy_to_borrow",
+      "exchange": "NASDAQ",
+      "fractionable": true,
+      "marginable": true,
+      "name": "SLR Investment Corp. Common Stock",
+      "selection_key": "18336a9ee093d0d0f2fd809bd3d988b7f75d024612dfa1b63f8960a5ffe8e291",
+      "selection_rank": 300,
+      "shortable": true,
+      "status": "active",
+      "symbol": "SLRC",
+      "tradable": true
+    }
+  ],
+  "diagnostics": {
+    "active_asset_records": 14448,
+    "eligible_exchange_counts": {
+      "AMEX": 41,
+      "NASDAQ": 1360,
+      "NYSE": 1507
+    },
+    "eligible_records": 2908,
+    "name_exclusion_counts_all_active_assets": {
+      "(?:^|[\\s,])L\\.?P\\.?(?:$|[\\s,])": 24,
+      "\\bACQUISITION CORP(?:ORATION)?\\b": 249,
+      "\\bADR\\b": 213,
+      "\\bADS\\b": 27,
+      "\\bBENEFICIAL INTEREST\\b": 9,
+      "\\bCOMMON SHARES?\\b": 165,
+      "\\bDEBENTURES?\\b": 24,
+      "\\bDEPOSITAR(?:Y|IES)\\b": 413,
+      "\\bDEPOSITOR(?:Y|IES)\\b": 27,
+      "\\bETF\\b": 5418,
+      "\\bETN\\b": 34,
+      "\\bEXCHANGE[- ]TRADED\\b": 19,
+      "\\bFUND\\b": 466,
+      "\\bLIMITED PARTNERS?(?:HIP)?\\b": 3,
+      "\\bNOTES? DUE\\b": 134,
+      "\\bORDINARY SHARES?\\b": 619,
+      "\\bPREFERRED\\b": 390,
+      "\\bRIGHTS?\\b": 160,
+      "\\bSPAC\\b": 2,
+      "\\bUNITS?\\b": 305,
+      "\\bWARRANTS?\\b": 582
+    },
+    "selected_exchange_counts": {
+      "AMEX": 11,
+      "NASDAQ": 132,
+      "NYSE": 157
+    },
+    "selected_records": 300
+  },
+  "limitations": [
+    "The universe uses a current active-asset snapshot and is survivor-conditioned for 2018-2025.",
+    "Alpaca asset metadata does not provide a reliable common-stock or sector taxonomy.",
+    "Name filters reduce obvious ETFs, depositary receipts, preferreds, warrants, units, partnerships, and SPACs but cannot guarantee perfect security-type classification.",
+    "The deterministic hash sample is not liquidity-weighted, capitalization-weighted, or sector-stratified."
+  ],
+  "point_in_time_historical_membership": false,
+  "provider": "alpaca_assets",
+  "retrieved_at_utc": "2026-11-30T21:44:27.797969+00:00",
+  "selected_symbols_sha256": "96cf17f10b0aa090de0fd178e80cb07066c0c69771262882242d0be84bf02a72",
+  "selection_frozen_before_factor_evaluation": true,
+  "selection_order": "ascending sha256(seed|alpaca_asset_uuid|symbol)",
+  "selection_rule": {
+    "allowed_exchanges": [
+      "NASDAQ",
+      "NYSE",
+      "AMEX"
+    ],
+    "asset_class": "us_equity",
+    "excluded_name_patterns": [
+      "\\bETF\\b",
+      "\\bETN\\b",
+      "\\bEXCHANGE[- ]TRADED\\b",
+      "\\bFUND\\b",
+      "\\bWARRANTS?\\b",
+      "\\bRIGHTS?\\b",
+      "\\bUNITS?\\b",
+      "\\bPREFERRED\\b",
+      "\\bDEPOSITAR(?:Y|IES)\\b",
+      "\\bDEPOSITOR(?:Y|IES)\\b",
+      "\\bADR\\b",
+      "\\bADS\\b",
+      "\\bACQUISITION CORP(?:ORATION)?\\b",
+      "\\bBLANK CHECK\\b",
+      "\\bSPAC\\b",
+      "\\bLIMITED PARTNERS?(?:HIP)?\\b",
+      "(?:^|[\\s,])L\\.?P\\.?(?:$|[\\s,])",
+      "\\bBENEFICIAL INTEREST\\b",
+      "\\bORDINARY SHARES?\\b",
+      "\\bCOMMON SHARES?\\b",
+      "\\bINCOME SHARES?\\b",
+      "\\bNOTES? DUE\\b",
+      "\\bDEBENTURES?\\b"
+    ],
+    "required_attribute": "has_options",
+    "required_boolean_flags": [
+      "tradable",
+      "marginable",
+      "shortable",
+      "fractionable"
+    ],
+    "required_borrow_status": "easy_to_borrow",
+    "status": "active",
+    "symbol_regex": "^[A-Z]{1,5}$"
+  },
+  "selection_seed": "alpharefinery-us300-v1",
+  "survivor_conditioned": true,
+  "target_size": 300,
+  "universe_id": "us_current_survivors_300_v1",
+  "version": 1
+}

@@ -103,6 +103,29 @@ class ResearchEvaluationCorrectnessTests(unittest.TestCase):
         self.assertTrue(np.isnan(long_short.iloc[0]["cost"]))
         self.assertFalse(bool(coverage.iloc[0]["valid_portfolio_return"]))
         self.assertEqual(int(coverage.iloc[0]["valid_return_count"]), 5)
+        self.assertEqual(
+            coverage.iloc[0]["portfolio_failure_reason"], "missing_selected_exit_open"
+        )
+        self.assertFalse(bool(coverage.iloc[0]["portfolio_state_valid_after"]))
+        self.assertEqual(
+            coverage.iloc[1]["portfolio_failure_reason"], "portfolio_state_previously_invalid"
+        )
+        coverage_summary = summarize_quantile_coverage(coverage)
+        self.assertTrue(coverage_summary["portfolio_state_invalidated"])
+        self.assertEqual(
+            coverage_summary["portfolio_state_invalidation_date"],
+            str(sessions[0].date()),
+        )
+        self.assertEqual(
+            coverage_summary["portfolio_state_invalidation_execution_date"],
+            str(sessions[1].date()),
+        )
+        self.assertEqual(
+            coverage_summary["portfolio_state_invalidation_exit_date"],
+            str(sessions[2].date()),
+        )
+        self.assertEqual(coverage_summary["portfolio_state_invalidation_instruments"], "S6")
+        self.assertEqual(coverage_summary["missing_price_failure_dates"], 1.0)
 
         missing_factor = factor.copy()
         missing_factor.loc[(sessions[0], "S3")] = np.nan

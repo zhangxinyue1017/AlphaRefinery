@@ -1,0 +1,94 @@
+version: 1
+created_at: '2026-11-30'
+project: factors_store_us_300_pilot
+purpose: Expanded survivor-conditioned US universe engineering evaluation
+
+us_pilot:
+  baseline_commit: b2e918f
+  universe_manifest: config/us_universe_300.json
+  dataset_sha256: 3239598eda4a9dbecdeb8f89f62d53855f2275be2df0dfe7d46054cd89eb7604
+  universe_manifest_sha256: dc6d77a8b29fae58fd10b68876309a19718fb0414eb7f5ce8f38d65c2e69ce35
+  dataset_validation: data/us/alpaca_sip_daily_us300_2018_2025.validation.json
+  dataset_validation_sha256: 006afa27f1ae61aa5962123b4bdf71e6e57d1620d9bcfac7f48f68e347bf8e04
+  archive_db: artifacts/us_research_300_pilot/archive.db
+  runs_dir: artifacts/us_research_300_pilot/runs
+  name_prefix: us300_pilot
+  family: open_volume_correlation
+  automatic_promotion: false
+  fixed_candidates:
+    - name: phase2_open_gap_volume_corr_10
+      expression: neg(ts_corr(cs_rank(div(open, delay(close, 1))), cs_rank(volume), 10))
+      role: conservative
+      source: phase_2_fixed_candidate
+    - name: phase2e_open_gap_eps_volume_corr_10
+      expression: neg(ts_corr(cs_rank(div(open, add(delay(close, 1), 1e-12))), cs_rank(volume), 10))
+      role: conservative
+      source: phase_2e_live_candidate
+    - name: phase2e_open_mean3_gap_volume_corr_10
+      expression: neg(ts_corr(cs_rank(div(open, add(ts_mean(delay(close, 1), 3), 1e-12))), cs_rank(volume), 10))
+      role: conservative
+      source: phase_2e_live_candidate
+
+evaluation_defaults:
+  panel_path: data/us/alpaca_sip_daily_us300_2018_2025.parquet
+  apply_filters: false
+  stock_only: false
+  exclude_st: false
+  exclude_suspended: false
+  drop_limit_move: false
+  infer_cap_fields: false
+  use_proxy_exposures: false
+  enable_neutralization: false
+  horizon: 5
+  portfolio_mode: next_open_daily
+  min_stocks: 10
+  n_groups: 5
+  pure_mode: none
+  cost_bps: 10.0
+
+# Frozen before factor evaluation. Selection is adaptive and is not final OOS.
+evaluation_protocol:
+  search:
+    start: '2018-01-02'
+    end: '2020-12-31'
+  selection:
+    start: '2021-01-04'
+    end: '2025-12-31'
+  prompt_history_stage: search
+  keep_decision_stage: selection
+  promote_stage: selection
+
+refinement_principles:
+  - Daily US-listed equities using split-adjusted Alpaca SIP bars.
+  - Signals are available only after the daily bar is complete.
+  - Evaluate predictive Rank IC on a 5-session forward-return horizon.
+  - Treat the frozen current universe as survivor-conditioned, not point-in-time membership.
+
+seed_groups:
+  - family: open_volume_correlation
+    priority: high
+    canonical_seed: alpha101.alpha003
+    aliases: []
+    direction: use_negative_sign
+    implementation_paths:
+      - factors_store/factors/alpha101_like.py
+    formulas:
+      alpha101.alpha003: -corr(rank(open), rank(volume), 10)
+    interpretation: Opening-price position versus trading-activity correlation.
+    likely_weaknesses:
+      - Current-survivor selection and incomplete histories limit historical interpretation.
+    refinement_axes:
+      - Normalize opening price using past close information before correlation.
+    primary_objective: Improve cross-sectional predictive stability while preserving the open-volume hypothesis.
+    secondary_objective: Reduce parent redundancy with simple interpretable expressions.
+    hard_constraints:
+      - Preserve the open-volume relationship.
+      - Do not use unavailable market-cap fields.
+    candidate_roles:
+      - conservative
+    anti_patterns:
+      - Pure sign flip.
+    allowed_edit_types:
+      - Insert one past-price normalization.
+
+llm_refinement_template: {}

@@ -6,6 +6,7 @@ Evaluates baselines and proposal candidates for one date window, then attaches d
 from __future__ import annotations
 
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 import numpy as np
@@ -125,17 +126,20 @@ def _evaluate_one_window(
     ) + _candidate_items(proposal, name_prefix=name_prefix)
     item_by_name = {item["factor_name"]: item for item in items}
     series_cache: dict[str, pd.Series] = {}
+    factor_compute_seconds: dict[str, float] = {}
     rows: list[dict[str, Any]] = []
     parent_item = item_by_name.get(parent_factor_name) or item_by_name.get(family.canonical_seed)
     parent_series: pd.Series | None = None
     if parent_item is not None:
         try:
+            compute_started = perf_counter()
             parent_series = _slice_factor_to_window(
                 _compute_item_series(item=parent_item, registry=registry, data=data),
                 start=start,
                 end=end,
             )
             series_cache[parent_item["factor_name"]] = parent_series
+            factor_compute_seconds[parent_item["factor_name"]] = perf_counter() - compute_started
         except Exception:
             parent_series = None
 
@@ -177,18 +181,22 @@ def _evaluate_one_window(
 
             factor = series_cache.get(item["factor_name"])
             if factor is None:
+                compute_started = perf_counter()
                 factor = _slice_factor_to_window(
                     _compute_item_series(item=item, registry=registry, data=data),
                     start=start,
                     end=end,
                 )
                 series_cache[item["factor_name"]] = factor
+                factor_compute_seconds[item["factor_name"]] = perf_counter() - compute_started
 
             # Redundancy checks: exact is absolute; soft redundancy is recorded
             # but candidate still backtested so exploration rescue can override.
             redundancy_decision: str | None = None
             redundancy_reason: str = ""
             parent_corr = np.nan
+            nearest_family_factor = ""
+            max_family_corr = np.nan
             if item["role"] == "candidate" and parent_series is not None:
                 corr_refs: list[tuple[str, pd.Series]] = [("__parent__", parent_series)]
                 corr_refs.extend(
@@ -203,6 +211,20 @@ def _evaluate_one_window(
                 )
                 corr_map = factor_series_correlations(factor, corr_refs)
                 parent_corr = abs(corr_map.get("__parent__", np.nan))
+                family_corrs: list[tuple[str, float]] = []
+                for idx, ref in enumerate(archive_refs):
+                    corr = abs(corr_map.get(f"archive::{idx}", np.nan))
+                    if not np.isnan(corr):
+                        family_corrs.append((str(ref["factor_name"]), corr))
+                for idx, ref in enumerate(accepted_candidate_refs):
+                    corr = abs(corr_map.get(f"accepted::{idx}", np.nan))
+                    if not np.isnan(corr):
+                        family_corrs.append((str(ref["factor_name"]), corr))
+                if family_corrs:
+                    nearest_family_factor, max_family_corr = max(
+                        family_corrs,
+                        key=lambda value: value[1],
+                    )
                 if not np.isnan(parent_corr) and parent_corr >= PARENT_CORR_THRESHOLD_SOFT:
                     redundancy_decision = "drop_redundant_parent"
                     redundancy_reason = f"corr with parent {parent_factor_name} = {parent_corr:.4f} >= {PARENT_CORR_THRESHOLD_SOFT:.3f}"
@@ -228,6 +250,7 @@ def _evaluate_one_window(
                             f" ({matched_status})"
                         )
 
+            evaluation_started = perf_counter()
             dual_result = run_factor_backtest_dual(
                 factor,
                 prepared=prepared,
@@ -259,11 +282,17 @@ def _evaluate_one_window(
                 )
             )
             summary["neutralization_status"] = dual_result.get("neutralization_status", "")
+            summary["factor_compute_seconds"] = factor_compute_seconds.get(item["factor_name"], np.nan)
+            summary["evaluation_seconds"] = perf_counter() - evaluation_started
             summary["neutralized_factor_nonnull"] = dual_result.get("neutralized_factor_nonnull", 0)
             summary["neutralized_factor_std"] = dual_result.get("neutralized_factor_std", np.nan)
             parent_expr = str(parent_item.get("expression", "")) if parent_item is not None else ""
             aug = _augment_summary(summary, item=item, family=family, parent_expression=parent_expr)
             aug["parent_corr"] = parent_corr
+            aug["nearest_family_factor"] = nearest_family_factor
+            aug["max_family_corr"] = max_family_corr
+            aug["initial_redundancy_decision"] = redundancy_decision or ""
+            aug["initial_redundancy_reason"] = redundancy_reason
             if redundancy_decision is not None:
                 aug["decision"] = redundancy_decision
                 aug["decision_reason"] = redundancy_reason

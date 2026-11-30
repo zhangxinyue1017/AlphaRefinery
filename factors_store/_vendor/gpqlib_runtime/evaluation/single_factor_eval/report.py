@@ -39,6 +39,10 @@ def build_summary_row(result: dict[str, Any]) -> dict[str, Any]:
         "quick_rank_ic_win_rate": quick_rank.get("win_rate", quick_rank.get("ic_positive_rate")),
         "quick_rank_ic_monthly_win_rate": quick_rank.get("monthly_positive_rate"),
         "quick_rank_ic_yearly_win_rate": quick_rank.get("yearly_positive_rate"),
+        "quick_rank_ic_total_dates": quick_rank.get("n_days_total"),
+        "quick_rank_ic_valid_dates": quick_rank.get("n_days_valid"),
+        "quick_rank_ic_first_valid_date": quick_rank.get("first_valid_date"),
+        "quick_rank_ic_last_valid_date": quick_rank.get("last_valid_date"),
         "quick_ic_mean": quick.get("mean_ic"),
         "quick_icir": quick.get("icir"),
         "quick_ic_win_rate": quick.get("win_rate", quick.get("ic_positive_rate")),
@@ -98,6 +102,26 @@ def build_summary_row(result: dict[str, Any]) -> dict[str, Any]:
         "quantile_median_formed_groups": group.get("quantile_median_formed_groups"),
         "quantile_min_formed_group_size": group.get("quantile_min_formed_group_size"),
         "quantile_max_formed_group_size": group.get("quantile_max_formed_group_size"),
+        "quantile_valid_portfolio_return_dates": group.get("quantile_valid_portfolio_return_dates"),
+        "quantile_valid_portfolio_return_fraction": group.get("quantile_valid_portfolio_return_fraction"),
+        "quantile_first_valid_portfolio_date": group.get("quantile_first_valid_portfolio_date"),
+        "quantile_last_valid_portfolio_date": group.get("quantile_last_valid_portfolio_date"),
+        "quantile_missing_price_failure_dates": group.get("quantile_missing_price_failure_dates"),
+        "quantile_portfolio_state_invalidated": group.get("quantile_portfolio_state_invalidated"),
+        "quantile_portfolio_state_invalidation_date": group.get("quantile_portfolio_state_invalidation_date"),
+        "quantile_portfolio_state_invalidation_execution_date": group.get(
+            "quantile_portfolio_state_invalidation_execution_date"
+        ),
+        "quantile_portfolio_state_invalidation_exit_date": group.get(
+            "quantile_portfolio_state_invalidation_exit_date"
+        ),
+        "quantile_portfolio_state_invalidation_instruments": group.get(
+            "quantile_portfolio_state_invalidation_instruments"
+        ),
+        "factor_valid_ratio": metrics.get("coverage", {}).get("valid_ratio"),
+        "factor_median_daily_valid_count": metrics.get("coverage", {}).get("median_daily_valid_count"),
+        "factor_min_daily_valid_count": metrics.get("coverage", {}).get("min_daily_valid_count"),
+        "factor_max_daily_valid_count": metrics.get("coverage", {}).get("max_daily_valid_count"),
         "legacy_net_ann_return": legacy_group.get("net_ann_return"),
         "legacy_net_excess_ann_return": legacy_group.get("net_excess_ann_return"),
         "legacy_net_sharpe": legacy_group.get("net_sharpe"),
