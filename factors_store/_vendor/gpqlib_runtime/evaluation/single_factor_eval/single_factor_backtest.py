@@ -372,6 +372,24 @@ def compute_next_open_backtest(
     instruments = factor_wide.columns.union(open_wide.columns)
     open_wide = open_wide.reindex(columns=instruments)
     factor_wide = factor_wide.reindex(columns=instruments)
+    # Execution requires an observed positive-volume open. Valuation may use
+    # the last such price for the same, already identity-clean instrument.
+    # There is deliberately no backfill, and no other input is filled.
+    valuation_open = open_wide.ffill()
+    observed_execution = open_wide.notna()
+    row_positions = np.broadcast_to(
+        np.arange(len(open_wide), dtype=float)[:, None], open_wide.shape
+    )
+    last_observed = pd.DataFrame(
+        np.where(observed_execution, row_positions, np.nan),
+        index=open_wide.index,
+        columns=open_wide.columns,
+    ).ffill()
+    stale_age = pd.DataFrame(
+        row_positions - last_observed.to_numpy(),
+        index=open_wide.index,
+        columns=open_wide.columns,
+    )
 
     benchmark_open: pd.Series | None = None
     if "benchmark_open" in price_panel:
@@ -393,6 +411,7 @@ def compute_next_open_backtest(
     prev_weights = pd.Series(0.0, index=instruments, dtype=float)
     prev_long_only_weights = pd.Series(0.0, index=instruments, dtype=float)
     portfolio_state_valid = True
+    has_invested = False
 
     for pos, signal_date in enumerate(factor_dates):
         coverage: dict[str, Any] = {
@@ -405,6 +424,15 @@ def compute_next_open_backtest(
             "formed_groups": 0,
             "valid_grouping": False,
             "valid_portfolio_return": False,
+            "pre_investment_period": False,
+            "stale_valuation_instrument_count": 0,
+            "max_stale_valuation_sessions": 0,
+            "frozen_exposure": 0.0,
+            "long_only_frozen_exposure": 0.0,
+            "unresolved_position_instruments": "",
+            "terminal_position_count": 0,
+            "terminal_unresolved_position_instruments": "",
+            "terminal_frozen_exposure": 0.0,
             "portfolio_state_valid_before": portfolio_state_valid,
             "portfolio_state_valid_after": portfolio_state_valid,
             "portfolio_failure_reason": "",
@@ -421,14 +449,17 @@ def compute_next_open_backtest(
         coverage["execution_date"] = execution_date
         coverage["exit_date"] = exit_date
         entry_open = open_wide.loc[execution_date]
-        exit_open = open_wide.loc[exit_date]
+        entry_value = valuation_open.loc[execution_date]
+        exit_value = valuation_open.loc[exit_date]
+        entry_stale_age = stale_age.loc[execution_date]
+        exit_stale_age = stale_age.loc[exit_date]
         signal = factor_wide.loc[signal_date].replace([np.inf, -np.inf], np.nan)
         executable = signal.notna() & entry_open.notna() & np.isfinite(entry_open) & (entry_open > 0)
         eligible_factor = signal.loc[executable]
         coverage["valid_stock_count"] = int(len(eligible_factor))
         coverage["distinct_factor_count"] = int(eligible_factor.nunique(dropna=True))
-        holding_returns = exit_open.divide(entry_open).subtract(1.0)
-        eligible_returns = holding_returns.reindex(eligible_factor.index)
+        valuation_returns = exit_value.divide(entry_value).subtract(1.0)
+        eligible_returns = valuation_returns.reindex(eligible_factor.index)
         coverage["valid_return_count"] = int(
             (eligible_returns.notna() & np.isfinite(eligible_returns)).sum()
         )
@@ -439,140 +470,128 @@ def compute_next_open_backtest(
             and eligible_factor.nunique(dropna=True) >= n_groups
         ):
             try:
-                codes = pd.qcut(
-                    eligible_factor,
-                    q=n_groups,
-                    labels=False,
-                    duplicates="drop",
-                )
+                codes = pd.qcut(eligible_factor, q=n_groups, labels=False, duplicates="drop")
             except ValueError:
                 codes = None
             if codes is not None and int(codes.nunique(dropna=True)) == n_groups:
-                expected_codes = set(range(n_groups))
-                actual_codes = set(int(value) for value in codes.dropna().unique())
-                if actual_codes == expected_codes:
+                if set(int(value) for value in codes.dropna().unique()) == set(range(n_groups)):
                     group_ids = codes.map(lambda value: f"G{int(value) + 1}")
 
         group_ret = pd.Series(np.nan, index=group_labels, dtype=float)
         gross = turnover = cost = net = np.nan
         long_only_gross = long_only_turnover = long_only_cost = long_only_net = np.nan
-        target_weights = pd.Series(0.0, index=instruments, dtype=float)
-        target_long_only = pd.Series(0.0, index=instruments, dtype=float)
-        held_instruments = prev_weights.index[prev_weights != 0.0].union(
-            prev_long_only_weights.index[prev_long_only_weights != 0.0]
-        )
-        held_entry_available = bool(
-            entry_open.reindex(held_instruments).notna().all()
-            and np.isfinite(entry_open.reindex(held_instruments)).all()
-        )
-        missing_held_entry = entry_open.reindex(held_instruments)
-        missing_held_entry = missing_held_entry.index[
-            missing_held_entry.isna() | ~np.isfinite(missing_held_entry)
-        ]
-
+        long_members = pd.Index([], dtype=object)
+        short_members = pd.Index([], dtype=object)
         if group_ids is not None:
             coverage["formed_groups"] = int(group_ids.nunique())
             coverage["valid_grouping"] = True
             for label in group_labels:
                 members = group_ids.index[group_ids == label]
                 coverage[f"{label}_size"] = int(len(members))
+                member_returns = valuation_returns.reindex(members)
+                if len(members) and member_returns.notna().all() and np.isfinite(member_returns).all():
+                    group_ret.loc[label] = float(member_returns.mean())
             label_index = pd.MultiIndex.from_arrays(
                 [[signal_date] * len(group_ids), group_ids.index],
                 names=["datetime", "instrument"],
             )
             label_parts.append(pd.Series(group_ids.to_numpy(), index=label_index, name="group"))
-
-            for label in group_labels:
-                members = group_ids.index[group_ids == label]
-                member_returns = holding_returns.reindex(members)
-                if len(members) and member_returns.notna().all() and np.isfinite(member_returns).all():
-                    group_ret.loc[label] = float(member_returns.mean())
-
             long_members = group_ids.index[group_ids == long_label]
             short_members = group_ids.index[group_ids == short_label]
-            if len(long_members):
-                target_weights.loc[long_members] = 1.0 / len(long_members)
-                target_long_only.loc[long_members] = 1.0 / len(long_members)
-            if len(short_members):
-                target_weights.loc[short_members] = -1.0 / len(short_members)
-
-            selected = target_weights[target_weights != 0.0].index
-            selected_returns = holding_returns.reindex(selected)
-            missing_selected_exit = selected_returns.index[
-                selected_returns.isna() | ~np.isfinite(selected_returns)
-            ]
-            if (
-                portfolio_state_valid
-                and held_entry_available
-                and len(selected)
-                and selected_returns.notna().all()
-                and np.isfinite(selected_returns).all()
-            ):
-                gross = float((target_weights.reindex(selected) * selected_returns).sum())
-                long_only_gross = float(
-                    (target_long_only.reindex(long_members) * holding_returns.reindex(long_members)).sum()
-                )
-                turnover = 0.5 * float((target_weights - prev_weights).abs().sum())
-                long_only_turnover = 0.5 * float(
-                    (target_long_only - prev_long_only_weights).abs().sum()
-                )
-                cost = turnover * cost_bps / 10000.0
-                long_only_cost = long_only_turnover * cost_bps / 10000.0
-                net = gross - cost
-                long_only_net = long_only_gross - long_only_cost
-                long_short_denominator = 1.0 + gross
-                long_only_denominator = 1.0 + long_only_gross
-                prev_weights = (
-                    target_weights.mul(1.0 + holding_returns.reindex(instruments).fillna(0.0))
-                    / long_short_denominator
-                )
-                prev_long_only_weights = (
-                    target_long_only.mul(1.0 + holding_returns.reindex(instruments).fillna(0.0))
-                    / long_only_denominator
-                )
-                coverage["valid_portfolio_return"] = True
-            else:
-                # A missing required exit price invalidates the whole holding
-                # period. No return, fill, turnover, or cost is fabricated.
-                if not portfolio_state_valid:
-                    coverage["portfolio_failure_reason"] = "portfolio_state_previously_invalid"
-                elif not held_entry_available:
-                    coverage["portfolio_failure_reason"] = "missing_held_entry_open"
-                    coverage["portfolio_failure_instruments"] = ",".join(map(str, missing_held_entry))
-                elif not len(selected):
-                    coverage["portfolio_failure_reason"] = "empty_selected_portfolio"
-                else:
-                    coverage["portfolio_failure_reason"] = "missing_selected_exit_open"
-                    coverage["portfolio_failure_instruments"] = ",".join(map(str, missing_selected_exit))
-                portfolio_state_valid = False
-
             if eligible_returns.notna().all() and np.isfinite(eligible_returns).all():
                 universe_reference[execution_date] = float(eligible_returns.mean())
 
-        elif portfolio_state_valid and len(held_instruments):
-            if held_entry_available:
-                # An invalid grouping produces no new portfolio. Existing
-                # holdings are closed at the next observed open and cash is
-                # held for this one-session interval.
-                gross = 0.0
-                long_only_gross = 0.0
-                turnover = 0.5 * float(prev_weights.abs().sum())
-                long_only_turnover = 0.5 * float(prev_long_only_weights.abs().sum())
-                cost = turnover * cost_bps / 10000.0
-                long_only_cost = long_only_turnover * cost_bps / 10000.0
-                net = -cost
-                long_only_net = -long_only_cost
-                prev_weights = pd.Series(0.0, index=instruments, dtype=float)
-                prev_long_only_weights = pd.Series(0.0, index=instruments, dtype=float)
-                coverage["valid_portfolio_return"] = True
-            else:
-                coverage["portfolio_failure_reason"] = "missing_held_entry_open"
-                coverage["portfolio_failure_instruments"] = ",".join(map(str, missing_held_entry))
-                portfolio_state_valid = False
-        elif not portfolio_state_valid:
+        execution_available = entry_open.notna() & np.isfinite(entry_open) & (entry_open > 0)
+
+        def _target_with_frozen(
+            previous: pd.Series,
+            longs: pd.Index,
+            shorts: pd.Index,
+        ) -> tuple[pd.Series, pd.Series]:
+            held = previous.ne(0.0)
+            frozen = held & ~execution_available
+            target = previous.where(frozen, 0.0)
+            frozen_weights = target.copy()
+            long_budget = max(1.0 - float(target.clip(lower=0.0).sum()), 0.0)
+            short_budget = max(1.0 - float((-target.clip(upper=0.0)).sum()), 0.0)
+            if len(longs):
+                target.loc[longs] = long_budget / len(longs)
+            if len(shorts):
+                target.loc[shorts] = -short_budget / len(shorts)
+            return target, frozen_weights
+
+        target_weights, frozen_weights = _target_with_frozen(
+            prev_weights, long_members, short_members
+        )
+        target_long_only, frozen_long_only = _target_with_frozen(
+            prev_long_only_weights, long_members, pd.Index([], dtype=object)
+        )
+        coverage["frozen_exposure"] = float(frozen_weights.abs().sum())
+        coverage["long_only_frozen_exposure"] = float(frozen_long_only.abs().sum())
+        held_target = target_weights.ne(0.0) | target_long_only.ne(0.0)
+        held_names = held_target.index[held_target]
+        unresolved = held_names[
+            entry_value.reindex(held_names).isna()
+            | exit_value.reindex(held_names).isna()
+            | ~np.isfinite(entry_value.reindex(held_names))
+            | ~np.isfinite(exit_value.reindex(held_names))
+            | (entry_value.reindex(held_names) <= 0)
+        ]
+        stale_names = held_names[
+            (entry_stale_age.reindex(held_names).fillna(0.0) > 0)
+            | (exit_stale_age.reindex(held_names).fillna(0.0) > 0)
+        ]
+        coverage["stale_valuation_instrument_count"] = int(len(stale_names))
+        if len(stale_names):
+            coverage["max_stale_valuation_sessions"] = int(
+                max(
+                    entry_stale_age.reindex(stale_names).max(skipna=True),
+                    exit_stale_age.reindex(stale_names).max(skipna=True),
+                )
+            )
+        coverage["unresolved_position_instruments"] = ",".join(map(str, unresolved))
+
+        if not portfolio_state_valid:
             coverage["portfolio_failure_reason"] = "portfolio_state_previously_invalid"
+        elif len(unresolved):
+            coverage["portfolio_failure_reason"] = "unresolved_valuation_position"
+            coverage["portfolio_failure_instruments"] = ",".join(map(str, unresolved))
+            portfolio_state_valid = False
+        elif not has_invested and group_ids is None:
+            coverage["pre_investment_period"] = True
+            coverage["portfolio_failure_reason"] = "pre_investment_warmup"
         else:
-            coverage["portfolio_failure_reason"] = "invalid_grouping_no_open_position"
+            if group_ids is not None and (target_weights.ne(0.0).any() or target_long_only.ne(0.0).any()):
+                has_invested = True
+            ls_returns = valuation_returns.reindex(instruments).fillna(0.0)
+            gross = float((target_weights * ls_returns).sum())
+            long_only_gross = float((target_long_only * ls_returns).sum())
+            # Frozen instruments have zero target delta. Costs therefore apply
+            # only to trades that can actually execute at this session's open.
+            turnover = 0.5 * float((target_weights - prev_weights).abs().sum())
+            long_only_turnover = 0.5 * float(
+                (target_long_only - prev_long_only_weights).abs().sum()
+            )
+            cost = turnover * cost_bps / 10000.0
+            long_only_cost = long_only_turnover * cost_bps / 10000.0
+            net = gross - cost
+            long_only_net = long_only_gross - long_only_cost
+            ls_denominator = 1.0 + gross
+            lo_denominator = 1.0 + long_only_gross
+            if (
+                not np.isfinite(ls_denominator)
+                or not np.isfinite(lo_denominator)
+                or ls_denominator <= 0.0
+                or lo_denominator <= 0.0
+            ):
+                gross = turnover = cost = net = np.nan
+                long_only_gross = long_only_turnover = long_only_cost = long_only_net = np.nan
+                coverage["portfolio_failure_reason"] = "unresolved_nonpositive_portfolio_value"
+                portfolio_state_valid = False
+            else:
+                prev_weights = target_weights.mul(1.0 + ls_returns) / ls_denominator
+                prev_long_only_weights = target_long_only.mul(1.0 + ls_returns) / lo_denominator
+                coverage["valid_portfolio_return"] = True
 
         if benchmark_open is not None:
             benchmark_entry = benchmark_open.loc[execution_date]
@@ -609,6 +628,25 @@ def compute_next_open_backtest(
         )
         coverage["portfolio_state_valid_after"] = portfolio_state_valid
         coverage_rows.append(coverage)
+
+    terminal_positions = prev_weights.index[
+        prev_weights.ne(0.0) | prev_long_only_weights.ne(0.0)
+    ]
+    terminal_execution = open_wide.iloc[-1].reindex(terminal_positions)
+    terminal_unresolved = terminal_execution.index[
+        terminal_execution.isna() | ~np.isfinite(terminal_execution) | (terminal_execution <= 0)
+    ]
+    terminal_frozen_exposure = float(
+        prev_weights.reindex(terminal_unresolved).abs().sum()
+    )
+    for record in reversed(coverage_rows):
+        if pd.notna(record["exit_date"]):
+            record["terminal_position_count"] = int(len(terminal_positions))
+            record["terminal_unresolved_position_instruments"] = ",".join(
+                map(str, terminal_unresolved)
+            )
+            record["terminal_frozen_exposure"] = terminal_frozen_exposure
+            break
 
     group_returns = pd.DataFrame(group_rows, columns=group_labels)
     group_returns.index.name = "datetime"
@@ -651,11 +689,13 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
     valid = eligible["valid_grouping"].astype(bool) if len(eligible) else pd.Series(dtype=bool)
     group_size_cols = [col for col in coverage.columns if col.startswith("G") and col.endswith("_size")]
     valid_sizes = eligible.loc[valid, group_size_cols].replace(0, np.nan) if len(eligible) else pd.DataFrame()
-    valid_portfolio = (
-        eligible["valid_portfolio_return"].astype(bool)
-        if len(eligible)
-        else pd.Series(dtype=bool)
+    pre_investment = (
+        eligible["pre_investment_period"].astype(bool)
+        if len(eligible) and "pre_investment_period" in eligible
+        else pd.Series(False, index=eligible.index, dtype=bool)
     )
+    expected_portfolio = ~pre_investment
+    valid_portfolio = eligible["valid_portfolio_return"].astype(bool) if len(eligible) else pd.Series(dtype=bool)
     valid_portfolio_dates = eligible.index[valid_portfolio] if len(eligible) else pd.DatetimeIndex([])
     reasons = eligible["portfolio_failure_reason"].fillna("").astype(str) if len(eligible) else pd.Series(dtype=str)
     missing_price_failures = reasons.str.startswith("missing_") if len(reasons) else pd.Series(dtype=bool)
@@ -667,9 +707,25 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
     )
     invalidation_dates = eligible.index[invalidations] if len(eligible) else pd.DatetimeIndex([])
     first_invalidation = eligible.loc[invalidations].iloc[0] if len(invalidation_dates) else None
+    stale_dates = (
+        expected_portfolio & eligible["stale_valuation_instrument_count"].gt(0)
+        if len(eligible) and "stale_valuation_instrument_count" in eligible
+        else pd.Series(False, index=eligible.index, dtype=bool)
+    )
+    unresolved_values = (
+        eligible["unresolved_position_instruments"].fillna("").astype(str)
+        if len(eligible) and "unresolved_position_instruments" in eligible
+        else pd.Series(dtype=str)
+    )
+    unresolved_names = sorted(
+        {name for value in unresolved_values for name in value.split(",") if name}
+    )
+    expected_count = int(expected_portfolio.sum()) if len(expected_portfolio) else 0
     return {
         "evaluation_dates": float(len(coverage)),
         "holding_window_dates": float(len(eligible)),
+        "pre_investment_dates": float(pre_investment.sum()) if len(pre_investment) else 0.0,
+        "expected_portfolio_return_dates": float(expected_count),
         "valid_grouping_dates": float(valid.sum()) if len(valid) else 0.0,
         "valid_grouping_fraction": float(valid.mean()) if len(valid) else float("nan"),
         "median_valid_stock_count": float(eligible["valid_stock_count"].median()) if len(eligible) else float("nan"),
@@ -682,7 +738,10 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
         "min_formed_group_size": float(valid_sizes.min(axis=1).min()) if not valid_sizes.empty else float("nan"),
         "max_formed_group_size": float(valid_sizes.max(axis=1).max()) if not valid_sizes.empty else float("nan"),
         "valid_portfolio_return_dates": float(valid_portfolio.sum()) if len(valid_portfolio) else 0.0,
-        "valid_portfolio_return_fraction": float(valid_portfolio.mean()) if len(valid_portfolio) else float("nan"),
+        "valid_portfolio_return_fraction": (
+            float(valid_portfolio[expected_portfolio].mean()) if expected_count else float("nan")
+        ),
+        "holding_window_return_fraction": float(valid_portfolio.mean()) if len(valid_portfolio) else float("nan"),
         "first_valid_portfolio_date": (
             str(pd.Timestamp(valid_portfolio_dates.min()).date()) if len(valid_portfolio_dates) else ""
         ),
@@ -698,6 +757,37 @@ def summarize_quantile_coverage(coverage: pd.DataFrame) -> dict[str, Any]:
             if len(valid_portfolio_dates) else ""
         ),
         "missing_price_failure_dates": float(missing_price_failures.sum()) if len(missing_price_failures) else 0.0,
+        "stale_valuation_dates": float(stale_dates.sum()) if len(stale_dates) else 0.0,
+        "stale_valuation_frequency": (
+            float(stale_dates.sum() / expected_count) if expected_count else float("nan")
+        ),
+        "max_stale_valuation_sessions": (
+            float(eligible["max_stale_valuation_sessions"].max())
+            if len(eligible) and "max_stale_valuation_sessions" in eligible
+            else 0.0
+        ),
+        "mean_frozen_exposure": (
+            float(eligible.loc[expected_portfolio, "frozen_exposure"].mean())
+            if expected_count and "frozen_exposure" in eligible else float("nan")
+        ),
+        "max_frozen_exposure": (
+            float(eligible.loc[expected_portfolio, "frozen_exposure"].max())
+            if expected_count and "frozen_exposure" in eligible else float("nan")
+        ),
+        "unresolved_position_dates": float(unresolved_values.ne("").sum()) if len(unresolved_values) else 0.0,
+        "unresolved_position_instruments": ",".join(unresolved_names),
+        "terminal_position_count": (
+            float(eligible["terminal_position_count"].max())
+            if len(eligible) and "terminal_position_count" in eligible else 0.0
+        ),
+        "terminal_unresolved_position_instruments": (
+            str(eligible["terminal_unresolved_position_instruments"].iloc[-1])
+            if len(eligible) and "terminal_unresolved_position_instruments" in eligible else ""
+        ),
+        "terminal_frozen_exposure": (
+            float(eligible["terminal_frozen_exposure"].max())
+            if len(eligible) and "terminal_frozen_exposure" in eligible else 0.0
+        ),
         "portfolio_state_invalidated": bool(len(invalidation_dates)),
         "portfolio_state_invalidation_date": (
             str(pd.Timestamp(invalidation_dates.min()).date()) if len(invalidation_dates) else ""
@@ -1129,7 +1219,9 @@ def run_single_factor_backtest(
                 "universe_reference_source": "equal_weight_executable_universe_next_open",
                 "universe_reference_ann_return": universe_summary["ann_return"],
                 "universe_reference_mean_daily_return": universe_summary["mean_daily_return"],
-                "is_executable": True,
+                "is_executable": False,
+                "performance_interpretation": "simplified_research_mark_to_market_estimate",
+                "valuation_policy": "last_valid_traded_open_within_identity_clean_history",
                 **{f"quantile_{key}": value for key, value in coverage_summary.items()},
             }
         )
@@ -1151,11 +1243,13 @@ def run_single_factor_backtest(
         ) if benchmark_returns is not None else 0.0
         # Canonical metrics feed decisions, archive, prompts and memory. A
         # dropna summary of a truncated NAV is only a partial-period diagnostic.
-        complete = (coverage_summary["holding_window_dates"] > 0
+        complete = (coverage_summary["expected_portfolio_return_dates"] > 0
                     and coverage_summary["valid_portfolio_return_fraction"] == 1.0
                     and not coverage_summary["portfolio_state_invalidated"])
         group_metrics["portfolio_metrics_valid"] = bool(complete)
-        group_metrics["portfolio_metrics_status"] = "complete" if complete else "incomplete_portfolio_coverage"
+        group_metrics["portfolio_metrics_status"] = (
+            "complete_simplified_mark_to_market" if complete else "incomplete_portfolio_coverage"
+        )
         if not complete:
             metrics["partial_portfolio_diagnostics"] = {
                 "status": "partial_period_only_not_research_feedback",

@@ -1,5 +1,10 @@
 # US data and evaluation reliability — Phase 3B4
 
+> Follow-up: commit after `69eac24` replaces permanent invalidation with the
+> research-level stale-price valuation policy documented in
+> `docs/us_portfolio_mark_to_market.md`. The original evidence and partial-run
+> results below remain the pre-fix baseline.
+
 The data repair and feedback safeguards are verified. Continuous portfolio
 accounting remains **blocked**: selection still has only 21/1,253 valid holding
 periods. All three candidates are `research_drop`; no multi-round research,

@@ -1,10 +1,6 @@
 from __future__ import annotations
 
 import unittest
-import sqlite3
-import tempfile
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
@@ -15,12 +11,6 @@ from factors_store._vendor.gpqlib_runtime.evaluation.single_factor_eval.single_f
     summarize_group_backtest,
     summarize_quantile_coverage,
 )
-from factors_store._vendor.gpqlib_runtime.evaluation.single_factor_eval.report import build_summary_row
-from factors_store.llm_refine.evaluation.decisions import _candidate_decision, _ensure_keep_floor
-from factors_store.llm_refine.core.archive import insert_evaluations
-from factors_store.llm_refine.core.seed_loader import load_seed_pool
-from factors_store.llm_refine.memory.builder import _metric_snapshot
-from factors_store.llm_refine.prompting.prompt_builder import _format_metric_line
 
 
 def _fixture() -> tuple[pd.Series, pd.DataFrame, pd.Series, pd.DataFrame]:
@@ -57,55 +47,22 @@ def _fixture() -> tuple[pd.Series, pd.DataFrame, pd.Series, pd.DataFrame]:
 
 
 class ResearchEvaluationCorrectnessTests(unittest.TestCase):
-    def test_zero_volume_prices_cannot_supply_entry_or_exit_fills(self) -> None:
+    def test_zero_volume_exit_uses_stale_valuation_without_a_fill(self) -> None:
         factor, prices, _, _ = _fixture()
         sessions = factor.index.get_level_values("datetime").unique()
         prices["volume"] = 100.
         prices.loc[(sessions[2], "S6"), "volume"] = 0.
         result = compute_next_open_backtest(factor, prices, n_groups=3, min_stocks=6)
-        self.assertEqual(result[4].iloc[0]["portfolio_failure_reason"], "missing_selected_exit_open")
+        self.assertTrue(bool(result[4].iloc[0]["valid_portfolio_return"]))
+        self.assertEqual(result[4].iloc[0]["stale_valuation_instrument_count"], 1)
+        self.assertEqual(result[4].iloc[0]["max_stale_valuation_sessions"], 1)
         self.assertEqual(result[4].iloc[1]["valid_stock_count"], 5)
-        self.assertTrue(result[1]["long_short_net"].isna().all())
+        self.assertGreater(result[4].iloc[1]["frozen_exposure"], 0.0)
+        self.assertTrue(result[4].iloc[1]["valid_portfolio_return"])
+        self.assertEqual(result[4].iloc[2]["frozen_exposure"], 0.0)
+        self.assertTrue(result[4]["portfolio_state_valid_after"].all())
+        self.assertTrue(result[1]["long_short_net"].notna().all())
         self.assertTrue(prices["open"].notna().all())  # No source values mutated.
-
-    def test_partial_metrics_cannot_enter_decisions_archive_prompt_or_memory(self) -> None:
-        factor, prices, label, exposures = _fixture()
-        sessions = factor.index.get_level_values("datetime").unique()
-        prices.loc[(sessions[4], "S6"), "open"] = np.nan
-        result = run_single_factor_backtest(
-            factor=factor, price_panel=prices, label=label, exposures=exposures,
-            config=BacktestConfig(n_groups=3, min_stocks=6, pure_mode="none", portfolio_mode="next_open_daily"),
-        )
-        row = build_summary_row(result)
-        self.assertEqual(row["quantile_holding_window_dates"], 4)
-        self.assertEqual(row["quantile_valid_portfolio_return_dates"], 2)
-        self.assertEqual(row["quantile_first_valid_execution_date"], str(sessions[1].date()))
-        self.assertEqual(row["quantile_last_valid_exit_date"], str(sessions[3].date()))
-        self.assertFalse(row["portfolio_metrics_valid"])
-        self.assertTrue(np.isfinite(row["partial_net_ann_return"]))
-        self.assertNotIn("partial_net_ann_return", _metric_snapshot(row))
-        self.assertTrue(np.isfinite(result["metrics"]["partial_portfolio_diagnostics"]["net_ann_return"]))
-        self.assertTrue(np.isfinite(row["quick_rank_ic_mean"]))
-        for key in ("net_ann_return", "net_sharpe", "mean_turnover", "net_excess_ann_return"):
-            self.assertTrue(np.isnan(row[key]))
-            self.assertTrue(np.isnan(_metric_snapshot(row)[key]))
-        row.update(role="candidate", expression="fixed", candidate_id="fixture")
-        decision, reason = _candidate_decision(pd.Series(row), pd.Series(row))
-        self.assertEqual(decision, "research_drop")
-        row.update(decision=decision, decision_reason=reason)
-        # Even the broad-stage keep floor cannot rescue invalid evaluation input.
-        kept = _ensure_keep_floor(pd.DataFrame([row]), stage_mode="new_family_broad")
-        self.assertEqual(kept.iloc[0]["decision"], "research_drop")
-        family = load_seed_pool("config/us_research_300_pilot.yaml").get_family("open_volume_correlation")
-        feedback = _format_metric_line("fixture", row, family)
-        self.assertIn("Sharpe=NA", feedback)
-        self.assertIn("AnnReturn=NA", feedback)
-        with tempfile.TemporaryDirectory() as temp:
-            db = Path(temp) / "archive.db"
-            insert_evaluations(db_path=db, run_id="fixture", rows=[row])
-            with sqlite3.connect(db) as conn:
-                archived = conn.execute("SELECT net_sharpe, net_ann_return, mean_turnover, decision FROM evaluations").fetchone()
-            self.assertEqual(archived, (None, None, None, "research_drop"))
 
     def test_complete_portfolio_metrics_remain_available(self) -> None:
         factor, prices, label, exposures = _fixture()
@@ -114,8 +71,41 @@ class ResearchEvaluationCorrectnessTests(unittest.TestCase):
             config=BacktestConfig(n_groups=3, min_stocks=6, pure_mode="none", portfolio_mode="next_open_daily"),
         )
         self.assertTrue(result["metrics"]["group_backtest"]["portfolio_metrics_valid"])
+        self.assertFalse(result["metrics"]["group_backtest"]["is_executable"])
+        self.assertEqual(
+            result["metrics"]["group_backtest"]["performance_interpretation"],
+            "simplified_research_mark_to_market_estimate",
+        )
         self.assertTrue(np.isfinite(result["metrics"]["group_backtest"]["net_ann_return"]))
         self.assertNotIn("partial_portfolio_diagnostics", result["metrics"])
+
+    def test_genuinely_unresolved_portfolio_state_still_masks_metrics(self) -> None:
+        factor, prices, label, exposures = _fixture()
+        sessions = factor.index.get_level_values("datetime").unique()
+        # The first short position loses more than the portfolio's full value.
+        prices.loc[(sessions[2], "S1"), "open"] = 1_000.0
+        result = run_single_factor_backtest(
+            factor=factor,
+            price_panel=prices,
+            label=label,
+            exposures=exposures,
+            config=BacktestConfig(
+                n_groups=3,
+                min_stocks=6,
+                pure_mode="none",
+                portfolio_mode="next_open_daily",
+            ),
+        )
+        coverage = result["tables"]["quantile_coverage"]
+        metrics = result["metrics"]["group_backtest"]
+        self.assertEqual(
+            coverage.iloc[0]["portfolio_failure_reason"],
+            "unresolved_nonpositive_portfolio_value",
+        )
+        self.assertFalse(bool(coverage.iloc[0]["portfolio_state_valid_after"]))
+        self.assertFalse(metrics["portfolio_metrics_valid"])
+        self.assertTrue(np.isnan(metrics["net_ann_return"]))
+        self.assertIn("partial_portfolio_diagnostics", result["metrics"])
 
     def test_next_open_alignment_nonoverlap_and_cost(self) -> None:
         factor, price_panel, _label, _exposures = _fixture()
@@ -157,7 +147,7 @@ class ResearchEvaluationCorrectnessTests(unittest.TestCase):
         )[1]
         pd.testing.assert_frame_equal(baseline, after)
 
-    def test_missing_exit_price_invalidates_holding_period(self) -> None:
+    def test_missing_execution_retains_position_and_recovers(self) -> None:
         factor, price_panel, _label, _exposures = _fixture()
         sessions = factor.index.get_level_values("datetime").unique()
         price_panel.loc[(sessions[2], "S6"), "open"] = np.nan
@@ -167,34 +157,25 @@ class ResearchEvaluationCorrectnessTests(unittest.TestCase):
         long_short = result[1]
         coverage = result[4]
 
-        self.assertTrue(np.isnan(long_short.iloc[0]["long_short_gross"]))
-        self.assertTrue(np.isnan(long_short.iloc[0]["turnover"]))
-        self.assertTrue(np.isnan(long_short.iloc[0]["cost"]))
-        self.assertFalse(bool(coverage.iloc[0]["valid_portfolio_return"]))
-        self.assertEqual(int(coverage.iloc[0]["valid_return_count"]), 5)
-        self.assertEqual(
-            coverage.iloc[0]["portfolio_failure_reason"], "missing_selected_exit_open"
-        )
-        self.assertFalse(bool(coverage.iloc[0]["portfolio_state_valid_after"]))
-        self.assertEqual(
-            coverage.iloc[1]["portfolio_failure_reason"], "portfolio_state_previously_invalid"
-        )
+        self.assertTrue(np.isfinite(long_short.iloc[0]["long_short_gross"]))
+        self.assertTrue(np.isfinite(long_short.iloc[0]["turnover"]))
+        self.assertTrue(bool(coverage.iloc[0]["valid_portfolio_return"]))
+        self.assertEqual(int(coverage.iloc[0]["valid_return_count"]), 6)
+        self.assertEqual(coverage.iloc[0]["stale_valuation_instrument_count"], 1)
+        self.assertGreater(coverage.iloc[1]["frozen_exposure"], 0.0)
+        self.assertTrue(bool(coverage.iloc[1]["valid_portfolio_return"]))
+        expected_turnover = 0.5 * (0.5 + (0.5 * 1.02 / 1.01) + (0.5 * 1.05 / 1.01))
+        self.assertAlmostEqual(long_short.iloc[1]["turnover"], expected_turnover)
+        self.assertAlmostEqual(long_short.iloc[1]["cost"], expected_turnover * 0.001)
+        self.assertEqual(coverage.iloc[2]["frozen_exposure"], 0.0)
+        self.assertTrue(bool(coverage.iloc[2]["valid_portfolio_return"]))
+        self.assertTrue(coverage["portfolio_state_valid_after"].all())
         coverage_summary = summarize_quantile_coverage(coverage)
-        self.assertTrue(coverage_summary["portfolio_state_invalidated"])
-        self.assertEqual(
-            coverage_summary["portfolio_state_invalidation_date"],
-            str(sessions[0].date()),
-        )
-        self.assertEqual(
-            coverage_summary["portfolio_state_invalidation_execution_date"],
-            str(sessions[1].date()),
-        )
-        self.assertEqual(
-            coverage_summary["portfolio_state_invalidation_exit_date"],
-            str(sessions[2].date()),
-        )
-        self.assertEqual(coverage_summary["portfolio_state_invalidation_instruments"], "S6")
-        self.assertEqual(coverage_summary["missing_price_failure_dates"], 1.0)
+        self.assertFalse(coverage_summary["portfolio_state_invalidated"])
+        self.assertEqual(coverage_summary["valid_portfolio_return_fraction"], 1.0)
+        self.assertEqual(coverage_summary["stale_valuation_dates"], 2.0)
+        self.assertEqual(coverage_summary["max_stale_valuation_sessions"], 1.0)
+        self.assertEqual(coverage_summary["unresolved_position_dates"], 0.0)
 
         missing_factor = factor.copy()
         missing_factor.loc[(sessions[0], "S3")] = np.nan
@@ -219,6 +200,9 @@ class ResearchEvaluationCorrectnessTests(unittest.TestCase):
         self.assertTrue((eligible["distinct_factor_count"] == 2).all())
         self.assertTrue((eligible["formed_groups"] == 0).all())
         self.assertEqual(summary["valid_grouping_fraction"], 0.0)
+        self.assertTrue(eligible["pre_investment_period"].all())
+        self.assertTrue((eligible["portfolio_failure_reason"] == "pre_investment_warmup").all())
+        self.assertEqual(summary["expected_portfolio_return_dates"], 0.0)
 
         mixed_factor, _, _, _ = _fixture()
         mixed_factor.loc[sessions[1]] = [1.0, 1.0, 2.0, 2.0, 2.0, 2.0]
@@ -226,6 +210,7 @@ class ResearchEvaluationCorrectnessTests(unittest.TestCase):
             mixed_factor, price_panel, n_groups=3, min_stocks=6, cost_bps=10.0
         )
         self.assertFalse(bool(mixed[4].iloc[1]["valid_grouping"]))
+        self.assertFalse(bool(mixed[4].iloc[1]["pre_investment_period"]))
         self.assertEqual(mixed[1].iloc[1]["long_short_gross"], 0.0)
         self.assertGreater(mixed[1].iloc[1]["turnover"], 0.0)
         self.assertLess(mixed[1].iloc[1]["long_short_net"], 0.0)

@@ -1,16 +1,16 @@
 version: 1
 created_at: '2026-11-30'
 project: factors_store_us_reliability_pilot
-purpose: Phase 3B4 fixed-expression data and evaluation reliability audit
+purpose: Phase 3B4 research-level mark-to-market follow-up
 us_pilot:
-  baseline_commit: d7201bf
+  baseline_commit: 69eac24
   universe_manifest: config/us_universe_300.json
   dataset_sha256: 35f3232d3a465ae5b8b9d2d0b812bc4589c35cae1bc99bb98009f754cde3b419
   universe_manifest_sha256: dc6d77a8b29fae58fd10b68876309a19718fb0414eb7f5ce8f38d65c2e69ce35
   dataset_validation: data/us/alpaca_sip_daily_us300_2018_2025_reliability_v2.validation.json
   dataset_validation_sha256: 59e1961847e1a67c454efa8bb27cd7b3d1ae7d1fb0de34ad8859569b9449732e
-  archive_db: artifacts/us_research_reliability_verified/archive.db
-  runs_dir: artifacts/us_research_reliability_verified/runs
+  archive_db: artifacts/us_research_reliability_mtm_verified/archive.db
+  runs_dir: artifacts/us_research_reliability_mtm_verified/runs
   name_prefix: us300_pilot
   family: open_volume_correlation
   automatic_promotion: false
