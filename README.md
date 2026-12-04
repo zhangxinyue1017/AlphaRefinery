@@ -1,616 +1,190 @@
 # AlphaRefinery
-> 🧠 An LLM-augmented research platform for A-share daily alpha factors, built around family-level refinement, search, and promotion
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg?style=flat)](https://www.python.org/)
+> A stateful, LLM-driven framework for iterative quantitative alpha research and factor refinement.
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Registered Factors](https://img.shields.io/badge/Registered_Factors-1019-0A7F5A.svg?style=flat)](#project-status)
-[![LLM Refine](https://img.shields.io/badge/LLM_Refine-Family%20Loop%20%2B%20Round1%20Bootstrap-4C8BF5.svg?style=flat)](./factors_store/llm_refine/README.md)
-[![Target Search](https://img.shields.io/badge/Target--Conditioned_Search-v1-7B61FF.svg?style=flat)](./factors_store/llm_refine/README.md)
-[![Research Funnel](https://img.shields.io/badge/Research_Funnel-Uplift%20%2B%20Stability-0F766E.svg?style=flat)](./factors_store/llm_refine/README.md)
-[![Stage Policy](https://img.shields.io/badge/Stage_Policy-Signals%20%2B%20Table-6D5DF6.svg?style=flat)](./factors_store/llm_refine/docs/stage_transition_signals.md)
-
-🚩 **Flagship subsystem:** [`llm_refine`](./factors_store/llm_refine/README.md) — a family-level LLM-guided factor refinement engine with staged search progression, branch preservation, target-conditioned search, and context-aware decision support.
+[中文说明](./README_CN.md)
 
 <p align="center">
   <img src="./docs/assets/alpharefinery_cover.png" alt="AlphaRefinery cover" width="92%">
 </p>
 
-## ✨ Highlights
-
-- 🧠 **Flagship engine: `llm_refine`**, built for family-level refinement rather than one-shot formula mutation
-- 🧭 **State/action scheduler** for broad search, focused refinement, saturation, and transfer
-- 🌿 **Dual-parent branch preservation** with **Path Evaluation**
-- 🎯 **Target-conditioned search** for `raw_alpha`, `deployability`, and `complementarity`
-- 🧠 **Search-plan advisory layer** that frames family refinement as a state-action-feedback transition process
-- 🧩 **Context-aware decision support** for rerank, anchor selection, and next-step recommendation
-- 🪄 **De-correlation-aware refinement** with unified scoring, rerank diagnostics, and complementarity gates
-- 🔍 **Table-driven stage policy** with explicit signals and legacy decisions retained as audit references
-- 🧮 **Versioned policy config** for SearchPolicy weights, shared thresholds, and advisory family-saturation scoring
-- 🏗 Surrounding infrastructure for **evaluation, reports, promotion, and local optional downstream hooks**
-
-## 📌 Start Here
-
-- [Overview](#overview)
-- [Why AlphaRefinery](#why-alpharefinery)
-- [Core Design Principles](#core-design-principles)
-- [System Map](#system-map)
-- [Core Capabilities](#core-capabilities)
-- [Quick Start](#quick-start)
-- [Common Workflows](#common-workflows)
-- [Project Status](#project-status)
-- [Roadmap](#roadmap)
-- [Read the `llm_refine` subsystem README](./factors_store/llm_refine/README.md)
-
----
-
 ## Overview
 
-**AlphaRefinery** is a unified research platform for A-share daily alpha factors.
+AlphaRefinery organizes formulaic alpha development as a continuing research process rather than a sequence of isolated prompts. It combines curated factor families, LLM-generated expressions, deterministic validation, empirical evaluation, stateful search, lineage, and research memory.
 
-Its core differentiator is not a registry, a report folder, or a collection of factor formulas.  
-Its flagship subsystem, [`llm_refine`](./factors_store/llm_refine/README.md), is designed for **family-level factor refinement** rather than one-shot expression generation.
+The framework was originally developed for daily A-share factor research. The legacy research architecture remains implemented, while recent work has connected the same core loop to a U.S. equity environment based on Alpaca daily data. The U.S. work is a validated engineering and research prototype; it is not yet evidence of a systematically validated multi-round discovery system.
 
-`llm_refine` organizes factor search as a staged, context-aware research process with:
+AlphaRefinery currently helps researchers ask a bounded question:
 
-- family-level search progression,
-- branch preservation,
-- target-conditioned objectives,
-- evaluation-aware continuation,
-- and promotion-oriented refinement.
+> Given an economically motivated factor family and its accumulated evidence, which constrained refinement should be evaluated next?
 
-Around this engine, AlphaRefinery provides the surrounding infrastructure needed for repeatable research:
+Economic meaning enters mainly through human-curated family definitions, seed expressions, objectives, candidate roles, and prompt constraints. The system does not yet independently establish economic mechanisms, guarantee semantic fidelity, or validate a financial hypothesis without researcher review.
 
-- formal factor implementation and registration,
-- evaluation, archives, and reports,
-- formal factor promotion,
-- and local optional downstream result tracking.
+## Research motivation and core ideas
 
-In short, AlphaRefinery combines a flagship LLM-driven refinement engine with the supporting infrastructure required for continuous factor research.
+### Economically guided factor refinement
 
----
+A factor family records an interpretation, canonical seed, known weaknesses, refinement axes, and hard constraints. These definitions guide the LLM toward nearby, interpretable candidates while the expression validator enforces the available fields and operator grammar.
 
-## Why AlphaRefinery
+This design makes economic guidance explicit and inspectable. It should be understood as structured researcher input, not autonomous economic reasoning.
 
-Traditional factor research workflows often stop at one of the following stages:
+### Stateful multi-round search
 
-- implementing a formula,
-- evaluating a single candidate,
-- generating a few nearby expressions,
-- or manually continuing from disconnected experiments.
+Each evaluated candidate becomes part of a search history with its parent, lineage, metrics, status, and artifacts. Search state carries forward the current frontier and continuation context, allowing later rounds to build on earlier results instead of restarting from a blank prompt.
 
-AlphaRefinery focuses on a different problem:
+The implemented scheduler supports broad exploration, focused refinement, confirmation, and transfer-oriented stages. U.S. multi-round behavior remains a research target rather than a validated result.
 
-> **How to continuously operate a structured, repeatable, and scalable factor research loop at the family level.**
+### Diversity-aware exploration
 
-This is why the project is not framed as a prompt wrapper or a factor generator.  
-It is built as a research operating platform for:
+Frontier scoring balances candidate quality with expandability and similarity. Maximum Marginal Relevance (MMR) reranking and dual-parent continuation can preserve an alternative branch when immediate top-one selection would collapse the search too early.
 
-- discovery,
-- refinement,
-- selection,
-- promotion,
-- and continued search.
+These mechanisms support exploration; they do not prove that retained branches are economically distinct or predictively durable.
 
----
+### Structured research memory
 
-## Core Design Principles
+Research memory summarizes prior candidates, outcomes, lineage, failure patterns, and reusable motifs. Prompt construction and continuation logic can retrieve this context so later rounds can reuse evidence without exposing raw market observations to the model.
 
-### 1. Family-first search, not isolated candidate generation
+The memory layer records research experience. Its usefulness for long-horizon autonomous discovery has not yet been established empirically.
 
-AlphaRefinery treats refinement as search over a **factor family**, not as disconnected batches of candidate expressions.
+### Evaluation-driven feedback
 
-This makes it possible to carry forward:
+Candidate evaluation combines predictive Rank IC and ICIR with stability, redundancy, grouping, turnover, and portfolio diagnostics where those metrics are valid. Candidate-versus-parent comparisons and research keep/drop decisions feed the archive and search state.
 
-- search state,
-- parent choice,
-- branch diversity,
-- and accumulated research context.
+Predictive labels and portfolio diagnostics have separate semantics. Incomplete portfolio results are labeled as partial diagnostics and are excluded from formal research feedback.
 
-### 2. Staged progression, not flat multi-sample prompting
-
-The flagship refinement loop supports an explicit search progression:
-
-- **Broad** for opening the search space,
-- **Anchor** for selecting promising continuation points,
-- **Focused** for local deepening and confirmation.
-
-This gives the system a more deliberate search policy than plain candidate sampling.
-
-### 3. Branch preservation, not premature top1 collapse
-
-Promising families do not always evolve along a single best-child line.
-
-AlphaRefinery therefore preserves branch diversity long enough for the search process to learn from it through:
-
-- dual-parent continuation,
-- path-aware evaluation,
-- comparative branch development,
-- and parent selection beyond immediate top1 scores.
-
-### 4. Target-conditioned refinement, not raw-alpha-only optimization
-
-The refinement loop is already structured to support different downstream preferences, including:
-
-- `raw_alpha`
-- `deployability`
-- `complementarity`
-
-This allows the same research engine to serve different goals, from stronger standalone alpha to better library complementarity and promotion quality.
-
-### 5. Explicit continuation planning, not just run commands
-
-AlphaRefinery treats family refinement not as a loose sequence of run scripts, but as an **explicit search-and-control process** over family states.
-
-At the core of this layer are four objects:
-
-- `FamilyState`: what is currently known about the family,
-- `RefinementAction`: what the next refinement step is trying to do,
-- `EvaluationFeedback`: what the last action actually produced,
-- `StageTransitionDecision`: whether the family should continue focused search, reopen exploration, switch objectives, confirm, or terminate.
-
-Scheduler summaries additionally expose a compact public flow:
-
-```text
-Seed family -> exploring -> refining -> saturated / held -> export_donor or import_donor
-```
-
-This keeps the README-facing vocabulary stable: `continue_focused`, `reopen_broad`, `switch_objective`, `confirm`, `stop`, `export_donor`, and `import_donor`. The detailed table policy remains available for audit, while readers can understand the main loop from `core_family_flow` in the scheduler summary.
-
-Family creation is also explicit. Seed families are curated research units
-defined in `config/refinement_seed_pool.yaml`; `family_origin_defaults` describes
-seed eligibility and family-boundary rules, and each loaded `SeedFamily` exposes
-a `family_origin` payload. See
-[`factors_store/llm_refine/docs/family_genesis.md`](./factors_store/llm_refine/docs/family_genesis.md).
-
-Formally, each family can be viewed as a stateful search process:
-
-```text
-S_t --choose A_t--> evaluate R_t --transition--> S_{t+1}
-```
-
-Here, the policy `π(S_t)` is not merely a prompt choice. It is a continuation policy over:
-
-- search stage,
-- parent selection,
-- target profile,
-- branch retention,
-- and budget allocation.
-
-This gives llm_refine a layer that sits above individual prompts and individual runs: a research-planning layer that makes continuation decisions explicit, inspectable, and comparable against expert judgment, rather than leaving them scattered across ad hoc scheduler logic and manual operator intuition.
-
----
-
-## What the Repository Contains
-
-AlphaRefinery serves as the unified workspace for three major layers of work:
-
-- **formal factors and registry**
-- **family-level research loops driven by `llm_refine`**
-- **artifacts, reports, and local optional downstream hooks**
-
-In practice:
-
-- tracked config lives in `config/`
-- formal code lives in `factors_store/`
-- formal factors live in `factors_store/factors/`
-- research artifacts and reports live in `artifacts/`
-
-## System Map
+## Architecture and research workflow
 
 ```mermaid
-graph LR
-    A[Seed / Existing Factors] --> B[factors_store]
-    B --> C[llm_refine]
-    C --> D[search / evaluation / archive]
-    D --> E[factors_store/factors/llm_refined]
-    D --> G[artifacts/runs]
-    D --> H[artifacts/reports]
+flowchart LR
+    A[Seed Families] --> B[Research Policy<br/>and Parent Selection]
+    B --> C[LLM Factor<br/>Generation]
+    C --> D[Validation<br/>and Evaluation]
+    D --> E[Candidate<br/>Selection]
+    E --> F[Research Memory<br/>and Search State]
+    F --> B
+    G[(Factor Registry)] -. expressions and operators .-> C
+    G -. factor computation .-> D
+    H[(Data Infrastructure)] -. validated panels .-> D
 ```
 
-## Architecture
+The methodological loop lives in [`factors_store/llm_refine/`](./factors_store/llm_refine/). The factor registry and data adapters provide computation and data contracts; archives and reports preserve the evidence produced by each run.
 
-```mermaid
-graph TD
-    subgraph Code["Formal Code Layer"]
-        A1["factors_store/contract.py<br/>data.py / operators.py"]
-        A2["factors_store/registry.py"]
-        A3["factors_store/factors/*"]
-        A4["factors_store/factors/llm_refined/*"]
-    end
+## Current implementation and research status
 
-    subgraph Refine["Research Engine Layer"]
-        B1["llm_refine/prompting"]
-        B2["llm_refine/parsing"]
-        B3["llm_refine/evaluation"]
-        B4["llm_refine/search<br/>core / decision / transition / io"]
-        B5["llm_refine/cli"]
-    end
+### Implemented research architecture
 
-    subgraph Artifact["Artifact Layer"]
-        C1["artifacts/runs/*"]
-        C2["artifacts/reports/family/*"]
-        C3["artifacts/llm_refine_promotions/*"]
-    end
+- Family definitions with seeds, objectives, roles, and constraints.
+- Prompt construction, provider adapters, JSON parsing, expression normalization, and field-aware validation.
+- Factor computation through the existing registry and operator set.
+- Search and selection evaluation, candidate-parent comparison, redundancy diagnostics, and keep/drop decisions.
+- Frontier scoring, MMR reranking, branch lineage, dual-parent continuation, search-state persistence, and layered memory snapshots.
+- Isolated archives, run artifacts, reports, and optional promotion workflows.
 
-    A1 --> A2
-    A2 --> A3
-    B1 --> B2
-    B2 --> B3
-    B3 --> B4
-    B4 --> B5
-    A3 --> B1
-    A4 --> B1
-    B3 --> C1
-    B4 --> C1
-    C1 --> C2
-    C1 --> C3
-    C3 --> A4
-```
+The original A-share architecture and legacy prompt path remain available for compatibility. Historical datasets and private server state are not distributed with this repository, so the original experiments cannot be reproduced from a clean checkout alone.
 
----
+### Validated U.S. research prototype
 
-## Core Capabilities
+The latest verified U.S. infrastructure baseline is commit `2e03e30`.
 
-### 1. `llm_refine`: the flagship research engine
+| Area | Verified status |
+|---|---|
+| Market data | Alpaca SIP daily equity bars with provider-supplied split adjustment |
+| Universe | Frozen 300-stock current-survivor manifest; 292 securities have observed bars |
+| Historical span | 2018-01-01 through 2025-12-31 |
+| Data contract | `MultiIndex(datetime, instrument)` with `open`, `high`, `low`, `close`, `volume`, and nullable `vwap` |
+| Predictive evaluation | Exchange-session-aligned five-session forward returns, stage-bounded labels, and past-only factor warm-up |
+| Live LLM path | One genuine single-round generation, validation, evaluation, decision, state-update, and archive cycle verified |
+| Portfolio diagnostics | Next-session execution convention with simplified research-level mark-to-market valuation |
+| Offline verification | 41 tests passed in the latest recorded verification |
 
-The `llm_refine` subsystem is the main methodological core of the project.
+The 300-stock universe is selected from a current asset snapshot and is therefore survivor-conditioned, not point-in-time. Current tickers do not provide a complete historical security master, and known identity boundaries are quarantined only where supported by evidence.
 
-It currently supports:
+Portfolio metrics are simplified mark-to-market estimates for factor research. They are marked `is_executable=false` and do not constitute executable or total-return performance. The evaluator does not model dividends, delisting payoffs, spreads, borrow, market impact, or guaranteed liquidation.
 
-* multi-round scheduler with compact `core_family_flow` summaries
-* round1 bootstrap through preferred/oriented seeds, donor retrieval, and role-constrained generation
-* focused multi-model refinement rounds
-* multi-round schedulers
-* dual-parent branch preservation
-* Path Evaluation
-* target-conditioned search
-* stage-transition advisory over `FamilyState -> RefinementAction -> EvaluationFeedback`
-* table-driven stage-transition signals with legacy audit comparison
-* de-correlation assessment for complementarity-oriented refinement
-* small historical eval sets for comparing advisory decisions with human research judgment
-* context-aware rerank and anchor selection
-* archive, reporting, promotion, and funnel evaluation workflows
+The U.S. selection period has already been used adaptively. No independent final out-of-sample period has been configured or evaluated. U.S. multi-round LLM research has not yet been systematically tested.
 
-See:
+See the evidence and exact limitations in:
 
-* [factors_store/llm_refine/README.md](./factors_store/llm_refine/README.md)
+- [U.S. 300-stock pilot](./docs/us_universe_300_pilot.md)
+- [U.S. research evaluation semantics](./docs/us_research_evaluation.md)
+- [Portfolio mark-to-market follow-up](./docs/us_portfolio_mark_to_market.md)
+- [Live single-round LLM verification](./docs/us_llm_round_2e.md)
 
-### 2. Formal factor library and registry
+## Quick start
 
-AlphaRefinery maintains a structured factor registry and formal factor implementation layer, including:
+### Install and run offline checks
 
-* data contracts,
-* operator abstractions,
-* registry-based factor management,
-* formal factor implementations,
-* and direct computation through the registry interface.
-
-### 3. Research artifact management
-
-The project keeps research outputs separate from formal promoted factors.
-
-This allows it to preserve:
-
-* full run history,
-* family reports,
-* promotion candidates,
-* and evaluation artifacts,
-
-while keeping the formal factor layer cleaner and more maintainable.
-
-### 4. Optional local downstream workflows
-
-Promoted factors can optionally be evaluated by private factor-library pipelines outside the main repository.
-
-This layer is intentionally local and optional.
-The main AlphaRefinery research workflow does **not** depend on admission or AutoFactorSet code.
-
----
-
-## Project Status
-
-AlphaRefinery has evolved beyond a lightweight prototype.
-It is already capable of supporting a complete family-level factor research loop in a usable working environment.
-
-### Public vs private factor assets
-
-This public repository keeps only a subset of factor implementations for reproducibility, examples, and benchmarking.
-
-- Publicly retained factors mainly include open benchmark families and a small number of illustrative refinement outputs.
-- Local/private factor assets such as full `llm_refined` families, mined research factors, and strategy-sensitive promotion results may remain outside version control.
-
-This keeps the repository useful as a research framework while avoiding unnecessary exposure of private alpha assets.
-
-### Development note
-
-This project is still under active development.
-
-The current architecture is already functional, but several modules are still being improved, expanded, or restructured. Future iterations may include:
-
-* additional search objectives,
-* richer evaluation criteria,
-* more robust archive and promotion tooling,
-* improved reporting and workflow automation,
-* and further extensions to intraday evaluation and optional local integrations.
-
-So while the system is already usable, it should still be viewed as an evolving research platform rather than a finalized product.
-
----
-
-## Key Subsystems
-
-| Subsystem                   | Role                                    |
-| --------------------------- | --------------------------------------- |
-| `factors_store/`            | formal factor computation and registry  |
-| `factors_store/llm_refine/` | flagship family-level refinement engine |
-| `artifacts/`                | runs, reports, promotion artifacts      |
-| local optional integrations | private downstream checks outside core LLM refinement |
-
-For a more detailed structural walkthrough, see:
-
-* [PROJECT_MAP.md](./PROJECT_MAP.md)
-
----
-
-## Research Artifact Lifecycle
-
-A typical family-level result usually follows the path below:
-
-```mermaid
-graph LR
-    A[Seed / Existing Parent] --> B[llm_refine Run]
-    B --> C[research_gate_report / summary]
-    C --> D[Family Report]
-    C --> E[Promotion / Manual Selection]
-    E --> F[llm_refined/*.py]
-    F --> G[registry]
-    G --> H[optional local downstream checks]
-```
-
-Typical repository destinations:
-
-| Stage                       | Typical Output Path                       |
-| --------------------------- | ----------------------------------------- |
-| Intermediate run artifacts  | `artifacts/runs/...`                      |
-| Family-level summaries      | `artifacts/reports/family/...`            |
-| Promotion / curated patches | `artifacts/llm_refine_promotions/...`     |
-| Formal promoted factors     | `factors_store/factors/llm_refined/...`   |
-| Optional downstream checks  | local ignored artifacts outside the core workflow |
-
----
-
-## Data Interface
-
-AlphaRefinery currently works on A-share daily panel data with standard OHLCV-style fields, benchmark context, and optional cross-sectional context features.
-
-Representative fields include:
-
-* `open`
-* `high`
-* `low`
-* `close`
-* `volume`
-* `vwap`
-* `returns`
-* `market_return`
-
-Detailed field-level definitions are best understood from implementation code and project mapping docs rather than the homepage README.
-
----
-
-## Intraday Support
-
-Partial intraday evaluation support is available for selected workflows:
-
-* `5min -> readout -> daily backtest`
-
-This remains an auxiliary capability and is still under active refinement.
-
----
-
-## Quick Start
+Python 3.10 or later is required.
 
 ```bash
-cd AlphaRefinery
-python -m pip install -e .
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[us-data]"
+python -m pip install pytest
+PYTHONPATH=. MPLCONFIGDIR=/tmp/alpharefinery-mpl python -m pytest -q
 ```
 
-If your data paths differ from the local defaults, set them before running:
+The test suite uses synthetic or mocked inputs and does not require market-data or LLM credentials.
+
+### Build the small U.S. data pilot
+
+Create an ignored `api_keys.env` at the repository root:
+
+```dotenv
+ALPACA_API_KEY=your_key
+ALPACA_SECRET_KEY=your_secret
+```
+
+Then download and evaluate the ten-stock engineering panel:
 
 ```bash
-export ALPHAREFINERY_PANEL_PATH=/path/to/panel.parquet
-export ALPHAREFINERY_BENCHMARK_PATH=/path/to/benchmark.csv
-export ALPHAREFINERY_INDUSTRY_CSV_PATH=/path/to/stock_industry.csv
+python scripts/us_data_pilot.py download --feed sip --adjustment split
+python scripts/us_data_pilot.py evaluate
 ```
 
-If your BaoStock raw `daily.csv` files are updated separately, rebuild the aggregated panel before running experiments:
+This step makes external Alpaca requests and depends on account entitlements. SIP is never silently replaced by IEX. Market data and credentials remain outside Git. See [U.S. data setup](./docs/us_data.md).
+
+### Run the frozen offline research path
+
+If the ignored `reliability_v2` panel is already available locally, the fixed-candidate path runs without an LLM call:
 
 ```bash
-./update_panel_from_baostock.sh
+python scripts/us_research_pilot.py --config config/us_research_reliability.yaml
 ```
 
-### 0. Prepare the `llm_refine` provider environment
+Live refinement additionally requires an OpenAI-compatible provider, an isolated archive and run directory, and an explicit review of the prompt and evaluation protocol. Start with the [`run_refine_loop` documentation](./factors_store/llm_refine/README.md) and the [recorded U.S. live-round protocol](./docs/us_llm_round_2e.md). Never commit provider credentials or raw market data.
 
-Before running any `llm_refine` workflow, execute:
+## Current research directions
 
-```bash
-cp -n ./llm_refine_provider_env.example.sh ./llm_refine_provider_env.sh
-source ./llm_refine_provider_env.sh
-```
+The following topics are exploratory directions, not implemented claims:
 
-The tracked template is `llm_refine_provider_env.example.sh`.
-The copied `llm_refine_provider_env.sh` stays local and is ignored by git.
+- **Deeper economic grounding.** Represent financial mechanisms and falsifiable assumptions beyond prompt-level family guidance.
+- **Research decisions versus factor realization.** Separate high-level hypothesis or schema selection from the stochastic translation of that plan into an executable expression.
+- **Uncertainty-aware realization.** Measure variation across repeated LLM realizations and carry uncertainty into candidate comparison.
+- **Experience-adaptive search.** Learn when to explore, refine, transfer, or stop from accumulated research outcomes without obscuring researcher control.
+- **Library-aware discovery.** Search for complementary predictive information relative to an existing factor library, with stronger semantic and statistical redundancy checks.
 
-### 1. Compute a formal factor
+The separation between semantic research plans and factor implementation is also explored by **AlphaSchema**. AlphaRefinery does not currently implement an AlphaSchema-style semantic-space surrogate model; the related work helps frame a useful future distinction between research intent and expression realization.
 
-```python
-from factors_store import build_data, create_default_registry
+## Documentation and limitations
 
-data = build_data(
-    panel_path="/root/dmd/BaoStock/panel.parquet",
-    benchmark_path="/root/dmd/BaoStock/Index/sh.000001.csv",
-    start="2018-01-01",
-    apply_filters=True,
-    stock_only=True,
-    exclude_st=True,
-    exclude_suspended=True,
-    min_listed_days=60,
-)
+- [`llm_refine` subsystem guide](./factors_store/llm_refine/README.md)
+- [U.S. data capability audit](./docs/us_data_capability_audit.md)
+- [Temporal-integrity semantics](./docs/us_temporal_integrity.md)
+- [Data and evaluation reliability audit](./docs/us_research_reliability.md)
+- [Artifact conventions](./artifacts/README.md)
 
-registry = create_default_registry()
-factor = registry.compute("alpha101.alpha013", data)
-print(factor.dropna().head())
-```
+AlphaRefinery is research software under active development. A valid expression, favorable in-sample metric, or recorded research keep is not evidence of economic causality, robustness, implementability, or future returns. Reproducible research requires frozen inputs, precommitted evaluation windows, complete provenance, and a genuinely untouched final sample.
 
-### 2. Start a new family with the scheduler
+## References
 
-```bash
-source ./llm_refine_provider_env.sh
+- Zura Kakushadze, [*101 Formulaic Alphas*](https://arxiv.org/abs/1601.00991), 2016.
+- Haochen Luo et al., [*EvoAlpha: Evolutionary Alpha Factor Discovery with Large Language Models*](https://openreview.net/forum?id=ALpLmURYWy), 2025.
+- Jingyang Yi et al., [*AlphaSchema: Exploring the Space of Trading Semantics for LLM-Based Alpha Mining*](https://arxiv.org/abs/2607.26642), 2026.
 
-python -m factors_store.llm_refine.cli.run_refine_multi_model_scheduler \
-  --family qp_low_price_accumulation_pressure \
-  --models gpt-5.4,deepseek-v3.1,qwen3.5-plus \
-  --stage-mode auto \
-  --policy-preset exploratory \
-  --target-profile raw_alpha \
-  --n-candidates 8 \
-  --max-rounds 3 \
-  --transition-authority guarded_control \
-  --auto-apply-promotion
-```
+## License
 
----
-
-## Common Workflows
-
-### 1. Start a new family
-
-Use `run_refine_multi_model_scheduler` when you want the system to choose
-parents, route stages, and continue across rounds under the current table-policy
-controller.
-
-```bash
-python -m factors_store.llm_refine.cli.run_refine_multi_model_scheduler \
-  --family qp_low_price_accumulation_pressure \
-  --models gpt-5.4,deepseek-v3.1,qwen3.5-plus \
-  --stage-mode auto \
-  --policy-preset exploratory \
-  --max-rounds 3 \
-  --target-profile raw_alpha
-```
-
-### 2. Refine around an existing parent
-
-Use `run_refine_multi_model` when you already have a strong parent and want to continue the main line with multi-model proposals.
-
-```bash
-python -m factors_store.llm_refine.cli.run_refine_multi_model \
-  --family weighted_upper_shadow_distribution \
-  --models gpt-5.4,deepseek-v3.1,qwen3.5-plus \
-  --current-parent-name llm_refined.upper_body_reject_amt_10 \
-  --current-parent-expression "neg(ema(where(div(sub(high, rowmax(open, close)), add(pre_close, 1e-12)) > 0.01, mul(div(sub(high, rowmax(open, close)), add(pre_close, 1e-12)), amount), 0), 10))" \
-  --policy-preset balanced \
-  --target-profile complementarity \
-  --n-candidates 6
-```
-
-### 3. Evaluate framework effectiveness
-
-Use `run_research_funnel.py` when you want to inspect whether recent framework changes improved:
-
-* `seed -> winner` uplift,
-* family funnel stability,
-* or profile-specific outcomes.
-
-```bash
-cd AlphaRefinery
-
-python -m factors_store.llm_refine.cli.run_research_funnel
-```
-
-For more detailed execution patterns, read:
-
-* [factors_store/llm_refine/README.md](./factors_store/llm_refine/README.md)
-
----
-
-## Repository Structure
-
-```text
-AlphaRefinery/
-├── README.md
-├── README_CN.md
-├── PROJECT_MAP.md
-├── pyproject.toml
-├── requirements.txt
-├── llm_refine_provider_env.example.sh
-├── run_refine.sh
-├── config/
-│   ├── factor_manifests/
-│   └── refinement_seed_pool.yaml
-├── docs/
-│   └── assets/
-├── factors_store/
-│   ├── contract.py
-│   ├── data.py
-│   ├── operators.py
-│   ├── registry.py
-│   ├── _vendor/
-│   │   └── gpqlib_runtime/
-│   ├── factors/
-│   └── llm_refine/
-├── scripts/
-│   ├── organize_runs_by_family.py
-│   └── refresh_run_indexes.py
-└── artifacts/
-    └── README.md
-```
-
-Runtime outputs under `artifacts/**`, private factor families, provider secrets, and optional local downstream integrations are intentionally ignored by git.
-
----
-
-## Recommended Reading Order
-
-### If you want the big picture first
-
-1. [README.md](./README.md)
-2. [PROJECT_MAP.md](./PROJECT_MAP.md)
-
-### If you want the flagship subsystem first
-
-1. [factors_store/llm_refine/README.md](./factors_store/llm_refine/README.md)
-2. [factors_store/llm_refine/docs/family_genesis.md](./factors_store/llm_refine/docs/family_genesis.md)
-3. [factors_store/llm_refine/docs/modes.md](./factors_store/llm_refine/docs/modes.md)
-4. [factors_store/llm_refine/docs/search_and_dual_parent.md](./factors_store/llm_refine/docs/search_and_dual_parent.md)
-5. [factors_store/llm_refine/docs/stage_transition_signals.md](./factors_store/llm_refine/docs/stage_transition_signals.md)
-6. [factors_store/llm_refine/search/README.md](./factors_store/llm_refine/search/README.md)
-
-### If you want to inspect research outputs
-
-Start with:
-
-* [artifacts/reports/family/](./artifacts/reports/family)
-
-Then trace back to:
-
-* `artifacts/runs/...`
-
----
-
-## Roadmap
-
-Near-term directions may include:
-
-* more target-conditioned search objectives,
-* stronger robustness-aware evaluation,
-* value/scoring layer for stage transition actions,
-* more automated promotion and reporting pipelines,
-* cleaner boundaries between family research and optional local downstream workflows,
-* and broader support for intraday and cross-frequency evaluation.
-
----
-
-## One-Sentence Summary
-
-> **AlphaRefinery is an LLM-augmented research platform for A-share alpha factors, centered on the `llm_refine` family-level refinement engine and supported by formal factor infrastructure and research artifact management.**
+AlphaRefinery is released under the [MIT License](./LICENSE).
